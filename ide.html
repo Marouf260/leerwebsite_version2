@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Learn - Smart IDE</title>
+    <link rel="stylesheet" href="styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Ace Editor -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.32.2/ace.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.32.2/ext-language_tools.min.js"></script>
+    <style>
+        :root {
+            --primary: #4ecca3;
+            --primary-bright: #10b981;
+            --primary-glow: rgba(78, 204, 163, 0.3);
+
+            /* Dark Theme (Default) */
+            --bg: #0b0f1a;
+            --nav-bg: rgba(15, 23, 42, 0.8);
+            --border: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --surface: rgba(30, 41, 59, 0.5);
+            --code-bg: #0d1117;
+            --glass-blur: blur(20px);
+        }
+
+        body.light-theme {
+            --bg: #f0f4f8;
+            --nav-bg: rgba(255, 255, 255, 0.8);
+            --border: rgba(0, 0, 0, 0.08);
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --surface: rgba(255, 255, 255, 0.7);
+            --code-bg: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            background-image:
+                radial-gradient(at 0% 0%, var(--primary-glow) 0, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.05) 0, transparent 50%);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        header.ide-header {
+            height: 70px;
+            background: var(--nav-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .ide-logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ide-logo::before {
+            content: '⚡';
+            font-size: 1.2rem;
+            filter: drop-shadow(0 0 10px var(--primary));
+        }
+
+        .ide-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .ide-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 10px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .ide-btn:hover {
+            background: var(--primary);
+            color: #0f172a;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px var(--primary-glow);
+        }
+
+        .ide-btn.primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-bright) 100%);
+            color: #0f172a;
+            border: none;
+            padding: 10px 24px;
+            box-shadow: 0 10px 20px var(--primary-glow);
+        }
+
+        .ide-btn.primary:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 15px 30px var(--primary-glow);
+        }
+
+        /* Smart Helper Panel */
+        .ide-content {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 300px 1fr 1fr;
+            overflow: hidden;
+        }
+
+        .helper-panel {
+            background: var(--nav-bg);
+            border-right: 1px solid var(--border);
+            backdrop-filter: var(--glass-blur);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .helper-title {
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .snippet-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .snippet-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .snippet-card h4 {
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .snippet-card p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .snippet-tag {
+            display: inline-block;
+            font-size: 0.65rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: rgba(78, 204, 163, 0.1);
+            color: var(--primary);
+            margin-top: 10px;
+            font-weight: 700;
+        }
+
+        .editors-container {
+            display: grid;
+            grid-template-rows: 1fr 1fr 1fr;
+            border-right: 1px solid var(--border);
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .editor-container {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+        }
+
+        .editor-panel {
+            display: flex;
+            flex-direction: column;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .editor-panel:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .panel-header {
+            background: var(--nav-bg);
+            padding: 8px 20px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            font-weight: 800;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+        }
+
+        textarea {
+            flex: 1;
+            background: var(--code-bg);
+            color: var(--text-main);
+            border: none;
+            resize: none;
+            padding: 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        textarea:focus {
+            background: rgba(0, 0, 0, 0.2);
+            padding-left: 25px;
+            border-left: 3px solid var(--primary);
+        }
+
+        .preview-panel {
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            padding: 40px;
+        }
+
+        .preview-window {
+            flex: 1;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 8px solid var(--surface);
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: white;
+        }
+
+        .preview-header {
+            background: var(--surface);
+            height: 50px;
+            display: flex;
+            align-items: center;
+            padding: 0 25px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            gap: 15px;
+        }
+
+        .preview-header::before {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: #ff5f56;
+            border-radius: 50%;
+            box-shadow: 20px 0 0 #ffbd2e, 40px 0 0 #27c93f;
+        }
+
+        /* Status indicators */
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+            box-shadow: 0 0 10px currentColor;
+        }
+
+        .status-html {
+            color: #e34c26;
+            border: 1px solid currentColor;
+        }
+
+        .status-css {
+            color: #264de4;
+            border: 1px solid currentColor;
+        }
+
+        .status-js {
+            color: #f0db4f;
+            border: 1px solid currentColor;
+        }
+
+        .theme-toggle-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 12px;
+            transition: all 0.3s;
+            margin-left: 10px;
+        }
+
+        .theme-toggle-btn:hover {
+            background: var(--surface);
+            transform: rotate(20deg);
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(128, 128, 128, 0.2);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 1024px) {
+            .ide-content {
+                grid-template-columns: 1fr;
+                overflow-y: auto;
+            }
+
+            .helper-panel {
+                display: none;
+                /* Hide helper on tablets/mobiles for focus */
+            }
+
+            .ide-main,
+            .ide-content {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .editors-container {
+                height: 600px;
+                grid-template-rows: repeat(3, 200px);
+                flex-shrink: 0;
+            }
+
+            .preview-panel {
+                height: 600px;
+                padding: 20px;
+                flex-shrink: 0;
+            }
+
+            header.ide-header {
+                padding: 0 15px;
+            }
+
+            .ide-logo span {
+                display: none;
+            }
+
+            .ide-controls {
+                gap: 8px;
+            }
+
+            .ide-btn {
+                padding: 8px 12px;
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="ide-header">
+        <a href="index.html" class="ide-logo"><span data-i18n="nav.home">JS Learn IDE</span></a>
+        <div class="ide-controls">
+            <button class="ide-btn" onclick="resetCode()">Reset</button>
+            <button class="ide-btn primary" onclick="runCode()">Run Code ⚡</button>
+            <button class="theme-toggle-btn" id="themeToggle" onclick="toggleTheme()"
+                title="Switch Light/Dark Mode">🌙</button>
+        </div>
+    </header>
+
+    <main class="ide-content">
+        <aside class="helper-panel">
+            <div class="helper-title"><span>💡</span> Smart Helper</div>
+
+            <div class="snippet-card" onclick="insertSnippet('html', 'button')">
+                <h4>Button Element</h4>
+                <p>Een standaard interactieve knop met hover effect.</p>
+                <span class="snippet-tag">HTML</span>
+            </div>
+
+            <div class="snippet-card" onclick="insertSnippet('css', 'flex-center')">
+                <h4>Flex Center</h4>
+                <p>Centreer alles perfect in het midden van de pagina.</p>
+                <span class="snippet-tag">CSS</span>
+            </div>
+
+            <div class="snippet-card" onclick="insertSnippet('js', 'click-event')">
+                <h4>Click Listener</h4>
+                <p>Voeg interactie toe wanneer er op een element wordt geklikt.</p>
+                <span class="snippet-tag">JS</span>
+            </div>
+
+            <div class="snippet-card" onclick="insertSnippet('html', 'card')">
+                <h4>Glass Card</h4>
+                <p>Een moderne container met glassmorphism effect.</p>
+                <span class="snippet-tag">UI</span>
+            </div>
+        </aside>
+
+        <div class="editors-container">
+            <div class="editor-panel">
+                <div class="panel-header">
+                    <span><span class="status-dot status-html"></span> HTML</span>
+                </div>
+                <div id="html-editor" class="editor-container"></div>
+            </div>
+            <div class="editor-panel">
+                <div class="panel-header">
+                    <span><span class="status-dot status-css"></span> CSS</span>
+                </div>
+                <div id="css-editor" class="editor-container"></div>
+            </div>
+            <div class="editor-panel">
+                <div class="panel-header">
+                    <span><span class="status-dot status-js"></span> JavaScript</span>
+                </div>
+                <div id="js-editor" class="editor-container"></div>
+            </div>
+        </div>
+
+        <div class="preview-panel">
+            <div class="preview-header">Live Preview</div>
+            <div class="preview-window">
+                <iframe id="preview"></iframe>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let timeout;
+        const preview = document.getElementById('preview');
+
+        // Initialize Ace Editors
+        const editors = {
+            html: ace.edit("html-editor"),
+            css: ace.edit("css-editor"),
+            js: ace.edit("js-editor")
+        };
+
+        const config = {
+            theme: "ace/theme/tomorrow_night_eighties",
+            lightTheme: "ace/theme/chrome",
+            fontSize: "14px",
+            showPrintMargin: false,
+            useSoftTabs: true,
+            tabSize: 2,
+            enableBasicAutocompletion: true,
+            enableLiveAutocompletion: true
+        };
+
+        Object.keys(editors).forEach(lang => {
+            const editor = editors[lang];
+            // Only pass valid Ace options
+            const aceOptions = { ...config };
+            delete aceOptions.lightTheme;
+            editor.setOptions(aceOptions);
+            editor.getSession().setMode(`ace/mode/${lang === 'js' ? 'javascript' : lang}`);
+            editor.setShowPrintMargin(false);
+            editor.renderer.setShowGutter(true);
+
+            editor.on('change', () => {
+                clearTimeout(timeout);
+                timeout = setTimeout(runCode, 500);
+            });
+        });
+
+        const defaultHTML = `<h1>Hallo Wereld!</h1>\n<p>Begin met typen in de panels hiernaast.</p>\n<button id="alertBtn">Klik mij!</button>`;
+        const defaultCSS = `body { \n  background: #f0f9ff; \n  display: flex; \n  flex-direction: column; \n  align-items: center; \n  justify-content: center; \n  height: 100vh; \n  color: #0369a1; \n}\n\nh1 { \n  font-size: 3rem; \n  margin-bottom: 20px; \n}\n\nbutton { \n  background: #0369a1; \n  color: white; \n  border: none; \n  padding: 12px 24px; \n  border-radius: 8px; \n  cursor: pointer; \n  transition: 0.3s; \n}\n\nbutton:hover { \n  transform: scale(1.05); \n  background: #0284c7; \n}`;
+        const defaultJS = `const btn = document.getElementById('alertBtn');\nbtn.addEventListener('click', () => {\n  alert('Je eerste code werkt!');\n});`;
+
+        function runCode() {
+            const html = editors.html.getValue();
+            const css = '<' + 'style' + '>' + editors.css.getValue() + '<' + '/style' + '>';
+            const js = '<' + 'script' + '>' + editors.js.getValue() + '<' + '/script' + '>';
+
+            const fullCode = '<' + '!DOCTYPE html' + '><' + 'html' + '><' + 'head' + '>' + css + '<' + '/head' + '><' + 'body' + '>' + html + js + '<' + '/body' + '><' + '/html' + '>';
+
+            const blob = new Blob([fullCode], { type: 'text/html' });
+            preview.src = URL.createObjectURL(blob);
+        }
+
+        function resetCode() {
+            if (confirm('Weet je zeker dat je alle code wilt wissen?')) {
+                editors.html.setValue(defaultHTML, -1);
+                editors.css.setValue(defaultCSS, -1);
+                editors.js.setValue(defaultJS, -1);
+                runCode();
+            }
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.getElementById('themeToggle');
+            const isLight = body.classList.toggle('light-theme');
+            btn.textContent = isLight ? '☀️' : '🌙';
+
+            const aceTheme = isLight ? config.lightTheme : config.theme;
+            Object.values(editors).forEach(e => e.setTheme(aceTheme));
+
+            localStorage.setItem('js-learn-theme', isLight ? 'light' : 'dark');
+        }
+
+        function insertSnippet(type, snippetId) {
+            const snippets = {
+                'html-button': '<button class="btn">Klik Hier</button>',
+                'css-flex-center': 'display: flex;\njustify-content: center;\nalign-items: center;',
+                'js-click-event': 'document.querySelector(".btn").addEventListener("click", () => {\n  console.log("Klik!");\n});',
+                'html-card': '<div class="card">\n  <h3>Titel</h3>\n  <p>Inhoud...</p>\n</div>'
+            };
+
+            const code = snippets[`${type}-${snippetId}`];
+            if (code) {
+                const editor = editors[type] || editors.html;
+                editor.insert(code);
+                editor.focus();
+            }
+        }
+
+        // Apply theme on load
+        (function () {
+            const savedTheme = localStorage.getItem('js-learn-theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-theme');
+                const btn = document.getElementById('themeToggle');
+                if (btn) btn.textContent = '☀️';
+                Object.values(editors).forEach(e => e.setTheme(config.lightTheme));
+            } else {
+                Object.values(editors).forEach(e => e.setTheme(config.theme));
+            }
+        })();
+
+        // Initialize with default content
+        setTimeout(() => {
+            if (!editors.html.getValue()) {
+                editors.html.setValue(defaultHTML, -1);
+                editors.css.setValue(defaultCSS, -1);
+                editors.js.setValue(defaultJS, -1);
+                runCode();
+            }
+        }, 100);
+
+        window.onload = () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const project = urlParams.get('project');
+            if (project) {
+                setTimeout(() => loadProject(project), 200);
+            }
+        };
+
+        async function loadProject(path) {
+            try {
+                const h = await fetch(path + '/index.html').then(r => r.text());
+                let c = '';
+                let j = '';
+
+                try {
+                    const cResponse = await fetch(path + '/style.css');
+                    if (cResponse.ok) c = await cResponse.text();
+                } catch (e) { }
+
+                try {
+                    const jResponse = await fetch(path + '/script.js');
+                    if (jResponse.ok) j = await jResponse.text();
+                } catch (e) { }
+
+                if (!c) {
+                    const styleMatch = h.match(/<style[^>]*>([\s\S]*?)<\/style>/i);
+                    if (styleMatch) c = styleMatch[1].trim();
+                }
+                if (!j) {
+                    const scripts = [...h.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)];
+                    if (scripts.length > 0) {
+                        j = scripts[scripts.length - 1][1].trim();
+                    }
+                }
+
+                const bodyRegex = new RegExp('<body[^>]*>([\\s\\S]*)<' + '/body>', 'i');
+                const bodyMatch = h.match(bodyRegex);
+                const scriptRegex = new RegExp('<' + 'script[\\s\\S]*?<' + '/script' + '>', 'gi');
+                const styleRegex = new RegExp('<' + 'style[\\s\\S]*?<' + '/style' + '>', 'gi');
+
+                let bodyContent = bodyMatch ? bodyMatch[1] : h;
+                bodyContent = bodyContent.replace(scriptRegex, '').replace(styleRegex, '').trim();
+
+                editors.html.setValue(bodyContent, -1);
+                editors.css.setValue(c, -1);
+                editors.js.setValue(j, -1);
+                runCode();
+            } catch (err) {
+                console.error('Kon project niet laden', err);
+            }
+        }
+    </script>
+
+  
+  <!-- i18next Translation -->
+  
+  
+  
+
+  <!-- i18next Translation -->
+  <script src="https://unpkg.com/i18next@21.6.10/dist/umd/i18next.min.js"></script>
+  <script src="js/i18n-init.js"></script>
+  <button id="lang-toggle" class="theme-toggle" style="margin-right: 10px;" onclick="toggleLanguage()">NL</button>
+</body>
+
+</html>

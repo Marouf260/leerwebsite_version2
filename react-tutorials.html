@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>React Tutorial - JavaScript & Web Development</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+  
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo"><span data-i18n="nav.home">JS Learn</span></a>
+      <button class="mobile-menu-toggle">☰</button>
+      <ul class="nav-menu">
+        <li><a href="index.html"><span data-i18n="nav.home">Home</span></a></li>
+        <li><a href="html-tutorial.html"><span data-i18n="nav.html">HTML</span></a></li>
+        <li><a href="css-tutorial.html"><span data-i18n="nav.css">CSS</span></a></li>
+        <li><a href="js-tutorials.html"><span data-i18n="nav.js">JS</span></a></li>
+        <li><a href="react-tutorials.html" class="active"><span data-i18n="nav.react">React</span></a></li>
+        <li><a href="nodejs-tutorials.html"><span data-i18n="nav.node">Node</span></a></li>
+        <li class="dropdown">
+          <a href="#"><span data-i18n="nav.more">Meer</span> ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="apis-json.html">JSON/APIs</a></li>
+            <li><a href="git-tutorial.html">Git & GitHub</a></li>
+            <li><a href="typescript-tutorial.html">TypeScript</a></li>
+            <li><a href="nextjs-tutorial.html">Next.js</a></li>
+            <li><a href="databases.html">Databases</a></li>
+            <li><a href="web-security.html">Web Security</a></li>
+            <li><a href="deployment.html">Deployment</a></li>
+            <li><a href="performance.html">Performance</a></li>
+            <li><a href="testing.html">Testing</a></li>
+            <li><a href="realtime-apps.html">Real-time</a></li>
+            <li><a href="ai-web-dev.html">AI Web Dev</a></li>
+            <li><a href="advanced-concepts.html">Advanced JS</a></li>
+          </ul>
+        </li>
+        <li><a href="projects.html"><span data-i18n="nav.projects">Projects</span></a></li>
+        <li><a href="challenges.html"><span data-i18n="nav.challenges">Challenges</span></a></li>
+        <li><a href="interview.html"><span data-i18n="nav.interview">Interview</span></a></li>
+      </ul>
+      <button class="theme-toggle" aria-label="Toggle theme">🌗</button>
+    </div>
+  </nav>
+
+
+  <div class="main-layout">
+    <aside class="sidebar">
+      <h3>React Tutorial</h3>
+      <div class="sidebar-section">
+        <h4>1. REACT BASIS</h4>
+        <ul>
+          <li><a href="#react-intro">Wat is React?</a></li>
+          <li><a href="#react-why">Waarom React gebruiken?</a></li>
+          <li><a href="#react-setup">React Project Opzetten</a></li>
+          <li><a href="#react-jsx">JSX Uitleg</a></li>
+          <li><a href="#jsx-regels">JSX Regels en Syntax</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>2. COMPONENTEN</h4>
+        <ul>
+          <li><a href="#react-componenten">Wat zijn Componenten?</a></li>
+          <li><a href="#function-components">Function Components</a></li>
+          <li><a href="#component-composition">Componenten Combineren</a></li>
+          <li><a href="#props-gebruik">Props (Properties)</a></li>
+          <li><a href="#conditional-rendering">Conditionele Weergave</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>3. STATE & HOOKS</h4>
+        <ul>
+          <li><a href="#useState">useState Hook</a></li>
+          <li><a href="#useEffect">useEffect Hook</a></li>
+          <li><a href="#useContext">useContext Hook</a></li>
+          <li><a href="#custom-hooks">Custom Hooks Maken</a></li>
+          <li><a href="#hooks-regels">Hooks Regels</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>4. EVENTS & FORMS</h4>
+        <ul>
+          <li><a href="#react-events">Event Handling</a></li>
+          <li><a href="#react-forms">Formulieren Werken</a></li>
+          <li><a href="#controlled-components">Controlled Components</a></li>
+          <li><a href="#form-validation">Formulier Validatie</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>5. ADVANCED CONCEPTS</h4>
+        <ul>
+          <li><a href="#react-lifecycle">Component Lifecycle</a></li>
+          <li><a href="#performance">Performance Optimalisatie</a></li>
+          <li><a href="#error-boundaries">Error Boundaries</a></li>
+          <li><a href="#react-patterns">Common Patterns</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>6. ROUTING</h4>
+        <ul>
+          <li><a href="#react-router">React Router Installatie</a></li>
+          <li><a href="#routing-basis">Basis Routing</a></li>
+          <li><a href="#nested-routes">Nested Routes</a></li>
+          <li><a href="#route-params">Route Parameters</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>7. STATE MANAGEMENT</h4>
+        <ul>
+          <li><a href="#context-api">Context API</a></li>
+          <li><a href="#redux-basis">Redux Basis</a></li>
+          <li><a href="#zustand">Zustand (Eenvoudig)</a></li>
+          <li><a href="#state-patterns">State Patterns</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>8. PROJECTEN & BEST PRACTICES</h4>
+        <ul>
+          <li><a href="#react-projects">Mini Projecten</a></li>
+          <li><a href="#best-practices">React Best Practices</a></li>
+          <li><a href="#testing">React Testing</a></li>
+          <li><a href="#deployment">React App Deployen</a></li>
+        </ul>
+      </div>
+
+    </aside>
+
+    <main class="main-content">
+      <div class="container">
+        <h1>React Master Course (Complete Beginners Editie)</h1>
+        <p>Leer hoe je moderne, snelle en schaalbare webapplicaties bouwt met de meest populaire bibliotheek ter wereld. Van 0% kennis naar 100% React meesterschap!</p>
+        
+        <div class="progress-indicator">
+          <h3>🎯 Leerdoelen voor deze module:</h3>
+          <ul>
+            <li>✅ React fundamentals en componenten begrijpen</li>
+            <li>✅ Interactive UI's bouwen met state en hooks</li>
+            <li>✅ Single Page Applications maken met routing</li>
+            <li>✅ Data management en API integratie</li>
+            <li>✅ Performance optimalisatie en best practices</li>
+            <li>✅ Complete React projecten bouwen</li>
+          </ul>
+        </div>
+
+        <div id="react-intro" class="lesson">
+
+      <h2>Introductie tot React: Complete Foundations</h2>
+      <p>Welkom bij React! Als je tot nu toe websites hebt gebouwd met alleen HTML, CSS en JavaScript, dan weet je dat het beheren van een grote site een behoorlijke uitdaging kan zijn. React is een JavaScript-bibliotheek die speciaal is ontworpen om dit proces makkelijker, sneller en leuker te maken.</p>
+      
+      <div class="analogy">
+        <h4>De LEGO-methode Analogie</h4>
+        <p>Stel je voor dat je een enorm kasteel bouwt van klei. Als je de vlag op de toren wilt veranderen, moet je misschien de hele toren kapot maken en opnieuw kneden. Dat is hoe traditionele webdevelopment voelt.</p>
+        <p><strong>React</strong> is als bouwen met LEGO. Je bouwt het kasteel uit losse blokjes (componenten). Wil je de vlag veranderen? Dan trek je alleen dat ene LEGO-blokje los en vervang je het door een nieuwe. De rest van het kasteel blijft gewoon staan!</p>
+      </div>
+
+      <h3>🎯 Wat maakt React zo speciaal?</h3>
+      
+      <h4>1. Component-Based Architecture</h4>
+      <p>In React bouw je alles uit <strong>componenten</strong> - herbruikbare, onafhankelijke stukjes UI. Dit is zoals LEGO-blokjes: je bouwt eenmaal een perfect blokje en kunt het overal gebruiken.</p>
+      
+      <h4>2. Virtual DOM Performance</h4>
+      <p>React gebruikt een slimme techniek genaamd <strong>Virtual DOM</strong>. In plaats van de hele browserpagina te verversen, berekent React alleen wat er veranderd is en update alleen die delen.</p>
+      
+      <h4>3. Declarative Programming</h4>
+      <p>In plaats van te vertellen <strong>hoe</strong> de UI eruit moet zien, vertel je React <strong>wat</strong> je wilt zien. React regelt de rest!</p>
+      
+      <h4>4. Ecosystem en Community</h4>
+      <p>React heeft een enorm ecosysteem met tools, libraries en een actieve community. Geen probleem dat iemand anders niet al heeft opgelost!</p>
+
+      <h3>🔧 Probleem Oplossen: Waarom React vs Vanilla JS?</h3>
+      
+      <h4>Probleem 1: Complex State Management</h4>
+      <div class="code-block">
+// ❌ Vanilla JavaScript - Complex en foutgevoelig
+let todoItems = [];
+let todoFilter = 'all';
+let todoCount = 0;
+
+function addTodo(text) {
+  todoItems.push({ id: Date.now(), text, completed: false });
+  todoCount++;
+  updateTodoList();
+  updateTodoCount();
+  updateFilterButtons();
+}
+
+function toggleTodo(id) {
+  const todo = todoItems.find(t => t.id === id);
+  if (todo) {
+    todo.completed = !todo.completed;
+    updateTodoList();
+    updateTodoCount();
+  }
+}
+
+// Moet handmatig alle UI elementen bijwerken!
+function updateTodoList() {
+  const list = document.getElementById('todo-list');
+  list.innerHTML = '';
+  
+  todoItems.forEach(todo => {
+    const li = document.createElement('li');
+    li.textContent = todo.text;
+    li.className = todo.completed ? 'completed' : '';
+    list.appendChild(li);
+  });
+}
+      </div>
+      
+      <div class="code-block">
+// ✅ React - Automatisch en voorspelbaar
+function TodoApp() {
+  const [todos, setTodos] = useState([]);
+  const [filter, setFilter] = useState('all');
+  
+  const addTodo = (text) => {
+    setTodos(prev => [...prev, { id: Date.now(), text, completed: false }]);
+  };
+  
+  const toggleTodo = (id) => {
+    setTodos(prev => prev.map(todo => 
+      todo.id === id ? { ...todo, completed: !todo.completed } : todo
+    ));
+  };
+  
+  // UI wordt automatisch bijgewerkt!
+  return (
+    &lt;div&gt;
+      &lt;TodoList todos={todos} filter={filter} onToggle={toggleTodo} /&gt;
+      &lt;TodoCount count={todos.filter(t =&gt; !t.completed).length} /&gt;
+    &lt;/div&gt;
+  );
+}
+      </div>
+
+      <h4>Probleem 2: Code Herbruikbaarheid</h4>
+      <div class="code-block">
+// ❌ Vanilla JavaScript - Herhaling en duplicatie
+function createProductCard(product) {
+  const div = document.createElement('div');
+  div.className = 'product-card';
+  
+  const img = document.createElement('img');
+  img.src = product.image;
+  img.alt = product.name;
+  
+  const h3 = document.createElement('h3');
+  h3.textContent = product.name;
+  
+  const p = document.createElement('p');
+  p.textContent = `€${product.price}`;
+  
+  const button = document.createElement('button');
+  button.textContent = 'Add to Cart';
+  button.onclick = () => addToCart(product.id);
+  
+  div.appendChild(img);
+  div.appendChild(h3);
+  div.appendChild(p);
+  div.appendChild(button);
+  
+  return div;
+}
+
+// Voor elke product moet je dit herhalen!
+products.forEach(product => {
+  const card = createProductCard(product);
+  document.getElementById('products').appendChild(card);
+});
+      </div>
+      
+      <div class="code-block">
+// ✅ React - Herbruikbaar en schoon
+function ProductCard({ product, onAddToCart }) {
+  return (
+    &lt;div className="product-card"&gt;
+      &lt;img src={product.image} alt={product.name} /&gt;
+      &lt;h3&gt;&lcub;product.name&rcub;&lt;/h3&gt;
+      &lt;p&gt;€&lcub;product.price&rcub;&lt;/p&gt;
+      &lt;button onClick=&lcub;() =&gt; onAddToCart(product.id)&rcub;&gt;
+        Add to Cart
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+// Gebruik is super simpel en herbruikbaar!
+function ProductList({ products, onAddToCart }) {
+  return (
+    &lt;div className="products"&gt;
+      {products.map(product =&gt; (
+        &lt;ProductCard 
+          key={product.id} 
+          product={product} 
+          onAddToCart={onAddToCart} 
+        /&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}
+      </div>
+
+      <h3>🎮 Praktische Oefening: React vs Vanilla</h3>
+      <p>Laten we een simpele counter bouwen om het verschil te zien:</p>
+      
+      <div class="code-block">
+// Vanilla JavaScript versie
+let counter = 0;
+const counterDisplay = document.getElementById('counter');
+const incrementBtn = document.getElementById('increment');
+const decrementBtn = document.getElementById('decrement');
+
+function updateCounter() {
+  counterDisplay.textContent = counter;
+  counterDisplay.style.color = counter &gt; 0 ? 'green' : counter &lt; 0 ? 'red' : 'black';
+}
+
+incrementBtn.addEventListener('click', () => {
+  counter++;
+  updateCounter();
+});
+
+decrementBtn.addEventListener('click', () => {
+  counter--;
+  updateCounter();
+});
+
+// React versie
+function Counter() {
+  const [count, setCount] = useState(0);
+  
+  const counterStyle = {
+    color: count &gt; 0 ? 'green' : count &lt; 0 ? 'red' : 'black'
+  };
+  
+  return (
+    &lt;div&gt;
+      &lt;h2 style=&lcub;counterStyle&rcub;&gt;&lcub;count&rcub;&lt;/h2&gt;
+      &lt;button onClick=&lcub;() =&gt; setCount(count + 1)&rcub;&gt;+&lt;/button&gt;
+      &lt;button onClick=&lcub;() =&gt; setCount(count - 1)&rcub;&gt;-&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+      </div>
+
+      <h3>📊 React in de Real World</h3>
+      <div class="important">
+        <h4>Bekende bedrijven die React gebruiken:</h4>
+        <ul>
+          <li><strong>Facebook/Meta:</strong> De creators van React</li>
+          <li><strong>Netflix:</strong> Voor hun video streaming interface</li>
+          <li><strong>Airbnb:</strong> Voor hun booking en search systemen</li>
+          <li><strong>Instagram:</strong> Voor hun mobile web interface</li>
+          <li><strong>WhatsApp Web:</strong> Voor hun messaging platform</li>
+          <li><strong>Uber:</strong> Voor hun rider en driver apps</li>
+        </ul>
+      </div>
+
+      <h3>🧪 Test Je Kennis</h3>
+      <p>Probeer deze uitdagingen:</p>
+      <ol>
+        <li>Bedenk 3 redenen waarom component-based development beter is dan monolithic code</li>
+        <li>Hoe zou je een "like button" component ontwerpen dat je overal kunt hergebruiken?</li>
+        <li>Wat is het verschil tussen declarative en imperative programming?</li>
+      </ol>
+
+      <h3>💡 Pro Tips voor Beginners</h3>
+      <ul>
+        <li><strong>Start klein</strong> - Begin met simpele componenten</li>
+        <li><strong>Think in components</strong> - Alles is een component</li>
+        <li><strong>Props down, events up</strong> - Data flow principe</li>
+        <li><strong>Gebruik de dev tools</strong> - React DevTools zijn essentieel</li>
+        <li><strong>Lees de docs</strong> - React documentation is uitstekend</li>
+      </ul>
+
+      <h3>🚀 Volgende Stap</h3>
+      <p>Nu je de basis begrijpt, leren we <strong>waarom React zo populair is</strong> en hoe het werkt!</p>
+    
+        </div>
+
+        <div id="react-wat-waarom" class="lesson">
+
+      <h2>De "Magie" van React: De Virtual DOM</h2>
+      <p>Om te begrijpen waarom React zo populair is, moeten we praten over hoe browsers werken. Browsers hebben een 'DOM' (Document Object Model). Dat is de structuur van je HTML. Het nadeel? De DOM is traag. Als je met standaard JavaScript 1000 items in een lijst wilt veranderen, moet de browser heel hard werken en kan de site gaan haperen.</p>
+      
+      <div class="important">
+        <h4>Wat is de Virtual DOM?</h4>
+        <p>React maakt een lichtgewicht kopie van de echte DOM in het geheugen. Wanneer er iets verandert:</p>
+        <ol>
+          <li>Update React eerst de Virtual DOM.</li>
+          <li>React vergelijkt de nieuwe Virtual DOM met de oude versie (dit heet 'diffing').</li>
+          <li>React past <strong>alleen</strong> de noodzakelijke veranderingen toe op de echte browser DOM.</li>
+        </ol>
+      </div>
+
+      <p>Dit proces maakt React applicaties extreem vloeiend, zelfs als er ontzettend veel data wordt verwerkt.</p>
+    
+        </div>
+
+        <div id="react-jsx" class="lesson">
+
+      <h2>JSX: HTML in JavaScript?</h2>
+      <p>Als je voor het eerst React-code ziet, denk je misschien: "Waarom staat er HTML midden in mijn JavaScript?". Dat is <strong>JSX</strong> (JavaScript XML).</p>
+      
+      <h3>Hoe ziet het eruit?</h3>
+      <div class="code-block">
+const element = &lt;h1&gt;Hallo student!&lt;/h1&gt;;
+      </div>
+
+      <h3>Waarom JSX?</h3>
+      <p>Zonder JSX zou je voor elke regel HTML een ingewikkelde JavaScript functie moeten schrijven, zoals: <code>React.createElement('h1', null, 'Hallo student!')</code>. Niemand wil dat! JSX zorgt ervoor dat je code leest alsof je gewoon HTML schrijft, maar met de volledige kracht van JavaScript erachter.</p>
+
+      <div class="tip">
+        <strong>Denk eraan:</strong> JSX is geen HTML. Het is een syntactische suikerlaag die door een compiler (zoals Babel) wordt omgezet in JavaScript-functies.
+      </div>
+    
+        </div>
+
+        <div id="jsx-regels" class="lesson">
+
+      <h2>Strikte regels voor succes</h2>
+      <p>Omdat JSX stiekem JavaScript is, moet je je aan een paar regels houden waar de browser-HTML minder streng over is.</p>
+
+      <ul>
+        <li><strong>1. De "Root" regel:</strong> Een component mag maar één hoofdelement teruggeven. Wil je twee h1's teruggeven? Stop ze dan in een <code>&lt;div&gt;</code> of een fragment <code>&lt;&gt;</code>.</li>
+        <li><strong>2. Sluit elke tag:</strong> Zelfsluitende tags in HTML (zoals <code>&lt;img&gt;</code> of <code>&lt;br&gt;</code>) móéten in JSX een afsluitende slash hebben: <code>&lt;img /&gt;</code>.</li>
+        <li><strong>3. CamelCase voor attributen:</strong> In HTML gebruik je <code>onclick</code> of <code>class</code>. In JSX is alles JavaScript, dus gebruiken we:
+          <ul>
+            <li><code>className</code> (in plaats van class)</li>
+            <li><code>onClick</code> (met hoofdletter C)</li>
+            <li><code>htmlFor</code> (in plaats van for bij labels)</li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="code-block">
+// FOUT:
+return (
+  &lt;h1&gt;Titel&lt;/h1&gt;
+  &lt;p&gt;Tekst&lt;/p&gt;
+);
+
+// GOED:
+return (
+  &lt;&gt;
+    &lt;h1&gt;Titel&lt;/h1&gt;
+    &lt;p&gt;Tekst&lt;/p&gt;
+  &lt;/&gt;
+);
+      </div>
+    
+        </div>
+
+        <div id="react-componenten" class="lesson">
+
+      <h2>Componenten: Jouw eigen HTML-tags</h2>
+      <p>Stel je voor dat je een nieuwe HTML-tag zou kunnen uitvinden genaamd <code>&lt;MijnMooieKnoppen /&gt;</code> die overal op je site dezelfde stijl en werking heeft. Dat is precies wat een component is.</p>
+      
+      <h3>Twee soorten componenten</h3>
+      <ol>
+        <li><strong>Function Components:</strong> De moderne standaard. Het is gewoon een JavaScript functie die JSX teruggeeft.</li>
+        <li><strong>Class Components:</strong> De oude manier (vóór 2019). Je komt ze nog wel eens tegen in oude tutorials, maar we gebruiken ze bijna nooit meer.</li>
+      </ol>
+
+      <div class="important">
+        <h4>De Hoofdletter Regel</h4>
+        <p>React componenten <strong>móéten</strong> met een hoofdletter beginnen. 
+        - <code>&lt;app /&gt;</code> ziet React als een normale HTML tag (die niet bestaat).
+        - <code>&lt;App /&gt;</code> ziet React als jouw eigen component.
+        </p>
+      </div>
+    
+        </div>
+
+        <div id="useState" class="lesson">
+
+      <h2>Geheugen van je component</h2>
+      <p>Standaard zijn React componenten nogal vergeetachtig. Als je een variabele aanmaakt (zoals <code>let teller = 0</code>) en je verandert die, dan ziet de gebruiker daar niets van op het scherm. Om data te onthouden die ook nog eens het scherm moet veranderen, gebruiken we <strong>State</strong>.</p>
+      
+      <h3>De syntax van useState</h3>
+      <div class="code-block">
+import { useState } from 'react';
+
+function Teller() {
+  const [aantal, setAantal] = useState(0);
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Je hebt {aantal} keer geklikt&lt;/p&gt;
+      &lt;button onClick=&lcub;() =&gt; setAantal(aantal + 1)&rcub;&gt;Klik hier&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+      </div>
+
+      <h3>Wat gebeurt hier stap voor stap?</h3>
+      <ol>
+        <li><code>aantal</code>: De huidige waarde (het geheugen).</li>
+        <li><code>setAantal</code>: De <strong>enige</strong> manier om de waarde te veranderen.</li>
+        <li><code>useState(0)</code>: We vertellen React dat de teller op 0 moet beginnen.</li>
+      </ol>
+      <p>Zodra je op de knop drukt en <code>setAantal</code> aanroept, zegt React: "Ho stop! De state is veranderd. Ik moet dit component (en zijn kinderen) opnieuw tekenen op het scherm!".</p>
+    
+        </div>
+
+        <div id="useEffect" class="lesson">
+
+      <h2>React verbinden met de buitenwereld</h2>
+      <p>Soms moet je dingen doen die niet direct te maken hebben met het tekenen van HTML op het scherm. Bijvoorbeeld: data ophalen van een server, een timer starten, of praten met de database. Dit noemen we <strong>Side Effects</strong>.</p>
+      
+      <h3>De drie fases van useEffect</h3>
+      <div class="code-block">
+useEffect(() => {
+  // 1. Code die hier staat wordt uitgevoerd zodra het component verschijnt.
+  
+  return () => {
+    // 2. Code die hier staat (cleanup) draait als het component verdwijnt.
+  };
+}, [/* 3. De Dependency Array */]);
+      </div>
+
+      <h4>De geheime kracht: De Dependency Array</h4>
+      <ul>
+        <li><code>[]</code> (leeg): De code draait <strong>alleen</strong> de allereerste keer dat de app opstart. Perfect voor API-calls.</li>
+        <li><code>[naam]</code>: De code draait elke keer als de variabele 'naam' verandert.</li>
+        <li>Geen array: De code draait bij ELKE verandering. (Doe dit bijna nooit, het is slecht voor de snelheid!)</li>
+      </ul>
+    
+        </div>
+
+        <div id="react-forms" class="lesson">
+
+      <h2>Formulieren onder controle</h2>
+      <p>In HTML "leeft" de data van een inputveld in het veld zelf. In React willen we dat <strong>State</strong> de enige bron van waarheid is. Dit noemen we <strong>Controlled Components</strong>.</p>
+
+      <h3>Hoe bouw je een formulier?</h3>
+      <div class="code-block">
+function InlogForm() {
+  const [email, setEmail] = useState("");
+
+  const handleSubmit = (e) =&gt; {
+    e.preventDefault(); // Voorkomt dat de pagina herlaadt!
+    console.log("Inloggen met:", email);
+  };
+
+  return (
+    &lt;form onSubmit={handleSubmit}&gt;
+      &lt;input 
+        type="email" 
+        value={email} 
+        onChange=&lcub;(e) =&gt; setEmail(e.target.value)&rcub; 
+      /&gt;
+      &lt;button type="submit"&gt;Verzenden&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}
+      </div>
+      <p>Door <code>value={email}</code> te gebruiken, dwingen we het inputveld om te tonen wat er in onze state staat. Door <code>onChange</code> te gebruiken, updaten we de state bij elke toetsaanslag.</p>
+    
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>JS Learn</h4>
+          <p>The premium platform for modern web development. From zero to hero with interactive tutorials and real-world projects.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="html-tutorial.html"><span data-i18n="nav.html">HTML Course</span></a></li>
+            <li><a href="css-tutorial.html"><span data-i18n="nav.css">CSS Course</span></a></li>
+            <li><a href="js-tutorials.html"><span data-i18n="nav.js">JS Masterclass</span></a></li>
+            <li><a href="projects.html"><span data-i18n="nav.projects">Projects</span></a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="#">Github</a></li>
+            <li><a href="#">Discord Community</a></li>
+            <li><a href="#">Twitter/X</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 JS Learn Company. Built with HTML, CSS & JavaScript.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  
+  
+  <!-- i18next Translation -->
+  
+  
+  
+
+  <!-- i18next Translation -->
+  <script src="https://unpkg.com/i18next@21.6.10/dist/umd/i18next.min.js"></script>
+  <script src="js/i18n-init.js"></script>
+  <button id="lang-toggle" class="theme-toggle" style="margin-right: 10px;" onclick="toggleLanguage()">NL</button>
+</body>
+</html>

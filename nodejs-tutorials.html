@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Node.js Tutorial - JavaScript & Web Development</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+  
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo"><span data-i18n="nav.home">JS Learn</span></a>
+      <button class="mobile-menu-toggle">☰</button>
+      <ul class="nav-menu">
+        <li><a href="index.html"><span data-i18n="nav.home">Home</span></a></li>
+        <li><a href="html-tutorial.html"><span data-i18n="nav.html">HTML</span></a></li>
+        <li><a href="css-tutorial.html"><span data-i18n="nav.css">CSS</span></a></li>
+        <li><a href="js-tutorials.html"><span data-i18n="nav.js">JS</span></a></li>
+        <li><a href="react-tutorials.html"><span data-i18n="nav.react">React</span></a></li>
+        <li><a href="nodejs-tutorials.html" class="active"><span data-i18n="nav.node">Node</span></a></li>
+        <li class="dropdown">
+          <a href="#"><span data-i18n="nav.more">Meer</span> ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="apis-json.html">JSON/APIs</a></li>
+            <li><a href="git-tutorial.html">Git & GitHub</a></li>
+            <li><a href="typescript-tutorial.html">TypeScript</a></li>
+            <li><a href="nextjs-tutorial.html">Next.js</a></li>
+            <li><a href="databases.html">Databases</a></li>
+            <li><a href="web-security.html">Web Security</a></li>
+            <li><a href="deployment.html">Deployment</a></li>
+            <li><a href="performance.html">Performance</a></li>
+            <li><a href="testing.html">Testing</a></li>
+            <li><a href="realtime-apps.html">Real-time</a></li>
+            <li><a href="ai-web-dev.html">AI Web Dev</a></li>
+            <li><a href="advanced-concepts.html">Advanced JS</a></li>
+          </ul>
+        </li>
+        <li><a href="projects.html"><span data-i18n="nav.projects">Projects</span></a></li>
+        <li><a href="challenges.html"><span data-i18n="nav.challenges">Challenges</span></a></li>
+        <li><a href="interview.html"><span data-i18n="nav.interview">Interview</span></a></li>
+      </ul>
+      <button class="theme-toggle" aria-label="Toggle theme">🌗</button>
+    </div>
+  </nav>
+
+
+  <div class="main-layout">
+    <aside class="sidebar">
+      <h3>Node.js Tutorial</h3>
+      <div class="sidebar-section">
+        <h4>Node.js Basis</h4>
+        <ul>
+          <li><a href="#node-intro">Introductie tot Node.js</a></li>
+          <li><a href="#node-wat-is">Wat Node.js is</a></li>
+          <li><a href="#node-install">Node.js installeren</a></li>
+          <li><a href="#node-eerste-programma">Node.js eerste programma</a></li>
+          <li><a href="#node-project-maken">Node.js project maken</a></li>
+          <li><a href="#node-structuur">Node.js bestanden structuur</a></li>
+          <li><a href="#node-modules-uitleg">Node.js modules uitleg</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>Node Modules</h4>
+        <ul>
+          <li><a href="#fs-module">File System module</a></li>
+          <li><a href="#http-module">HTTP module: Je eigen webserver</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>Express.js</h4>
+        <ul>
+          <li><a href="#express-intro">Introductie tot Express</a></li>
+          <li><a href="#express-server">Express server maken</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>Database</h4>
+        <ul>
+          <li><a href="#mongodb-intro">Introductie databases</a></li>
+        </ul>
+      </div>
+
+    </aside>
+
+    <main class="main-content">
+      <div class="container">
+        <h1>Node.js Master Course</h1>
+        <p>Leer hoe je schaalbare back-end systemen, RESTful API's en real-time applicaties bouwt met de kracht van Node.js en Express.</p>
+
+        <div id="node-intro" class="lesson">
+
+      <h2>Introductie tot Node.js: Complete Backend Foundations</h2>
+      <p>Welkom bij de wereld van back-end development! Tot nu toe heb je JavaScript waarschijnlijk vooral gebruikt om knoppen te laten glimmen of menu's te openen in de browser. Maar wat als je JavaScript zou kunnen gebruiken om bestanden op een computer te beheren, of om een eigen database aan te sturen? Dat is precies wat Node.js doet.</p>
+      
+      <div class="analogy">
+        <h4>De Browser vs. Node.js Analogie</h4>
+        <p>Stel je JavaScript voor als een krachtige motor. In de <strong>browser</strong> zit deze motor in een kleine auto (de browser) die alleen over de weg van de gebruikersinterface mag rijden. In <strong>Node.js</strong> hebben we diezelfde motor uit de auto gehaald en in een enorme machine (de server) geplaatst. Nu kan de motor plotseling zware lasten tillen, fabrieken aansturen en enorme hoeveelheden data verwerken!</p>
+      </div>
+
+      <h3>🎯 Wat maakt Node.js zo revolutionair?</h3>
+      
+      <h4>1. JavaScript Everywhere</h4>
+      <p>Vroeger moest je JavaScript leren voor de frontend en een hele andere taal (PHP, Python, Ruby) voor de backend. Met Node.js kun je <strong>dezelfde taal</strong> gebruiken voor alles!</p>
+      
+      <h4>2. Lightning Fast Performance</h4>
+      <p>Node.js is gebouwd op de <strong>V8 engine</strong> van Google Chrome - de snelste JavaScript-engine ter wereld. Code wordt direct naar machine-code gecompileerd.</p>
+      
+      <h4>3. Non-Blocking I/O</h4>
+      <p>Node kan duizenden verzoeken tegelijk behandelen. Terwijl de database een antwoord zoekt, gaat Node alvast verder met het volgende verzoek. Geen wachten!</p>
+      
+      <h4>4. Massive Ecosystem</h4>
+      <p>Met npm (Node Package Manager) heb je toegang tot meer dan 2 miljoen packages. Bijna elk probleem is al opgelost!</p>
+
+      <h3>🔧 Probleem Oplossen: Node.js vs Traditionele Backend</h3>
+      
+      <h4>Probleem 1: Blocking vs Non-Blocking</h4>
+      <div class="code-block">
+// ❌ Traditioneel (Blocking) - PHP/Python voorbeeld
+function handleRequest(req, res) {
+  // Wacht op database (blokkeert alles!)
+  const user = database.getUser(req.userId);
+  
+  // Wacht op file system (blokkeert alles!)
+  const profile = fs.readFileSync(user.profilePath);
+  
+  // Wacht op API call (blokkeert alles!)
+  const posts = api.getUserPosts(user.id);
+  
+  // Pas nu response sturen
+  res.send({ user, profile, posts });
+}
+
+// Terwijl deze request loopt, kunnen geen andere requests worden verwerkt!
+      </div>
+      
+      <div class="code-block">
+// ✅ Node.js (Non-Blocking) - Asynchroon
+function handleRequest(req, res) {
+  // Start alle operaties tegelijk, niet wachten!
+  const userPromise = database.getUser(req.userId);
+  const profilePromise = fs.readFile(user.profilePath);
+  const postsPromise = api.getUserPosts(user.id);
+  
+  // Wacht op alle promises tegelijk
+  Promise.all([userPromise, profilePromise, postsPromise])
+    .then(([user, profile, posts]) => {
+      res.send({ user, profile, posts });
+    })
+    .catch(error => {
+      res.status(500).send('Error occurred');
+    });
+}
+
+// Andere requests kunnen gewoon doorgaan!
+      </div>
+
+      <h4>Probleem 2: Real-time Data Processing</h4>
+      <div class="code-block">
+// ❌ Traditioneel - Polling approach
+setInterval(() => {
+  const messages = database.getNewMessages();
+  if (messages.length > 0) {
+    sendToClients(messages);
+  }
+}, 1000); // Check elke seconde (inefficiënt!)
+      </div>
+      
+      <div class="code-block">
+// ✅ Node.js - Event-driven approach
+const io = require('socket.io');
+
+// Luister naar events in real-time
+io.on('connection', (socket) => {
+  console.log('New user connected!');
+  
+  // Stuur message zodra het binnenkomt
+  socket.on('message', (data) => {
+    // Broadcast naar alle clients
+    io.emit('message', data);
+  });
+  
+  socket.on('disconnect', () => {
+    console.log('User disconnected');
+  });
+});
+
+// Geen polling, directe communicatie!
+      </div>
+
+      <h3>🎮 Praktische Oefening: Server vs Browser</h3>
+      <p>Laten we het verschil zien tussen browser JavaScript en Node.js:</p>
+      
+      <div class="code-block">
+// Browser JavaScript (Frontend)
+console.log(window.location.href); // Werkt!
+console.log(document.title);       // Werkt!
+console.log(navigator.userAgent);   // Werkt!
+
+// Node.js (Backend)
+console.log(window.location.href); // ReferenceError: window is not defined
+console.log(document.title);       // ReferenceError: document is not defined
+console.log(navigator.userAgent);   // ReferenceError: navigator is not defined
+
+// Maar in Node.js heb je wel:
+console.log(process.env.NODE_ENV);  // Environment variables
+console.log(__dirname);              // Current directory
+console.log(require('os').uptime()); // System information
+      </div>
+
+      <h3>📊 Node.js in de Real World</h3>
+      <div class="important">
+        <h4>Bekende bedrijven die Node.js gebruiken:</h4>
+        <ul>
+          <li><strong>Netflix:</strong> Voor hun streaming backend en microservices</li>
+          <li><strong>Uber:</strong> Voor hun real-time ride matching system</li>
+          <li><strong>LinkedIn:</strong> Voor hun mobile backend en API's</li>
+          <li><strong>PayPal:</strong> Voor hun payment processing system</li>
+          <li><strong>Walmart:</strong> Voor hun e-commerce platform</li>
+          <li><strong>Spotify:</strong> Voor hun music streaming backend</li>
+        </ul>
+      </div>
+
+      <h3>🚀 Node.js Use Cases</h3>
+      <div class="tip">
+        <h4>Perfect voor:</h4>
+        <ul>
+          <li><strong>Real-time apps:</strong> Chat apps, live collaboration, gaming</li>
+          <li><strong>Streaming services:</strong> Video, audio, data streams</li>
+          <li><strong>API's:</strong> RESTful API's, GraphQL endpoints</li>
+          <li><strong>Microservices:</strong> Small, independent services</li>
+          <li><strong>CLI tools:</strong> Command line applications</li>
+          <li><strong>Automation:</strong> Build tools, task runners</li>
+        </ul>
+      </div>
+
+      <h3>🧪 Test Je Kennis</h3>
+      <p>Probeer deze uitdagingen:</p>
+      <ol>
+        <li>Wat is het verschil tussen blocking en non-blocking I/O?</li>
+        <li>Waarom zou je Node.js kiezen boven Python voor een real-time chat app?</li>
+        <li>Welke Node.js global objects vervangen window en document?</li>
+      </ol>
+
+      <h3>💡 Pro Tips voor Beginners</h3>
+      <ul>
+        <li><strong>Gebruik LTS versie</strong> - Altijd de Long Term Support versie</li>
+        <li><strong>Leer npm</strong> - Package management is essentieel</li>
+        <li><strong>Think async</strong> - Alles is asynchroon in Node.js</li>
+        <li><strong>Error handling</strong> - Vang altijd errors af</li>
+        <li><strong>Gebruik de docs</strong> - Node.js documentation is uitstekend</li>
+      </ul>
+
+      <h3>🚀 Volgende Stap</h3>
+      <p>Nu je de basis begrijpt, leren we <strong>wat Node.js precies is</strong> en hoe het onder de motorkap werkt!</p>
+    
+        </div>
+
+        <div id="node-wat-is" class="lesson">
+
+      <h2>Wat Node.js is</h2>
+      <p>Het is cruciaal om te begrijpen wat Node.js <em>niet</em> is. Het is geen programmeertaal (dat blijft JavaScript) en het is geen framework (zoals React). Het is een <strong>runtime omgeving</strong>.</p>
+      
+      <h3>De Architectuur</h3>
+      <p>Node.js gebruikt een <strong>Event-Driven</strong> architectuur. Dit betekent dat Node continu luistert naar gebeurtenissen (events). Komt er een nieuwe bezoeker op je site? Dat is een event. Wordt er een bestand geüpload? Dat is een event.</p>
+
+      <div class="important">
+        <h4>Virtual DOM vs Node Process</h4>
+        <p>In de frontend praten we vaak over de DOM. In de backend (Node) bestaat de DOM niet. Je hebt geen <code>document</code> of <code>window</code>. In plaats daarvan praten we over <code>process</code>, <code>filesystem</code> en <code>buffer</code>.</p>
+      </div>
+
+      <h3>Waar gebruik je het voor?</h3>
+      <p>Node.js is perfect voor:</p>
+      <ul>
+        <li>Real-time applicaties (zoals WhatsApp-achtige chats).</li>
+        <li>Streaming diensten (zoals Netflix).</li>
+        <li>Single Page Applications (SPA's).</li>
+        <li>API's bouwen voor mobiele apps.</li>
+      </ul>
+    
+      </div>
+
+        <div id="node-install" class="lesson">
+
+      <h2>Node.js installeren</h2>
+      <p>Voordat we kunnen beginnen met coderen, moeten we Node.js op je computer zetten. Dit proces is simpel, maar er zijn een paar dingen waar je op moet letten.</p>
+      
+      <h3>Stappenplan</h3>
+      <ol>
+        <li>Ga naar de officiële website: <a href="https://nodejs.org" target="_blank">nodejs.org</a>.</li>
+        <li>Je ziet twee knoppen: <strong>LTS</strong> en <strong>Current</strong>.
+          <ul>
+            <li><strong>LTS (Recommended for Most Users):</strong> Dit staat voor "Long Term Support". Kies altijd deze versie! Het is de meest stabiele versie die jarenlang veilig blijft.</li>
+            <li><strong>Current:</strong> De allernieuwste versie met de nieuwste features, maar deze kan nog bugs bevatten.</li>
+          </ul>
+        </li>
+        <li>Download de installer en klik door de wizard (gewoon 'Next' klikken).</li>
+      </ol>
+
+      <h3>Controleer de installatie</h3>
+      <p>Open je terminal (Command Prompt op Windows, Terminal op Mac) en typ de volgende commando's:</p>
+      <div class="code-block">
+node -v # Checkt de Node versie
+npm -v  # Checkt de NPM versie
+      </div>
+      <p>Als je nummers ziet (bijv. v20.10.0), dan is alles gelukt!</p>
+
+      <div class="tip">
+        <strong>Wat is NPM?</strong> NPM (Node Package Manager) wordt automatisch met Node geïnstalleerd. Het is een enorme bibliotheek van gratis code die je straks gaat gebruiken.
+      </div>
+    
+      </div>
+
+        <div id="node-eerste-programma" class="lesson">
+
+      <h2>Je eerste Node.js script</h2>
+      <p>Laten we stoppen met praten en beginnen met bouwen. In de browser gebruik je <code>console.log()</code> om iets in de browser-console te zien. In Node wordt diezelfde tekst in je terminal geprint.</p>
+
+      <h3>Stap voor stap</h3>
+      <ol>
+        <li>Maak een nieuwe map op je computer aan, bijvoorbeeld <code>mijn-node-app</code>.</li>
+        <li>Open deze map in je code editor (VS Code).</li>
+        <li>Maak een bestand aan met de naam <code>app.js</code>.</li>
+        <li>Typ de volgende code:</li>
+      </ol>
+
+      <div class="code-block">
+const naam = "Student";
+console.log("Hallo " + naam + "! Welkom in de backend.");
+
+// Laten we een kleine rekensom doen
+const a = 10;
+const b = 20;
+console.log(`De som van ${a} en ${b} is ${a + b}`);
+      </div>
+
+      <h3>Het programma uitvoeren</h3>
+      <p>Nu gaan we Node vertellen dat hij dit bestand moet uitvoeren. Open je terminal in je project-map en typ:</p>
+      <div class="code-block">node app.js</div>
+      
+      <p>Zie je de tekst in je terminal verschijnen? Gefeliciteerd! Je hebt net je eerste server-side programma gedraaid.</p>
+    
+      </div>
+
+        <div id="node-project-maken" class="lesson">
+
+      <h2>Een Node.js project initialiseren</h2>
+      <p>Als je een website bouwt, heb je genoeg aan een <code>index.html</code>. Maar een Node.js project heeft een 'brein' nodig dat bijhoudt wat het project is en welke extra hulpstukken (packages) het gebruikt. Dit brein is het <code>package.json</code> bestand.</p>
+
+      <h3>Het commando: npm init</h3>
+      <p>Ga in je terminal naar je project-map en typ:</p>
+      <div class="code-block">npm init</div>
+      <p>Node gaat je nu vragen stellen over je project (naam, versie, beschrijving). Je kunt overal op <strong>Enter</strong> drukken om de standaardinstellingen te kiezen.</p>
+
+      <div class="tip">
+        <p>Wil je niet alle vragen beantwoorden? Gebruik dan <code>npm init -y</code>. De <strong>-y</strong> staat voor "Yes" op alle vragen. Dit creëert direct een standaard <code>package.json</code>.</p>
+      </div>
+
+      <h3>Wat zit er in de package.json?</h3>
+      <ul>
+        <li><strong>name:</strong> De naam van je script.</li>
+        <li><strong>version:</strong> De huidige versie (begint meestal op 1.0.0).</li>
+        <li><strong>main:</strong> Welk bestand moet Node als eerste opstarten? (Meestal <code>index.js</code> of <code>app.js</code>).</li>
+        <li><strong>scripts:</strong> Afkortingen voor commando's (komen we later op terug).</li>
+        <li><strong>dependencies:</strong> De lijst met bibliotheken die je project nodig heeft.</li>
+      </ul>
+    
+      </div>
+
+        <div id="node-structuur" class="lesson">
+
+      <h2>De anatomie van een Node project</h2>
+      <p>Wanneer je een modern Node project opent, zie je vaak heel veel bestanden en mappen. Voor een student kan dit overweldigend zijn. Laten we de mappenstructuur ontleden.</p>
+
+      <h3>De standaard mappen</h3>
+      <ul>
+        <li><strong>node_modules/</strong>
+          <p>Dit is de grootste map. Hier staan alle bibliotheken die je via NPM hebt gedownload. <em>Raak deze map nooit handmatig aan!</em> Node beheert dit voor je.</p>
+        </li>
+        <li><strong>package.json</strong>
+          <p>Zoals we al leerden: het brein van je app. Hier staan je instellingen.</p>
+        </li>
+        <li><strong>package-lock.json</strong>
+          <p>Dit bestand zorgt ervoor dat iedereen die aan jouw project werkt precies dezelfde versies van bibliotheken krijgt. Laat dit bestand gewoon staan.</p>
+        </li>
+        <li><strong>index.js / server.js</strong>
+          <p>Dit is de 'voordeur' van je applicatie. Hier start je de server op.</p>
+        </li>
+        <li><strong>.env (Optioneel maar belangrijk)</strong>
+          <p>Hier bewaar je geheime informatie zoals wachtwoorden voor je database. Dit bestand upload je nooit naar GitHub!</p>
+        </li>
+      </ul>
+
+      <div class="analogy">
+        <h4>Analogy: De Bouwplaats</h4>
+        <p>Zie <code>package.json</code> als de bouwtekening. <code>node_modules</code> zijn de stapels bakstenen, cement en gereedschap die de vrachtwagen (NPM) heeft afgeleverd. Het <code>index.js</code> bestand is de hoofdaannemer die alles aanstuurt.</p>
+      </div>
+    
+      </div>
+
+        <div id="node-modules-uitleg" class="lesson">
+
+      <h2>Wat zijn Modules?</h2>
+      <p>In Node.js bouwen we applicaties als een set van LEGO-blokjes. Elk blokje noemen we een <strong>Module</strong>. Een module is simpelweg een JavaScript bestand dat een specifieke taak uitvoert (bijv. berekeningen doen of verbinding maken met internet).</p>
+
+      <h3>Drie soorten Modules</h3>
+      <ol>
+        <li><strong>Core Modules:</strong> Deze zitten al ingebouwd in Node. Je hoeft ze niet te installeren, alleen te 'roepen'. Voorbeelden: <code>fs</code> (bestanden), <code>http</code> (internet), <code>os</code> (computer info).</li>
+        <li><strong>Local Modules:</strong> Bestanden die je zelf schrijft en vervolgens in een ander bestand gebruikt.</li>
+        <li><strong>Third-party Modules:</strong> Code geschreven door andere mensen die je via NPM downloadt (zoals <code>express</code> of <code>mongoose</code>).</li>
+      </ol>
+
+      <div class="important">
+        <h4>CommonJS vs ES Modules</h4>
+        <p>In de backend zie je vaak twee manieren om modules te gebruiken:</p>
+        <ul>
+          <li><code>const module = require('naam')</code> (CommonJS - De klassieke Node manier).</li>
+          <li><code>import module from 'naam'</code> (ES Modules - De moderne JavaScript manier).</li>
+        </ul>
+        <p>In dit begin gaan we vooral met <strong>require</strong> werken, omdat dit nog steeds de standaard is in veel Node projecten.</p>
+      </div>
+    
+      </div>
+
+        <div id="fs-module" class="lesson">
+
+      <h2>Praten met je computer: De fs module</h2>
+      <p>Een van de krachtigste aspecten van Node is dat het toegang heeft tot je harde schijf. De <code>fs</code> (File System) module laat je bestanden maken, lezen, bewerken en verwijderen.</p>
+
+      <h3>Bestanden lezen</h3>
+      <div class="code-block">
+const fs = require('fs');
+
+// We lezen een bestand 'test.txt'
+fs.readFile('test.txt', 'utf8', (err, data) => {
+  if (err) {
+    console.log("Oeps, bestand niet gevonden!");
+    return;
+  }
+  console.log("Inhoud van het bestand:", data);
+});
+      </div>
+
+      <h3>Bestanden schrijven</h3>
+      <div class="code-block">
+const inhoud = "Dit is tekst voor mijn nieuwe bestand.";
+
+fs.writeFile('welkom.txt', inhoud, (err) => {
+  if (err) throw err;
+  console.log("Bestand is succesvol opgeslagen!");
+});
+      </div>
+
+      <div class="tip">
+        <h4>Sync vs Async</h4>
+        <p>Je zult functies zien zoals <code>readFileSync</code> en <code>readFile</code>. 
+        - <strong>Sync:</strong> Je programma stopt en wacht tot het bestand klaar is. Slecht voor servers!
+        - <strong>Async:</strong> Node gaat verder met andere taken terwijl het bestand wordt verwerkt. Veel beter!</p>
+      </div>
+    
+      </div>
+
+        <div id="http-module" class="lesson">
+
+      <h2>Een webserver bouwen zonder hulp</h2>
+      <p>Wist je dat je geen Apache of Nginx nodig hebt om een server te draaien? Node kan dit zelf via de <code>http</code> module. Dit is de basis van hoe internet werkt.</p>
+
+      <h3>Hoe werkt een server?</h3>
+      <p>Een server werkt met twee objecten:</p>
+      <ul>
+        <li><strong>Request (req):</strong> Wat de bezoeker vraagt (bijv: "Mag ik de homepagina?").</li>
+        <li><strong>Response (res):</strong> Wat de server teruggeeft (bijv: "Hier is de HTML code").</li>
+      </ul>
+
+      <div class="code-block">
+const http = require('http');
+
+// We creëren de server
+const server = http.createServer((req, res) =&gt; {
+  // We vertellen de browser dat we HTML terugsturen
+  res.writeHead(200, {'Content-Type': 'text/html'});
+  
+  // De tekst op het scherm
+  res.end('&lt;h1&gt;Welkom op mijn Node.js Server!&lt;/h1&gt;&lt;p&gt;Dit draait live op jouw computer.&lt;/p&gt;');
+});
+
+// De server moet luisteren op een poort (meestal 3000 voor development)
+server.listen(3000, 'localhost', () =&gt; {
+  console.log('Server is gestart! Ga naar http://localhost:3000');
+});
+      </div>
+
+      <div class="important">
+        <p>Vergeet niet: als je de code verandert, moet je de server in de terminal stoppen met <strong>Ctrl + C</strong> en opnieuw opstarten met <code>node app.js</code> om de wijzigingen te zien.</p>
+      </div>
+    
+      </div>
+
+        <div id="express-intro" class="lesson">
+
+      <h2>Express.js: Node op steroiïden</h2>
+      <p>Je hebt net gezien hoe je een server maakt met de <code>http</code> module. Het was veel werk voor een simpel tekstje. Stel je voor dat je een complexe login-pagina moet maken. Dat wordt een chaos.</p>
+      <p><strong>Express.js</strong> is een framework dat bovenop Node draait. Het maakt het bouwen van servers makkelijker, sneller en overzichtelijker.</p>
+
+      <h3>Waarom Express?</h3>
+      <ul>
+        <li><strong>Routing:</strong> Heel makkelijk bepalen wat er gebeurt op <code>/contact</code> of <code>/over-ons</code>.</li>
+        <li><strong>Middleware:</strong> Extra functies tussen de vraag en het antwoord (bijv: security checks).</li>
+        <li><strong>Template Engines:</strong> HTML dynamisch maken met data uit een database.</li>
+      </ul>
+
+      <div class="analogy">
+        <h4>Analogy: De Keuken</h4>
+        <p>Als <strong>Node.js</strong> de basis ingrediënten zijn (bloem, eieren, melk), dan is <strong>Express.js</strong> een moderne keukenmachine. Je kunt nog steeds alles met de hand mengen (Node HTTP), maar met de machine (Express) bak je veel sneller een taart.</p>
+      </div>
+    
+      </div>
+
+        <div id="express-server" class="lesson">
+
+      <h2>Je eerste Express Server</h2>
+      <p>Eerst moeten we Express installeren in je project. Ga naar je terminal en typ:</p>
+      <div class="code-block">npm install express</div>
+
+      <h3>De code</h3>
+      <div class="code-block">
+const express = require('express');
+const app = express();
+const port = 3000;
+
+// De Route: Wat gebeurt er als we de site openen?
+app.get('/', (req, res) => {
+  res.send('Hallo! Dit is een Express server. Veel makkelijker, toch?');
+});
+
+// De route voor de contact pagina
+app.get('/contact', (req, res) => {
+  res.send('Neem contact met ons op via info@example.com');
+});
+
+// Start de server
+app.listen(port, () => {
+  console.log(`Server draait op http://localhost:${port}`);
+});
+      </div>
+
+      <h3>Uitleg van de code</h3>
+      <ul>
+        <li><code>app.get()</code>: Dit betekent: "Als iemand een GET-verzoek doet naar dit adres...".</li>
+        <li><code>res.send()</code>: Express begrijpt automatisch wat voor data (HTML, tekst of JSON) je stuurt en regelt de technische details voor je.</li>
+      </ul>
+    
+      </div>
+
+        <div id="mongodb-intro" class="lesson">
+
+      <h2>Data opslaan voor altijd</h2>
+      <p>Tot nu toe verdwijnt alle data zodra je de server herstart. Voor een webapp met gebruikers heb je een <strong>Database</strong> nodig. In de Node wereld is <strong>MongoDB</strong> de allerbeste vriend.</p>
+
+      <h3>Relationeel vs NoSQL</h3>
+      <p>Traditionele databases (zoals MySQL) werken met tabellen en strenge regels. MongoDB is een <strong>NoSQL</strong> database. Het slaat data op in <strong>Documenten</strong> die er precies zo uitzien als JSON objecten.</p>
+
+      <div class="analogy">
+        <h4>Analogy: De archiefkast</h4>
+        <p>Een SQL database is als een Excel sheet: alles moet in het juiste rijtje en kolommetje passen. MongoDB is als een archiefmap: je gooit er een pakketje papieren (JSON) in. Sommige pakketjes hebben meer papieren dan andere, en dat is prima!</p>
+      </div>
+
+      <h3>Mongoose</h3>
+      <p>We gaan MongoDB niet direct aansturen. We gebruiken een bibliotheek genaamd <strong>Mongoose</strong>. Mongoose helpt ons om regels te maken voor onze data (bijv: "Een gebruiker móét een emailadres hebben").</p>
+    
+      </div>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>JS Learn</h4>
+          <p>The premium platform for modern web development. From zero to hero with interactive tutorials and real-world projects.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="html-tutorial.html"><span data-i18n="nav.html">HTML Course</span></a></li>
+            <li><a href="css-tutorial.html"><span data-i18n="nav.css">CSS Course</span></a></li>
+            <li><a href="js-tutorials.html"><span data-i18n="nav.js">JS Masterclass</span></a></li>
+            <li><a href="projects.html"><span data-i18n="nav.projects">Projects</span></a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="#">Github</a></li>
+            <li><a href="#">Discord Community</a></li>
+            <li><a href="#">Twitter/X</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 JS Learn Company. Built with HTML, CSS & JavaScript.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  
+  
+  <!-- i18next Translation -->
+  
+  
+  
+
+  <!-- i18next Translation -->
+  <script src="https://unpkg.com/i18next@21.6.10/dist/umd/i18next.min.js"></script>
+  <script src="js/i18n-init.js"></script>
+  <button id="lang-toggle" class="theme-toggle" style="margin-right: 10px;" onclick="toggleLanguage()">NL</button>
+</body>
+</html>

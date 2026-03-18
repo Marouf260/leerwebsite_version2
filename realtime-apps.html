@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-time Apps Tutorial - JS Learn</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+  
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo"><span data-i18n="nav.home">JS Learn</span></a>
+      <button class="mobile-menu-toggle">☰</button>
+      <ul class="nav-menu">
+        <li><a href="index.html"><span data-i18n="nav.home">Home</span></a></li>
+        <li><a href="html-tutorial.html"><span data-i18n="nav.html">HTML</span></a></li>
+        <li><a href="css-tutorial.html"><span data-i18n="nav.css">CSS</span></a></li>
+        <li><a href="js-tutorials.html"><span data-i18n="nav.js">JS</span></a></li>
+        <li><a href="react-tutorials.html"><span data-i18n="nav.react">React</span></a></li>
+        <li><a href="nodejs-tutorials.html"><span data-i18n="nav.node">Node</span></a></li>
+        <li class="dropdown">
+          <a href="#" class="active"><span data-i18n="nav.more">Meer</span> ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="apis-json.html">JSON/APIs</a></li>
+            <li><a href="git-tutorial.html">Git & GitHub</a></li>
+            <li><a href="typescript-tutorial.html">TypeScript</a></li>
+            <li><a href="nextjs-tutorial.html">Next.js</a></li>
+            <li><a href="databases.html">Databases</a></li>
+            <li><a href="web-security.html">Web Security</a></li>
+            <li><a href="deployment.html">Deployment</a></li>
+            <li><a href="performance.html">Performance</a></li>
+            <li><a href="testing.html">Testing</a></li>
+            <li><a href="realtime-apps.html">Real-time</a></li>
+            <li><a href="ai-web-dev.html">AI Web Dev</a></li>
+            <li><a href="advanced-concepts.html">Advanced JS</a></li>
+          </ul>
+        </li>
+        <li><a href="projects.html"><span data-i18n="nav.projects">Projects</span></a></li>
+        <li><a href="challenges.html"><span data-i18n="nav.challenges">Challenges</span></a></li>
+        <li><a href="interview.html"><span data-i18n="nav.interview">Interview</span></a></li>
+      </ul>
+      <button class="theme-toggle" aria-label="Toggle theme">🌗</button>
+    </div>
+  </nav>
+
+
+  <div class="main-layout">
+    <aside class="sidebar">
+      <h3>Real-time Web</h3>
+      <div class="sidebar-section">
+        <h4>Real-time Basis</h4>
+        <ul>
+          <li><a href="#realtime-intro">Wat zijn WebSockets?</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="#socketio-intro">Introductie tot Socket.IO</a></li>
+        </ul>
+      </div>
+
+    </aside>
+
+    <main class="main-content">
+      <div class="container">
+        <h1>Bouw Live Applicaties</h1>
+        <p>Leer hoe je chats, live notificaties en realtime dashboards bouwt met de kracht van WebSockets en Socket.IO.</p>
+
+        <div id="realtime-intro" class="lesson">
+
+      <h2>Geen verversknop meer nodig</h2>
+      <p>Normaal gesproken vraagt de browser aan de server: "Heb je nieuwe data?". De server antwoordt, en de verbinding verbreekt. Met WebSockets blijft de verbinding open staan.</p>
+      
+      <div class="analogy">
+        <h4>De Walkie-Talkie Analogie</h4>
+        <p>Een normale website is als het sturen van een brief. Je stuurt een vraag, en een paar dagen later krijg je een brief terug. Een Real-time app met WebSockets is als een Walkie-Talkie. Je houdt de knop ingedrukt en kunt direct tegen elkaar praten. Zodra de één iets zegt, hoort de ander het meteen.</p>
+      </div>
+
+      <h3>Waar gebruik je dit voor?</h3>
+      <ul>
+        <li><strong>Chat Apps:</strong> Berichten die direct verschijnen.</li>
+        <li><strong>Live Notificaties:</strong> Een belletje als iemand je foto liket.</li>
+        <li><strong>Multiplayer Games:</strong> Zien hoe je tegenstander beweegt.</li>
+      </ul>
+    
+        </div>
+
+        <div id="socketio-intro" class="lesson">
+
+      <h2>Real-time makkelijk gemaakt</h2>
+      <p>Socket.IO is de populairste library om WebSockets te gebruiken. Het zorgt ervoor dat het altijd werkt, zelfs op oude browsers.</p>
+      
+      <div class="code-block">
+/* Server side (Node.js) */
+io.on('connection', (socket) => {
+  console.log('Iemand is verbonden!');
+  
+  socket.on('bericht', (data) => {
+    io.emit('nieuw-bericht', data); // Stuur naar iedereen!
+  });
+});
+      </div>
+    
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>JS Learn</h4>
+          <p>The premium platform for modern web development.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  
+  
+  <!-- i18next Translation -->
+  
+  
+  
+
+  <!-- i18next Translation -->
+  <script src="https://unpkg.com/i18next@21.6.10/dist/umd/i18next.min.js"></script>
+  <script src="js/i18n-init.js"></script>
+  <button id="lang-toggle" class="theme-toggle" style="margin-right: 10px;" onclick="toggleLanguage()">NL</button>
+</body>
+</html>

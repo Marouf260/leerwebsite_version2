@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 84: Native Bridge Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4ecca3;
+            --primary-bright: #10b981;
+            --primary-glow: rgba(78, 204, 163, 0.3);
+            
+            /* Dark Theme (Default) */
+            --bg: #0b0f1a;
+            --panel-bg: rgba(15, 23, 42, 0.9);
+            --border: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --surface: rgba(30, 41, 59, 0.5);
+            --code-bg: #0d1117;
+            --glass-blur: blur(40px);
+        }
+
+        body.light-theme {
+            --bg: #f0f4f8;
+            --panel-bg: rgba(255, 255, 255, 0.9);
+            --border: rgba(0, 0, 0, 0.08);
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --surface: rgba(255, 255, 255, 0.7);
+            --code-bg: #f8fafc;
+            --glass-blur: blur(10px);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: var(--bg);
+            background-image: 
+                radial-gradient(at 0% 0%, var(--primary-glow) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.05) 0, transparent 50%);
+            color: var(--text-main); 
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            transition: background 0.5s ease, color 0.5s ease;
+        }
+
+        /* Modern Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { 
+            background: rgba(128, 128, 128, 0.2); 
+            border-radius: 20px;
+            border: 2px solid transparent;
+            background-clip: content-box;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        .side-panel {
+            width: 450px;
+            background: var(--panel-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border-right: 1px solid var(--border);
+            height: 100%;
+            overflow-y: auto;
+            padding: 60px 40px;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            z-index: 100;
+            box-shadow: 20px 0 50px rgba(0,0,0,0.1);
+        }
+
+        .side-panel.collapsed {
+            transform: translateX(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .workspace {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+            overflow: auto;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .project-container {
+            background: var(--surface);
+            backdrop-filter: blur(20px);
+            border-radius: 48px;
+            padding: 60px;
+            width: 100%;
+            max-width: 1100px;
+            min-height: 400px;
+            box-shadow: 0 50px 100px -20px rgba(0,0,0,0.2), inset 0 0 0 1px rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            animation: containerEntrance 1s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: background 0.5s ease, border 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        @keyframes containerEntrance {
+            from { opacity: 0; transform: scale(0.95) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .toggle-btn {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            z-index: 200;
+            background: var(--surface);
+            backdrop-filter: blur(10px);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .side-panel h3 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        .side-panel h3::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 4px;
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .theme-btn {
+            position: fixed;
+            top: 30px;
+            left: 90px;
+            z-index: 200;
+            background: var(--surface);
+            backdrop-filter: blur(10px);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .toggle-btn:hover, .theme-btn:hover { 
+            background: var(--primary); 
+            color: #0f172a;
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 15px 30px var(--primary-glow);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.3s;
+        }
+        .back-link:hover { color: var(--primary); transform: translateX(-5px); }
+
+        h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 12px; letter-spacing: -1px; }
+        .project-meta { 
+            font-size: 0.75rem; 
+            color: var(--primary); 
+            font-weight: 800; 
+            text-transform: uppercase; 
+            margin-bottom: 24px; 
+            display: flex; 
+            align-items: center;
+            gap: 12px;
+            letter-spacing: 2px;
+        }
+        .project-meta::before { content: ''; width: 24px; height: 1px; background: var(--primary); }
+        
+        h2 { font-size: 1.25rem; margin: 32px 0 16px; display: flex; align-items: center; gap: 12px; color: var(--text-main); font-weight: 700; }
+        p { font-size: 1rem; line-height: 1.7; color: var(--text-muted); margin-bottom: 16px; }
+
+        .edu-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+        .edu-section:hover { transform: translateY(-3px); border-color: var(--primary); }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            padding: 16px 20px;
+            border-radius: 16px;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+        }
+        .checklist-item:hover { 
+            background: var(--nav-bg); 
+            border-color: var(--primary); 
+            transform: translateX(8px);
+        }
+        .checklist-item input {
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--primary);
+            border-radius: 6px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+            background: transparent;
+        }
+        .checklist-item input:checked { background: var(--primary); border-color: var(--primary); }
+        .checklist-item input:checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            color: #0f172a;
+            font-size: 14px;
+            font-weight: 900;
+        }
+        .checklist-item span, .side-panel li, .side-panel p, .side-panel span:not(.project-meta) { 
+            font-size: 0.95rem; 
+            color: var(--text-main) !important; 
+            font-weight: 500; 
+        }
+        .checklist-item.done { opacity: 0.5; filter: grayscale(1); }
+        .checklist-item.done span { text-decoration: line-through; }
+
+        pre {
+            background: var(--code-bg);
+            padding: 24px;
+            border-radius: 18px;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            margin: 20px 0;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.1);
+            transition: background 0.5s ease;
+        }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: #4ecca3; line-height: 1.6; }
+        /* Custom UI - SCOPED */
+        #project-app-container {
+            width: 100%;
+            height: 100%;
+        }
+        
+        
+        #project-app-container {
+            animation: projectFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            perspective: 1000px;
+        }
+        @keyframes projectFadeIn {
+            from { opacity: 0; transform: translateY(30px) rotateX(-5deg); filter: blur(10px); }
+            to { opacity: 1; transform: translateY(0) rotateX(0); filter: blur(0); }
+        }
+        #project-app-container h1, #project-app-container h2, #project-app-container .project-title {
+            background: linear-gradient(to bottom, #fff, #4ecca3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            margin-bottom: 28px;
+            letter-spacing: -1px;
+            filter: drop-shadow(0 0 15px rgba(78, 204, 163, 0.4));
+        }
+        #project-app-container button:not(.toggle-btn), 
+        #project-app-container .btn, 
+        #project-app-container .btn-primary,
+        #project-app-container .demo-btn {
+            background: linear-gradient(135deg, #4ecca3 0%, #10b981 100%);
+            color: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 16px 32px;
+            border-radius: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 10px 25px rgba(78, 204, 163, 0.4), inset 0 0 0 1px rgba(255,255,255,0.2);
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.85rem;
+            position: relative;
+            overflow: hidden;
+        }
+        #project-app-container button:not(.toggle-btn)::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+        #project-app-container button:not(.toggle-btn):hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(78, 204, 163, 0.6);
+            filter: brightness(1.2);
+        }
+        #project-app-container button:not(.toggle-btn):hover::after {
+            left: 100%;
+        }
+        #project-app-container button:active {
+            transform: translateY(0) scale(0.96);
+        }
+        #project-app-container input, #project-app-container textarea, #project-app-container select {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 16px 24px;
+            color: var(--text-main);
+            outline: none;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            backdrop-filter: blur(10px);
+        }
+        #project-app-container input:focus {
+            border-color: #4ecca3;
+            background: rgba(15, 23, 42, 0.8);
+            box-shadow: 0 0 0 4px rgba(78, 204, 163, 0.2);
+        }
+        /* Scoped Container Styling */
+        #project-app-container * {
+            transition: background 0.5s ease, color 0.5s ease, border 0.5s ease;
+        }
+
+        #project-app-container .project-area, 
+        #project-app-container .quiz-container, 
+        #project-app-container .tracker-container,
+        #project-app-container .app,
+        #project-app-container .container,
+        #project-app-container .board,
+        #project-app-container .column,
+        #project-app-container .task-column,
+        #project-app-container .kanban-column {
+            background: var(--surface) !important;
+            backdrop-filter: var(--glass-blur) !important;
+            border: 1px solid var(--border) !important;
+            border-radius: 40px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: auto;
+            min-width: 400px;
+            max-width: 1000px;
+        }
+        
+        #project-app-container [class*="card"], #project-app-container [class*="item"] {
+            background: var(--surface) !important;
+            color: var(--text-main) !important;
+            border: 1px solid var(--border) !important;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05) !important;
+        }
+
+        #project-app-container h1, #project-app-container h2, #project-app-container h3, #project-app-container h4 {
+            color: var(--text-main) !important;
+            background: none !important;
+            -webkit-text-fill-color: initial !important;
+            filter: none !important;
+        }
+        
+        #project-app-container .column, #project-app-container .task-column {
+            padding: 20px;
+            border-radius: 24px;
+            min-width: 280px;
+            margin: 10px;
+        }
+    #project-app-container *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+#project-app-container{
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: transparent; /* Scoped */ background-old: #0f172a;
+            min-height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2.5rem;
+            color: #f8fafc;
+        }
+
+#project-app-container .container{
+            background: #1e293b;
+            border-radius: 24px;
+            padding: 3rem;
+            max-width: 700px;
+            width: 100%;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid #334155;
+            text-align: center;
+        }
+
+#project-app-container h1{
+            color: #f8fafc;
+            margin-bottom: 0.5rem;
+            font-size: 2.4rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+#project-app-container .level{
+            display: block;
+            width: max-content;
+            margin: 0 auto 2.5rem;
+            padding: 0.35rem 1.2rem;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+#project-app-container .description{
+            color: #cbd5e1;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+#project-app-container .project-area{
+            background: #0f172a;
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            margin: 1.5rem 0 2.5rem 0;
+            border: 1px solid #334155;
+            box-shadow: inset 0 2px 15px rgba(0, 0, 0, 0.4);
+        }
+
+#project-app-container .article-card{
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #334155;
+            margin-bottom: 25px;
+            text-align: left;
+            transition: transform 0.3s ease;
+        }
+
+#project-app-container .article-card:hover{
+            transform: translateY(-5px);
+            border-color: #3b82f6;
+        }
+
+#project-app-container .article-card h2{
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+            color: #f8fafc;
+            font-weight: 800;
+        }
+
+#project-app-container .article-card p{
+            color: #cbd5e1;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+#project-app-container .share-btn{
+            width: 100%;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+#project-app-container .share-btn:hover{
+            background: #2563eb;
+            transform: scale(1.02);
+            box-shadow: 0 15px 30px rgba(59, 130, 246, 0.4);
+        }
+
+#project-app-container .share-btn:active{
+            transform: scale(0.98);
+        }
+
+#project-app-container .unsupported-banner{
+            display: none;
+            color: #fca5a5;
+            background: rgba(239, 68, 68, 0.1);
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            margin-top: 20px;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            font-weight: 600;
+        }
+
+
+#project-app-container .explanation,
+#project-app-container .concepts,
+#project-app-container .step-by-step,
+#project-app-container .instructions,
+#project-app-container .tips{
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid #334155;
+            color: #e2e8f0;
+            text-align: left;
+        }
+
+#project-app-container .explanation{
+            border-left: 4px solid #f59e0b;
+            margin-top: 4rem;
+        }
+
+#project-app-container .concepts{
+            border-left: 4px solid #0ea5e9;
+        }
+
+#project-app-container .step-by-step{
+            border-left: 4px solid #94a3b8;
+        }
+
+#project-app-container .instructions{
+            border-left: 4px solid #3b82f6;
+        }
+
+#project-app-container .tips{
+            border-left: 4px solid #10b981;
+        }
+
+#project-app-container h3{
+            color: #f8fafc;
+            margin-bottom: 1rem;
+        }
+
+#project-app-container ul{
+            margin-left: 1.5rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+#project-app-container .code-example{
+            background: #0f172a;
+            color: #abb2bf;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            border: 1px solid #334155;
+        }
+
+#project-app-container .code-example .keyword{
+            color: #c678dd;
+        }
+
+#project-app-container .code-example .function{
+            color: #61afef;
+        }
+
+#project-app-container .code-example .string{
+            color: #98c379;
+        }
+
+#project-app-container .code-example .comment{
+            color: #5c6370;
+            font-style: italic;
+        }
+
+#project-app-container .expand-btn{
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: #cbd5e1;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 2rem;
+            transition: all 0.2s;
+        }
+
+#project-app-container .expand-btn:hover{
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+#project-app-container .expandable{
+            display: none;
+        }
+
+#project-app-container .expandable.show{
+            display: block;
+        }
+
+#project-app-container .back-link{
+            display: inline-block;
+            margin-top: 1.5rem;
+            color: #60a5fa;
+            text-decoration: none;
+            font-weight: 600;
+            text-align: center;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <button class="toggle-btn" onclick="togglePanel()" title="Instructies verbergen/tonen">📖</button>
+    <button class="theme-btn" id="themeToggle" onclick="toggleTheme()" title="Switch Light/Dark Mode">🌙</button>
+    
+    <aside class="side-panel" id="sidePanel">
+        <a href="../../oefenen.html" class="back-link">← Terug naar galerij</a>
+        <span class="project-meta">Project 84 • Web Share API</span>
+        <h1>Native Bridge Studio</h1>
+        
+        <div class="edu-section">
+            <h2>🎯 Leerdoelen</h2>
+            <div class="extracted-theory"><p>De Web Share API geeft je website de kracht om data (tekst, links, bestanden) door te geven aan andere
+                geïnstalleerde apps.</p>
+            <ul>
+                <li><strong>Feature Detection:</strong> Veilig controleren of een browser de API ondersteunt met de
+                    <code>navigator</code> object check.</li>
+                <li><strong>Async Handling:</strong> Werken met Promises om te wachten op de keuze van de gebruiker.
+                </li>
+                <li><strong>OS Interaction:</strong> Begrijpen dat de UI verzorgd wordt door het systeem
+                    (iOS/Android/Windows), niet door je eigen CSS.</li>
+            </ul></div>
+        </div>
+
+        <div class="edu-section">
+            <h2>📝 Takenlijst</h2>
+            <ul class="checklist" id="checklist">
+                 <li class="checklist-item"><input type="checkbox"><span>Bouw de functionaliteit volgens de code.</span></li>
+            </ul>
+        </div>
+
+        <div class="edu-section" style="margin-bottom: 0;">
+            <h2>💻 Oplossing</h2>
+            <pre><code>const shareBtn = document.getElementById('share-btn');
+        const unsupportedBanner = document.getElementById('unsupported');
+
+        shareBtn.addEventListener('click', async () =&gt; {
+            // Stap 1: Check support
+            if (navigator.share) {
+                try {
+                    // Stap 2: Bouw het share object
+                    const shareData = {
+                        title: 'Native Bridge Project 🚀',
+                        text: 'Wist je dat je native OS features kunt aanspreken via de browser? Check dit project!',
+                        url: window.location.href // Deelt de huidige pagina
+                    };
+
+                    // Stap 3: Deel commando uitvoeren
+                    await navigator.share(shareData);
+                    console.log("Succesvol gedeeld!");
+
+                } catch (err) {
+                    // AbortError is normaal: de gebruiker sloot het menu zelf
+                    if (err.name !== 'AbortError') {
+                        console.error("Er ging iets mis bij het delen:", err);
+                        alert("Er is een onverwachte fout opgetreden bij het delen.");
+                    }
+                }
+            } else {
+                // Stap 4: Fallback tonen
+                unsupportedBanner.style.display = 'block';
+                setTimeout(() =&gt; {
+                    unsupportedBanner.style.display = 'none';
+                }, 10000);
+            }
+        });</code></pre>
+        </div>
+    </aside>
+
+    <main class="workspace" id="workspace">
+        <div class="project-container">
+            <div id="project-app-container">
+                <div class="project-area">
+            <div class="article-card">
+                <h2>Breek uit de Browser-Sandbox 🛠️</h2>
+                <p>Moderne websites kunnen direct communiceren met het deel-systeem van je apparaat. Dit zorgt voor een
+                    naadloze ervaring die precies aanvoelt als een native app.</p>
+
+                <button class="share-btn" id="share-btn">Deel Dit Project 📤</button>
+            </div>
+
+            <div class="unsupported-banner" id="unsupported">
+                ⚠️ Je browser ondersteunt de Web Share API niet. Gebruik een mobiele browser of Safari/Edge voor de
+                volledige ervaring.
+            </div>
+        </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function togglePanel() {
+            const panel = document.getElementById('sidePanel');
+            panel.classList.toggle('collapsed');
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.getElementById('themeToggle');
+            const isLight = body.classList.toggle('light-theme');
+            btn.textContent = isLight ? '☀️' : '🌙';
+            localStorage.setItem('js-learn-theme', isLight ? 'light' : 'dark');
+        }
+
+        // Apply theme on load
+        (function() {
+            const savedTheme = localStorage.getItem('js-learn-theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-theme');
+                document.getElementById('themeToggle').textContent = '☀️';
+            }
+        })();
+
+        document.querySelectorAll('.checklist-item').forEach(item => {
+            const cb = item.querySelector('input');
+            item.addEventListener('click', (e) => {
+                if(e.target !== cb) cb.checked = !cb.checked;
+                item.classList.toggle('done', cb.checked);
+            });
+        });
+
+        (function() {
+            const shareBtn = document.getElementById('share-btn');
+        const unsupportedBanner = document.getElementById('unsupported');
+
+        shareBtn.addEventListener('click', async () => {
+            // Stap 1: Check support
+            if (navigator.share) {
+                try {
+                    // Stap 2: Bouw het share object
+                    const shareData = {
+                        title: 'Native Bridge Project 🚀',
+                        text: 'Wist je dat je native OS features kunt aanspreken via de browser? Check dit project!',
+                        url: window.location.href // Deelt de huidige pagina
+                    };
+
+                    // Stap 3: Deel commando uitvoeren
+                    await navigator.share(shareData);
+                    console.log("Succesvol gedeeld!");
+
+                } catch (err) {
+                    // AbortError is normaal: de gebruiker sloot het menu zelf
+                    if (err.name !== 'AbortError') {
+                        console.error("Er ging iets mis bij het delen:", err);
+                        alert("Er is een onverwachte fout opgetreden bij het delen.");
+                    }
+                }
+            } else {
+                // Stap 4: Fallback tonen
+                unsupportedBanner.style.display = 'block';
+                setTimeout(() => {
+                    unsupportedBanner.style.display = 'none';
+                }, 10000);
+            }
+        });
+        })();
+    </script>
+</body>
+</html>

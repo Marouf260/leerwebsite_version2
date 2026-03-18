@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 2: Tekst Wijzigen</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4ecca3;
+            --primary-bright: #10b981;
+            --primary-glow: rgba(78, 204, 163, 0.3);
+            
+            /* Dark Theme (Default) */
+            --bg: #0b0f1a;
+            --panel-bg: rgba(15, 23, 42, 0.9);
+            --border: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --surface: rgba(30, 41, 59, 0.5);
+            --code-bg: #0d1117;
+            --glass-blur: blur(40px);
+        }
+
+        body.light-theme {
+            --bg: #f0f4f8;
+            --panel-bg: rgba(255, 255, 255, 0.9);
+            --border: rgba(0, 0, 0, 0.08);
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --surface: rgba(255, 255, 255, 0.7);
+            --code-bg: #f8fafc;
+            --glass-blur: blur(10px);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: var(--bg);
+            background-image: 
+                radial-gradient(at 0% 0%, var(--primary-glow) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.05) 0, transparent 50%);
+            color: var(--text-main); 
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            transition: background 0.5s ease, color 0.5s ease;
+        }
+
+        /* Modern Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { 
+            background: rgba(128, 128, 128, 0.2); 
+            border-radius: 20px;
+            border: 2px solid transparent;
+            background-clip: content-box;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        .side-panel {
+            width: 450px;
+            background: var(--panel-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border-right: 1px solid var(--border);
+            height: 100%;
+            overflow-y: auto;
+            padding: 60px 40px;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            z-index: 100;
+            box-shadow: 20px 0 50px rgba(0,0,0,0.1);
+        }
+
+        .side-panel.collapsed {
+            transform: translateX(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .workspace {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+            overflow: auto;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .project-container {
+            background: var(--surface);
+            backdrop-filter: blur(20px);
+            border-radius: 48px;
+            padding: 60px;
+            width: 100%;
+            max-width: 1100px;
+            min-height: 400px;
+            box-shadow: 0 50px 100px -20px rgba(0,0,0,0.2), inset 0 0 0 1px rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            animation: containerEntrance 1s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: background 0.5s ease, border 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        @keyframes containerEntrance {
+            from { opacity: 0; transform: scale(0.95) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .toggle-btn {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            z-index: 200;
+            background: var(--surface);
+            backdrop-filter: blur(10px);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .side-panel h3 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        .side-panel h3::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 4px;
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .theme-btn {
+            position: fixed;
+            top: 30px;
+            left: 90px;
+            z-index: 200;
+            background: var(--surface);
+            backdrop-filter: blur(10px);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .toggle-btn:hover, .theme-btn:hover { 
+            background: var(--primary); 
+            color: #0f172a;
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 15px 30px var(--primary-glow);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.3s;
+        }
+        .back-link:hover { color: var(--primary); transform: translateX(-5px); }
+
+        h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 12px; letter-spacing: -1px; }
+        .project-meta { 
+            font-size: 0.75rem; 
+            color: var(--primary); 
+            font-weight: 800; 
+            text-transform: uppercase; 
+            margin-bottom: 24px; 
+            display: flex; 
+            align-items: center;
+            gap: 12px;
+            letter-spacing: 2px;
+        }
+        .project-meta::before { content: ''; width: 24px; height: 1px; background: var(--primary); }
+        
+        h2 { font-size: 1.25rem; margin: 32px 0 16px; display: flex; align-items: center; gap: 12px; color: var(--text-main); font-weight: 700; }
+        p { font-size: 1rem; line-height: 1.7; color: var(--text-muted); margin-bottom: 16px; }
+
+        .edu-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+        .edu-section:hover { transform: translateY(-3px); border-color: var(--primary); }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            padding: 16px 20px;
+            border-radius: 16px;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+        }
+        .checklist-item:hover { 
+            background: var(--nav-bg); 
+            border-color: var(--primary); 
+            transform: translateX(8px);
+        }
+        .checklist-item input {
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--primary);
+            border-radius: 6px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+            background: transparent;
+        }
+        .checklist-item input:checked { background: var(--primary); border-color: var(--primary); }
+        .checklist-item input:checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            color: #0f172a;
+            font-size: 14px;
+            font-weight: 900;
+        }
+        .checklist-item span, .side-panel li, .side-panel p, .side-panel span:not(.project-meta) { 
+            font-size: 0.95rem; 
+            color: var(--text-main) !important; 
+            font-weight: 500; 
+        }
+        .checklist-item.done { opacity: 0.5; filter: grayscale(1); }
+        .checklist-item.done span { text-decoration: line-through; }
+
+        pre {
+            background: var(--code-bg);
+            padding: 24px;
+            border-radius: 18px;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            margin: 20px 0;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.1);
+            transition: background 0.5s ease;
+        }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: #4ecca3; line-height: 1.6; }
+        /* Custom UI - SCOPED */
+        #project-app-container {
+            width: 100%;
+            height: 100%;
+        }
+        
+        
+        #project-app-container {
+            animation: projectFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            perspective: 1000px;
+        }
+        @keyframes projectFadeIn {
+            from { opacity: 0; transform: translateY(30px) rotateX(-5deg); filter: blur(10px); }
+            to { opacity: 1; transform: translateY(0) rotateX(0); filter: blur(0); }
+        }
+        #project-app-container h1, #project-app-container h2, #project-app-container .project-title {
+            background: linear-gradient(to bottom, #fff, #4ecca3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            margin-bottom: 28px;
+            letter-spacing: -1px;
+            filter: drop-shadow(0 0 15px rgba(78, 204, 163, 0.4));
+        }
+        #project-app-container button:not(.toggle-btn), 
+        #project-app-container .btn, 
+        #project-app-container .btn-primary,
+        #project-app-container .demo-btn {
+            background: linear-gradient(135deg, #4ecca3 0%, #10b981 100%);
+            color: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 16px 32px;
+            border-radius: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 10px 25px rgba(78, 204, 163, 0.4), inset 0 0 0 1px rgba(255,255,255,0.2);
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.85rem;
+            position: relative;
+            overflow: hidden;
+        }
+        #project-app-container button:not(.toggle-btn)::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+        #project-app-container button:not(.toggle-btn):hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(78, 204, 163, 0.6);
+            filter: brightness(1.2);
+        }
+        #project-app-container button:not(.toggle-btn):hover::after {
+            left: 100%;
+        }
+        #project-app-container button:active {
+            transform: translateY(0) scale(0.96);
+        }
+        #project-app-container input, #project-app-container textarea, #project-app-container select {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 16px 24px;
+            color: var(--text-main);
+            outline: none;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            backdrop-filter: blur(10px);
+        }
+        #project-app-container input:focus {
+            border-color: #4ecca3;
+            background: rgba(15, 23, 42, 0.8);
+            box-shadow: 0 0 0 4px rgba(78, 204, 163, 0.2);
+        }
+        /* Scoped Container Styling */
+        #project-app-container * {
+            transition: background 0.5s ease, color 0.5s ease, border 0.5s ease;
+        }
+
+        #project-app-container .project-area, 
+        #project-app-container .quiz-container, 
+        #project-app-container .tracker-container,
+        #project-app-container .app,
+        #project-app-container .container,
+        #project-app-container .board,
+        #project-app-container .column,
+        #project-app-container .task-column,
+        #project-app-container .kanban-column {
+            background: var(--surface) !important;
+            backdrop-filter: var(--glass-blur) !important;
+            border: 1px solid var(--border) !important;
+            border-radius: 40px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: auto;
+            min-width: 400px;
+            max-width: 1000px;
+        }
+        
+        #project-app-container [class*="card"], #project-app-container [class*="item"] {
+            background: var(--surface) !important;
+            color: var(--text-main) !important;
+            border: 1px solid var(--border) !important;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05) !important;
+        }
+
+        #project-app-container h1, #project-app-container h2, #project-app-container h3, #project-app-container h4 {
+            color: var(--text-main) !important;
+            background: none !important;
+            -webkit-text-fill-color: initial !important;
+            filter: none !important;
+        }
+        
+        #project-app-container .column, #project-app-container .task-column {
+            padding: 20px;
+            border-radius: 24px;
+            min-width: 280px;
+            margin: 10px;
+        }
+    #project-app-container *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+#project-app-container{
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: transparent; /* Scoped */ background-old: radial-gradient(circle at top right, #1e293b, #0f172a);
+            min-height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+#project-app-container .container{
+            background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 24px;
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+#project-app-container h1{
+            color: #f8fafc;
+            margin-bottom: 0.5rem;
+        }
+
+#project-app-container .level{
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(40, 167, 69, 0.1);
+            color: #a5d6a7;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+#project-app-container .description{
+            color: #cbd5e1;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+#project-app-container .project-area{
+            
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+#project-app-container .demo-btn{
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+#project-app-container .demo-btn:hover{
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+#project-app-container .instructions{
+            background: rgba(33, 150, 243, 0.1);
+            border-left: 4px solid #2196F3;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+
+#project-app-container .instructions h3{
+            color: #90caf9;
+            margin-bottom: 0.5rem;
+        }
+
+#project-app-container .instructions ul{
+            margin-left: 1.5rem;
+            color: #cbd5e1;
+        }
+
+#project-app-container .instructions li{
+            margin-bottom: 0.25rem;
+        }
+
+#project-app-container .back-link{
+            display: inline-block;
+            margin-top: 1rem;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+#project-app-container .back-link:hover{
+            text-decoration: underline;
+        }
+
+#project-app-container .explanation{
+background: rgba(255, 193, 7, 0.1);
+            border-left: 4px solid #ffc107;
+            padding: 1.5rem;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+        }
+
+#project-app-container .explanation h3{
+            color: #fef3c7;
+            margin-bottom: 1rem;
+        }
+
+#project-app-container .explanation p{
+            color: #fef3c7;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+#project-app-container .code-example{
+            background: #282c34;
+            color: #abb2bf;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+
+#project-app-container .code-example pre{
+            margin: 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+#project-app-container .code-example .comment{
+            color: #5c6370;
+        }
+
+#project-app-container .code-example .keyword{
+            color: #c678dd;
+        }
+
+#project-app-container .code-example .string{
+            color: #98c379;
+        }
+
+#project-app-container .code-example .function{
+            color: #61afef;
+        }
+
+#project-app-container .concepts{
+            background: rgba(23, 162, 184, 0.1);
+            border-left: 4px solid #17a2b8;
+            padding: 1.5rem;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+        }
+
+#project-app-container .concepts h3{
+            color: #80deea;
+            margin-bottom: 1rem;
+        }
+
+#project-app-container .concepts ul{
+            margin-left: 1.5rem;
+            color: #80deea;
+        }
+
+#project-app-container .concepts li{
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+#project-app-container .tips{
+            background: rgba(40, 167, 69, 0.1);
+            border-left: 4px solid #28a745;
+            padding: 1.5rem;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+        }
+
+#project-app-container .tips h3{
+            color: #a5d6a7;
+            margin-bottom: 1rem;
+        }
+
+#project-app-container .tips ul{
+            margin-left: 1.5rem;
+            color: #a5d6a7;
+        }
+
+#project-app-container .tips li{
+            margin-bottom: 0.5rem;
+        }
+
+#project-app-container .step-by-step{
+            background: rgba(220, 53, 69, 0.1);
+            border-left: 4px solid #dc3545;
+            padding: 1.5rem;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+        }
+
+#project-app-container .step-by-step h3{
+            color: #f8f1f1;
+            margin-bottom: 1rem;
+        }
+
+#project-app-container .step{
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(114, 28, 36, 0.2);
+        }
+
+#project-app-container .step:last-child{
+            border-bottom: none;
+        }
+
+#project-app-container .step h4{
+            color: #f8f1f1;
+            margin-bottom: 0.5rem;
+        }
+
+#project-app-container .step p{
+            color: #f8f1f1;
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+
+#project-app-container .expand-btn{
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 1rem;
+            font-weight: 600;
+        }
+
+#project-app-container .expand-btn:hover{
+            background: #5568d3;
+        }
+
+#project-app-container .expandable{
+            display: none;
+            margin-top: 1rem;
+        }
+
+#project-app-container .expandable.show{
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <button class="toggle-btn" onclick="togglePanel()" title="Instructies verbergen/tonen">📖</button>
+    <button class="theme-btn" id="themeToggle" onclick="toggleTheme()" title="Switch Light/Dark Mode">🌙</button>
+    
+    <aside class="side-panel" id="sidePanel">
+        <a href="../../oefenen.html" class="back-link">← Terug naar galerij</a>
+        <span class="project-meta">Project 2 • Beginner</span>
+        <h1>Tekst Wijzigen</h1>
+        
+        <div class="edu-section">
+            <h2>🎯 Leerdoelen</h2>
+            <div class="extracted-theory"><p>In dit project leer je hoe je tekst dynamisch kunt wijzigen in een HTML element. Je leert:</p>
+            <ul style="margin-left: 1.5rem; color: #fef3c7;">
+                <li>Elementen selecteren met getElementById</li>
+                <li>Event listeners toevoegen aan knoppen</li>
+                <li>De textContent eigenschap gebruiken om tekst te wijzigen</li>
+                <li>Het verschil tussen textContent en innerHTML begrijpen</li>
+            </ul></div>
+        </div>
+
+        <div class="edu-section">
+            <h2>📝 Takenlijst</h2>
+            <ul class="checklist" id="checklist">
+                 <li class="checklist-item"><input type="checkbox"><span>Bouw de functionaliteit volgens de code.</span></li>
+            </ul>
+        </div>
+
+        <div class="edu-section" style="margin-bottom: 0;">
+            <h2>💻 Oplossing</h2>
+            <pre><code>const tekst = document.getElementById('change-text');
+        const knop = document.getElementById('change-btn');
+
+        knop.addEventListener('click', function() {
+            tekst.textContent = 'Tekst is gewijzigd!';
+        });
+        
+        // Functie voor uitbreidingen toggle</code></pre>
+        </div>
+    </aside>
+
+    <main class="workspace" id="workspace">
+        <div class="project-container">
+            <div id="project-app-container">
+                <div class="project-area">
+            <p id="change-text">Originele tekst</p>
+            <button id="change-btn" class="demo-btn">Wijzig Tekst</button>
+        </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function togglePanel() {
+            const panel = document.getElementById('sidePanel');
+            panel.classList.toggle('collapsed');
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.getElementById('themeToggle');
+            const isLight = body.classList.toggle('light-theme');
+            btn.textContent = isLight ? '☀️' : '🌙';
+            localStorage.setItem('js-learn-theme', isLight ? 'light' : 'dark');
+        }
+
+        // Apply theme on load
+        (function() {
+            const savedTheme = localStorage.getItem('js-learn-theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-theme');
+                document.getElementById('themeToggle').textContent = '☀️';
+            }
+        })();
+
+        document.querySelectorAll('.checklist-item').forEach(item => {
+            const cb = item.querySelector('input');
+            item.addEventListener('click', (e) => {
+                if(e.target !== cb) cb.checked = !cb.checked;
+                item.classList.toggle('done', cb.checked);
+            });
+        });
+
+        (function() {
+            const tekst = document.getElementById('change-text');
+        const knop = document.getElementById('change-btn');
+
+        knop.addEventListener('click', function() {
+            tekst.textContent = 'Tekst is gewijzigd!';
+        });
+        
+        // Functie voor uitbreidingen toggle
+        })();
+    </script>
+</body>
+</html>

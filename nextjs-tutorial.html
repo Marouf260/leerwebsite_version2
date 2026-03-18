@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Next.js Tutorial - JS Learn</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+  
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo"><span data-i18n="nav.home">JS Learn</span></a>
+      <button class="mobile-menu-toggle">☰</button>
+      <ul class="nav-menu">
+        <li><a href="index.html"><span data-i18n="nav.home">Home</span></a></li>
+        <li><a href="html-tutorial.html"><span data-i18n="nav.html">HTML</span></a></li>
+        <li><a href="css-tutorial.html"><span data-i18n="nav.css">CSS</span></a></li>
+        <li><a href="js-tutorials.html"><span data-i18n="nav.js">JS</span></a></li>
+        <li><a href="react-tutorials.html"><span data-i18n="nav.react">React</span></a></li>
+        <li><a href="nodejs-tutorials.html"><span data-i18n="nav.node">Node</span></a></li>
+        <li class="dropdown">
+          <a href="#" class="active"><span data-i18n="nav.more">Meer</span> ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="apis-json.html">JSON/APIs</a></li>
+            <li><a href="git-tutorial.html">Git & GitHub</a></li>
+            <li><a href="typescript-tutorial.html">TypeScript</a></li>
+            <li><a href="nextjs-tutorial.html">Next.js</a></li>
+            <li><a href="databases.html">Databases</a></li>
+            <li><a href="web-security.html">Web Security</a></li>
+            <li><a href="deployment.html">Deployment</a></li>
+            <li><a href="performance.html">Performance</a></li>
+            <li><a href="testing.html">Testing</a></li>
+            <li><a href="realtime-apps.html">Real-time</a></li>
+            <li><a href="ai-web-dev.html">AI Web Dev</a></li>
+            <li><a href="advanced-concepts.html">Advanced JS</a></li>
+          </ul>
+        </li>
+        <li><a href="projects.html"><span data-i18n="nav.projects">Projects</span></a></li>
+        <li><a href="challenges.html"><span data-i18n="nav.challenges">Challenges</span></a></li>
+        <li><a href="interview.html"><span data-i18n="nav.interview">Interview</span></a></li>
+      </ul>
+      <button class="theme-toggle" aria-label="Toggle theme">🌗</button>
+    </div>
+  </nav>
+
+
+  <div class="main-layout">
+    <aside class="sidebar">
+      <h3>Next.js Framework</h3>
+      <div class="sidebar-section">
+        <h4>1. NEXT.JS BASIS</h4>
+        <ul>
+          <li><a href="#next-intro">Wat is Next.js?</a></li>
+          <li><a href="#next-setup">Project Opzetten</a></li>
+          <li><a href="#next-architecture">Next.js Architectuur</a></li>
+          <li><a href="#next-file-structure">File Structuur</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>2. ROUTING</h4>
+        <ul>
+          <li><a href="#next-routing">Basis Routing</a></li>
+          <li><a href="#next-dynamic-routes">Dynamic Routes</a></li>
+          <li><a href="#next-nested-routes">Nested Routes</a></li>
+          <li><a href="#next-middleware">Middleware</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>3. RENDERING</h4>
+        <ul>
+          <li><a href="#next-rendering">SSR vs SSG vs CSR</a></li>
+          <li><a href="#next-server-components">Server Components</a></li>
+          <li><a href="#next-client-components">Client Components</a></li>
+          <li><a href="#next-streaming">Streaming</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>4. DATA FETCHING</h4>
+        <ul>
+          <li><a href="#next-data-fetching">Data Fetching Methods</a></li>
+          <li><a href="#next-api-routes">API Routes</a></li>
+          <li><a href="#next-server-actions">Server Actions</a></li>
+          <li><a href="#next-caching">Caching Strategies</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>5. STYLING & OPTIMALISATIE</h4>
+        <ul>
+          <li><a href="#next-styling">CSS & Styling</a></li>
+          <li><a href="#next-images">Image Optimalisatie</a></li>
+          <li><a href="#next-fonts">Font Optimalisatie</a></li>
+          <li><a href="#next-scripts">Script Optimalisatie</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>6. ADVANCED FEATURES</h4>
+        <ul>
+          <li><a href="#next-authentication">Authentication</a></li>
+          <li><a href="#next-internationalization">Internationalization</a></li>
+          <li><a href="#next-testing">Testing Next.js</a></li>
+          <li><a href="#next-typescript">TypeScript Integration</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>7. DEPLOYMENT</h4>
+        <ul>
+          <li><a href="#next-deployment">Deployment Opties</a></li>
+          <li><a href="#next-vercel">Vercel Deploy</a></li>
+          <li><a href="#next-performance">Performance Monitoring</a></li>
+          <li><a href="#next-production">Production Best Practices</a></li>
+        </ul>
+      </div>
+
+    </aside>
+
+    <main class="main-content">
+      <div class="container">
+        <h1>Next.js Masterclass (Complete Beginners Editie)</h1>
+        <p>Ontdek het meest populaire React framework ter wereld. Leer hoe je razendsnelle, SEO-vriendelijke webapplicaties bouwt. Van 0% kennis naar 100% Next.js meesterschap!</p>
+        
+        <div class="progress-indicator">
+          <h3>🎯 Leerdoelen voor deze module:</h3>
+          <ul>
+            <li>✅ Next.js fundamentals en architectuur begrijpen</li>
+            <li>✅ Server-side en static rendering toepassen</li>
+            <li>✅ API routes en data fetching</li>
+            <li>✅ Performance optimalisatie</li>
+            <li>✅ Deployment en production ready apps</li>
+            <li>✅ Full-stack Next.js projecten bouwen</li>
+          </ul>
+        </div>
+
+        <div id="next-intro" class="lesson">
+
+      <h2>Next.js: De krachtcentrale van React</h2>
+      <p>Next.js is een framework dat bovenop React is gebouwd. Waar React zich vooral richt op de "bouwstenen" (componenten), regelt Next.js de hele "architectuur" van je huis.</p>
+      
+      <div class="analogy">
+        <h4>De Prefab-Huis Analogie</h4>
+        <p>In React moet je alles zelf regelen: de fundering, de muren, de ramen. In Next.js krijg je een "prefab" huis. De basis staat al, de ramen zitten erin, en de loodgieter is al langs geweest. Jij hoeft alleen nog maar de meubels (jouw unieke functies) te plaatsen.</p>
+      </div>
+
+      <h3>🎯 Wat maakt Next.js zo speciaal?</h3>
+      
+      <h4>1. Zero-Config Setup</h4>
+      <p>Next.js werkt out-of-the-box. Geen complexe webpack configuraties of build tools nodig. Installeer en begin met bouwen!</p>
+      
+      <h4>2. Hybrid Rendering</h4>
+      <p>Kies per pagina hoe je wilt renderen: Server-Side, Static, of Client-Side. De flexibiliteit van drie methoden in één framework.</p>
+      
+      <h4>3. Built-in Performance</h4>
+      <p>Automatische code splitting, image optimalisatie, en caching. Next.js zorgt dat je app razendsnel is.</p>
+      
+      <h4>4. Full-Stack Capabilities</h4>
+      <p>Bouw complete applicaties met API routes, authentication, en database integratie - allemaal in één project.</p>
+
+      <h3>🔧 Probleem Oplossen: React vs Next.js</h3>
+      
+      <h4>Probleem 1: SEO en Performance</h4>
+      <div class="code-block">
+// ❌ React (Create React App) - Client-Side Rendering
+// index.html
+&lt;div id="root"&gt;</div>
+// Google ziet alleen een lege div!
+
+// JavaScript laadt en bouwt de pagina
+function App() {
+  const [posts, setPosts] = useState([]);
+  
+  useEffect(() => {
+    fetch('/api/posts')
+      .then(res => res.json())
+      .then(data => setPosts(data));
+  }, []);
+  
+  return (
+    <div>
+      <h1>Blog Posts</h1>
+      {posts.map(post => (
+        <article key={post.id}>
+          <h2>{post.title}</h2>
+          <p>{post.content}</p>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+// Problemen:
+// 1. SEO: Google ziet geen content
+// 2. Performance: Eerst lege pagina, dan content
+// 3. Loading: User ziet spinner
+      </div>
+      
+      <div class="code-block">
+// ✅ Next.js - Server-Side Rendering
+// pages/blog.js
+
+// Data wordt op de server opgehaald
+export async function getServerSideProps() {
+  const res = await fetch('https://api.example.com/posts');
+  const posts = await res.json();
+  
+  return { props: { posts } };
+}
+
+function BlogPage({ posts }) {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Blog Posts&lt;/h1&gt;
+      {posts.map(post =&gt; (
+        &lt;article key={post.id}&gt;
+          &lt;h2&gt;{post.title}&lt;/h2&gt;
+          &lt;p&gt;{post.content}&lt;/p&gt;
+        &lt;/article&gt;
+      ))}
+    </div>
+  );
+}
+
+// Voordelen:
+// 1. SEO: Google ziet de volledige HTML
+// 2. Performance: Direct content zichtbaar
+// 3. Loading: Geen spinner, direct resultaat
+      </div>
+
+      <h4>Probleem 2: Routing en API's</h4>
+      <div class="code-block">
+// ❌ React - Externe libraries nodig
+// npm install react-router-dom
+// npm install axios
+
+// App.js
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import axios from 'axios';
+
+function App() {
+  return (
+    &lt;BrowserRouter&gt;
+      &lt;Routes&gt;
+        &lt;Route path="/" element={&lt;HomePage /&gt;} /&gt;
+        &lt;Route path="/about" element={&lt;AboutPage /&gt;} /&gt;
+        &lt;Route path="/api/posts" element={&lt;PostAPI /&gt;} /&gt;
+      &lt;/Routes&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}
+
+// API calls in componenten
+function HomePage() {
+  const [data, setData] = useState([]);
+  
+  useEffect(() =&gt; {
+    axios.get('/api/posts').then(setData);
+  }, []);
+  
+  return &lt;div&gt;{/* content */}</div>;
+}
+
+// Problemen:
+// 1. Veel dependencies nodig
+// 2. Complex routing setup
+// 3. API en frontend gemixed
+      </div>
+      
+      <div class="code-block">
+// ✅ Next.js - Alles ingebouwd
+// pages/index.js
+export default function HomePage() {
+  return &lt;h1&gt;Home Page&lt;/h1&gt;;
+}
+
+// pages/about.js
+export default function AboutPage() {
+  return &lt;h1&gt;About Us&lt;/h1&gt;;
+}
+
+// pages/api/posts.js - Backend API!
+export default function handler(req, res) {
+  // Database logic hier
+  res.status(200).json([
+    { id: 1, title: 'First Post', content: '...' },
+    { id: 2, title: 'Second Post', content: '...' }
+  ]);
+}
+
+// Voordelen:
+// 1. Geen routing library nodig
+// 2. File-based routing
+// 3. API routes ingebouwd
+// 4. Frontend en backend gescheiden
+      </div>
+
+      <h3>🎮 Praktische Oefening: E-commerce Site</h3>
+      <p>Laten we een simpele product pagina bouwen:</p>
+      
+      <div class="code-block">
+// React versie - Complex!
+// ProductPage.js
+function ProductPage() {
+  const [product, setProduct] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  
+  useEffect(() =&gt; {
+    fetch('/api/products/123')
+      .then(res =&gt; {
+        if (!res.ok) throw new Error('Product not found');
+        return res.json();
+      })
+      .then(data =&gt; setProduct(data))
+      .catch(err =&gt; setError(err.message))
+      .finally(() =&gt; setLoading(false));
+  }, []);
+  
+  if (loading) return &lt;Spinner /&gt;;
+  if (error) return &lt;ErrorMessage error={error} /&gt;;
+  if (!product) return &lt;NotFound /&gt;;
+  
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;{product.name}&lt;/h1&gt;
+      &lt;p&gt;{product.description}&lt;/p&gt;
+      &lt;p&gt;€{product.price}&lt;/p&gt;
+      &lt;AddToCartButton productId={product.id} /&gt;
+    </div>
+  );
+}
+
+// Next.js versie - Simpel en performant!
+// pages/products/[id].js
+
+export async function getServerSideProps({ params }) {
+  try {
+    const res = await fetch(`https://api.example.com/products/${params.id}`);
+    
+    if (!res.ok) {
+      return { notFound: true };
+    }
+    
+    const product = await res.json();
+    
+    return { props: { product } };
+  } catch (error) {
+    return { props: { error: error.message } };
+  }
+}
+
+export default function ProductPage({ product, error }) {
+  if (error) return <ErrorMessage error={error} />;
+  if (!product) return <NotFound />;
+  
+  return (
+    <div>
+      <h1>{product.name}</h1>
+      <p>{product.description}</p>
+      <p>€{product.price}</p>
+      <AddToCartButton productId={product.id} />
+    </div>
+  );
+}
+
+// Voordelen:
+// - Geen loading states nodig
+// - Direct SEO-vriendelijke HTML
+// - Error handling op server
+// - Betere performance
+      </div>
+
+      <h3>📊 Next.js in de Real World</h3>
+      <div class="important">
+        <h4>Bekende bedrijven die Next.js gebruiken:</h4>
+        <ul>
+          <li><strong>Vercel:</strong> De creators van Next.js</li>
+          <li><strong>Netflix:</strong> Voor hun marketing en content sites</li>
+          <li><strong>TikTok:</strong> Voor hun web platform</li>
+          <li><strong>Uber:</strong> Voor hun internal tools</li>
+          <li><strong>McDonald's:</strong> Voor hun ordering system</li>
+          <li><strong>Starbucks:</strong> Voor their customer portal</li>
+        </ul>
+      </div>
+
+      <h3>🚀 Next.js Features Overview</h3>
+      <div class="tip">
+        <h4>Key Features:</h4>
+        <ul>
+          <li><strong>File-based routing:</strong> Pages worden automatisch routes</li>
+          <li><strong>API routes:</strong> Backend endpoints in je frontend project</li>
+          <li><strong>Image optimization:</strong> Automatische image compressie en lazy loading</li>
+          <li><strong>Font optimization:</strong> Automatische font loading</li>
+          <li><strong>Static generation:</strong> Pre-built pages voor maximale snelheid</li>
+          <li><strong>Server components:</strong> React 18+ features out-of-the-box</li>
+        </ul>
+      </div>
+
+      <h3>🧪 Test Je Kennis</h3>
+      <p>Probeer deze uitdagingen:</p>
+      <ol>
+        <li>Wat is het verschil tussen SSR en SSG?</li>
+        <li>Waarom is Next.js beter voor SEO dan React?</li>
+        <li>Hoe werkt file-based routing in Next.js?</li>
+      </ol>
+
+      <h3>💡 Pro Tips voor Beginners</h3>
+      <ul>
+        <li><strong>Start met create-next-app</strong> - Officiële starter template</li>
+        <li><strong>Lees de docs</strong> - Next.js documentation is uitstekend</li>
+        <li><strong>Gebruik de dev tools</strong> - Next.js dev server is super handig</li>
+        <li><strong>Think in pages</strong> - Elke .js file wordt een route</li>
+        <li><strong>Performance first</strong> - Maak gebruik van ingebouwde optimalisaties</li>
+      </ul>
+
+      <h3>🚀 Volgende Stap</h3>
+      <p>Nu je de basis begrijpt, leren we <strong>je eerste Next.js project opzetten</strong> en de architectuur verkennen!</p>
+    
+        </div>
+        <li><strong>Routing:</strong> Je hoeft geen ingewikkelde code te schrijven voor pagina's; elk bestand in de 'app' of 'pages' map is automatisch een route.</li>
+      </ul>
+    
+        </div>
+
+        <div id="next-setup" class="lesson">
+
+      <h2>Je eerste Next.js app</h2>
+      <p>Next.js heeft een geweldige "cli" (command line interface) die alles voor je instelt.</p>
+      
+      <div class="code-block">
+npx create-next-app@latest mijn-app
+      </div>
+
+      <div class="tip">
+        <p><strong>Let op studenten:</strong> Wanneer de installateur je vraagt "Would you like to use App Router?", kies dan voor <strong>Yes</strong>. Dit is de modernste manier van werken!</p>
+      </div>
+    
+        </div>
+
+        <div id="next-routing" class="lesson">
+
+      <h2>Pagina's maken is simpel</h2>
+      <p>In Next.js is je mapstructuur je navigatiemenu. Heb je een mapje <code>over-ons/page.tsx</code>? Dan heb je direct een pagina op <code>jouwsite.nl/over-ons</code>.</p>
+      
+      <div class="code-block">
+// app/blog/page.tsx
+export default function BlogPage() {
+  return &lt;h1&gt;Welkom op mijn blog!&lt;/h1&gt;;
+}
+      </div>
+    
+        </div>
+
+        <div id="next-rendering" class="lesson">
+
+      <h2>De drie manieren van bouwen</h2>
+      <p>Next.js is zo slim dat hij per pagina kan beslissen hoe hij die bouwt.</p>
+      
+      <ul>
+        <li><strong>SSR (Server Side Rendering):</strong> De pagina wordt elke keer vers gemaakt op de server. Handig voor live data (zoals beurskoersen).</li>
+        <li><strong>SSG (Static Site Generation):</strong> De pagina wordt één keer gemaakt tijdens het bouwen. Super snel voor blogs of info-pagina's.</li>
+        <li><strong>CSR (Client Side Rendering):</strong> Gewoon React: de browser van de gebruiker doet al het werk.</li>
+      </ul>
+    
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>JS Learn</h4>
+          <p>The premium platform for modern web development.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  
+  
+  <!-- i18next Translation -->
+  
+  
+  
+
+  <!-- i18next Translation -->
+  <script src="https://unpkg.com/i18next@21.6.10/dist/umd/i18next.min.js"></script>
+  <script src="js/i18n-init.js"></script>
+  <button id="lang-toggle" class="theme-toggle" style="margin-right: 10px;" onclick="toggleLanguage()">NL</button>
+</body>
+</html>

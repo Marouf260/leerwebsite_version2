@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deployment Tutorial - JS Learn</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+  
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo"><span data-i18n="nav.home">JS Learn</span></a>
+      <button class="mobile-menu-toggle">☰</button>
+      <ul class="nav-menu">
+        <li><a href="index.html"><span data-i18n="nav.home">Home</span></a></li>
+        <li><a href="html-tutorial.html"><span data-i18n="nav.html">HTML</span></a></li>
+        <li><a href="css-tutorial.html"><span data-i18n="nav.css">CSS</span></a></li>
+        <li><a href="js-tutorials.html"><span data-i18n="nav.js">JS</span></a></li>
+        <li><a href="react-tutorials.html"><span data-i18n="nav.react">React</span></a></li>
+        <li><a href="nodejs-tutorials.html"><span data-i18n="nav.node">Node</span></a></li>
+        <li class="dropdown">
+          <a href="#" class="active"><span data-i18n="nav.more">Meer</span> ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="apis-json.html">JSON/APIs</a></li>
+            <li><a href="git-tutorial.html">Git & GitHub</a></li>
+            <li><a href="typescript-tutorial.html">TypeScript</a></li>
+            <li><a href="nextjs-tutorial.html">Next.js</a></li>
+            <li><a href="databases.html">Databases</a></li>
+            <li><a href="web-security.html">Web Security</a></li>
+            <li><a href="deployment.html">Deployment</a></li>
+            <li><a href="performance.html">Performance</a></li>
+            <li><a href="testing.html">Testing</a></li>
+            <li><a href="realtime-apps.html">Real-time</a></li>
+            <li><a href="ai-web-dev.html">AI Web Dev</a></li>
+            <li><a href="advanced-concepts.html">Advanced JS</a></li>
+          </ul>
+        </li>
+        <li><a href="projects.html"><span data-i18n="nav.projects">Projects</span></a></li>
+        <li><a href="challenges.html"><span data-i18n="nav.challenges">Challenges</span></a></li>
+        <li><a href="interview.html"><span data-i18n="nav.interview">Interview</span></a></li>
+      </ul>
+      <button class="theme-toggle" aria-label="Toggle theme">🌗</button>
+    </div>
+  </nav>
+
+
+  <div class="main-layout">
+    <aside class="sidebar">
+      <h3>Deployment & Hosting</h3>
+      <div class="sidebar-section">
+        <h4>Deployment Basis</h4>
+        <ul>
+          <li><a href="#deploy-intro">Wat is Deployment?</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>Hosting</h4>
+        <ul>
+          <li><a href="#hosting-types">Soorten Hosting</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>Stappenplannen</h4>
+        <ul>
+          <li><a href="#deploy-react">React App Deployen op Vercel</a></li>
+        </ul>
+      </div>
+
+    </aside>
+
+    <main class="main-content">
+      <div class="container">
+        <h1>Website Publiceren</h1>
+        <p>Van je computer naar de hele wereld. Leer hoe je websites online zet op Vercel, Netlify en vakkundige backend hosting.</p>
+
+        <div id="deploy-intro" class="lesson">
+
+      <h2>Je Code de Wereld in sturen</h2>
+      <p>Programmeren op je eigen computer is leuk, maar het wordt pas echt als andere mensen jouw website kunnen bezoeken. Het proces van je code naar een publieke server sturen noemen we Deployment.</p>
+      
+      <div class="analogy">
+        <h4>De Opening van een Winkel Analogie</h4>
+        <p>Stel je voor dat je een winkel opent. Thuis ben je bezig met de inrichting en de voorraad (ontwikkeling). Deployment is de dag dat je de sleutel van het pand krijgt en de deuren voor het eerst openzwaait voor klanten. Je moet nu zorgen dat de verlichting werkt en de kassa draait (de server).</p>
+      </div>
+
+      <h3>Drie stappen naar succes:</h3>
+      <ul>
+        <li><strong>Build:</strong> Je code klaarmaken (comprimeren, TypeScript vertalen naar JS).</li>
+        <li><strong>Host:</strong> Een server huren waar je code op mag wonen.</li>
+        <li><strong>Domain:</strong> Een makkelijk adres (zoals www.jouwsite.nl) koppelen aan die server.</li>
+      </ul>
+    
+        </div>
+
+        <div id="hosting-types" class="lesson">
+
+      <h2>Waar woont je website?</h2>
+      <p>Er zijn veel manieren om je site online te zetten, afhankelijk van wat je hebt gebouwd.</p>
+      
+      <ul>
+        <li><strong>Static Hosting (Vercel, Netlify):</strong> Perfect voor HTML/CSS of React apps. Gratis en razendsnel.</li>
+        <li><strong>PaaS (Render, Heroku):</strong> Goed voor Node.js servers en databases.</li>
+        <li><strong>VPS (DigitalOcean):</strong> Je eigen computer in de cloud. Voor als je alles zelf wilt regelen.</li>
+      </ul>
+    
+        </div>
+
+        <div id="deploy-react" class="lesson">
+
+      <h2>In 2 minuten online</h2>
+      <p>Vercel is de maker van Next.js en de makkelijkste manier om moderne apps online te zetten.</p>
+      
+      <ol>
+        <li>Zet je code op <strong>GitHub</strong>.</li>
+        <li>Log in op <a href="https://vercel.com">Vercel.com</a>.</li>
+        <li>Klik op "Add New Project" en kies je GitHub repo.</li>
+        <li>Klik op <strong>Deploy</strong>.</li>
+      </ol>
+
+      <div class="tip">
+        <p>Elke keer als je nu een nieuwe commit naar GitHub stuurt (Push), zal Vercel je website automatisch updaten. Dit noemen we CI/CD.</p>
+      </div>
+    
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>JS Learn</h4>
+          <p>The premium platform for modern web development.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  
+  
+  <!-- i18next Translation -->
+  
+  
+  
+
+  <!-- i18next Translation -->
+  <script src="https://unpkg.com/i18next@21.6.10/dist/umd/i18next.min.js"></script>
+  <script src="js/i18n-init.js"></script>
+  <button id="lang-toggle" class="theme-toggle" style="margin-right: 10px;" onclick="toggleLanguage()">NL</button>
+</body>
+</html>

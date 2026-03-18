@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 92: Emoji Memory Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4ecca3;
+            --primary-bright: #10b981;
+            --primary-glow: rgba(78, 204, 163, 0.3);
+            
+            /* Dark Theme (Default) */
+            --bg: #0b0f1a;
+            --panel-bg: rgba(15, 23, 42, 0.9);
+            --border: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --surface: rgba(30, 41, 59, 0.5);
+            --code-bg: #0d1117;
+            --glass-blur: blur(40px);
+        }
+
+        body.light-theme {
+            --bg: #f0f4f8;
+            --panel-bg: rgba(255, 255, 255, 0.9);
+            --border: rgba(0, 0, 0, 0.08);
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --surface: rgba(255, 255, 255, 0.7);
+            --code-bg: #f8fafc;
+            --glass-blur: blur(10px);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: var(--bg);
+            background-image: 
+                radial-gradient(at 0% 0%, var(--primary-glow) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.05) 0, transparent 50%);
+            color: var(--text-main); 
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            transition: background 0.5s ease, color 0.5s ease;
+        }
+
+        /* Modern Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { 
+            background: rgba(128, 128, 128, 0.2); 
+            border-radius: 20px;
+            border: 2px solid transparent;
+            background-clip: content-box;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        .side-panel {
+            width: 450px;
+            background: var(--panel-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border-right: 1px solid var(--border);
+            height: 100%;
+            overflow-y: auto;
+            padding: 60px 40px;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            z-index: 100;
+            box-shadow: 20px 0 50px rgba(0,0,0,0.1);
+        }
+
+        .side-panel.collapsed {
+            transform: translateX(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .workspace {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+            overflow: auto;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .project-container {
+            background: var(--surface);
+            backdrop-filter: blur(20px);
+            border-radius: 48px;
+            padding: 60px;
+            width: 100%;
+            max-width: 1100px;
+            min-height: 400px;
+            box-shadow: 0 50px 100px -20px rgba(0,0,0,0.2), inset 0 0 0 1px rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            animation: containerEntrance 1s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: background 0.5s ease, border 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        @keyframes containerEntrance {
+            from { opacity: 0; transform: scale(0.95) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .toggle-btn {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            z-index: 200;
+            background: var(--surface);
+            backdrop-filter: blur(10px);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .side-panel h3 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        .side-panel h3::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 4px;
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .theme-btn {
+            position: fixed;
+            top: 30px;
+            left: 90px;
+            z-index: 200;
+            background: var(--surface);
+            backdrop-filter: blur(10px);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .toggle-btn:hover, .theme-btn:hover { 
+            background: var(--primary); 
+            color: #0f172a;
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 15px 30px var(--primary-glow);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.3s;
+        }
+        .back-link:hover { color: var(--primary); transform: translateX(-5px); }
+
+        h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 12px; letter-spacing: -1px; }
+        .project-meta { 
+            font-size: 0.75rem; 
+            color: var(--primary); 
+            font-weight: 800; 
+            text-transform: uppercase; 
+            margin-bottom: 24px; 
+            display: flex; 
+            align-items: center;
+            gap: 12px;
+            letter-spacing: 2px;
+        }
+        .project-meta::before { content: ''; width: 24px; height: 1px; background: var(--primary); }
+        
+        h2 { font-size: 1.25rem; margin: 32px 0 16px; display: flex; align-items: center; gap: 12px; color: var(--text-main); font-weight: 700; }
+        p { font-size: 1rem; line-height: 1.7; color: var(--text-muted); margin-bottom: 16px; }
+
+        .edu-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+        .edu-section:hover { transform: translateY(-3px); border-color: var(--primary); }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            padding: 16px 20px;
+            border-radius: 16px;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+        }
+        .checklist-item:hover { 
+            background: var(--nav-bg); 
+            border-color: var(--primary); 
+            transform: translateX(8px);
+        }
+        .checklist-item input {
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--primary);
+            border-radius: 6px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+            background: transparent;
+        }
+        .checklist-item input:checked { background: var(--primary); border-color: var(--primary); }
+        .checklist-item input:checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            color: #0f172a;
+            font-size: 14px;
+            font-weight: 900;
+        }
+        .checklist-item span, .side-panel li, .side-panel p, .side-panel span:not(.project-meta) { 
+            font-size: 0.95rem; 
+            color: var(--text-main) !important; 
+            font-weight: 500; 
+        }
+        .checklist-item.done { opacity: 0.5; filter: grayscale(1); }
+        .checklist-item.done span { text-decoration: line-through; }
+
+        pre {
+            background: var(--code-bg);
+            padding: 24px;
+            border-radius: 18px;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            margin: 20px 0;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.1);
+            transition: background 0.5s ease;
+        }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: #4ecca3; line-height: 1.6; }
+        /* Custom UI - SCOPED */
+        #project-app-container {
+            width: 100%;
+            height: 100%;
+        }
+        
+        
+        #project-app-container {
+            animation: projectFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            perspective: 1000px;
+        }
+        @keyframes projectFadeIn {
+            from { opacity: 0; transform: translateY(30px) rotateX(-5deg); filter: blur(10px); }
+            to { opacity: 1; transform: translateY(0) rotateX(0); filter: blur(0); }
+        }
+        #project-app-container h1, #project-app-container h2, #project-app-container .project-title {
+            background: linear-gradient(to bottom, #fff, #4ecca3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            margin-bottom: 28px;
+            letter-spacing: -1px;
+            filter: drop-shadow(0 0 15px rgba(78, 204, 163, 0.4));
+        }
+        #project-app-container button:not(.toggle-btn), 
+        #project-app-container .btn, 
+        #project-app-container .btn-primary,
+        #project-app-container .demo-btn {
+            background: linear-gradient(135deg, #4ecca3 0%, #10b981 100%);
+            color: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 16px 32px;
+            border-radius: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 10px 25px rgba(78, 204, 163, 0.4), inset 0 0 0 1px rgba(255,255,255,0.2);
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.85rem;
+            position: relative;
+            overflow: hidden;
+        }
+        #project-app-container button:not(.toggle-btn)::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+        #project-app-container button:not(.toggle-btn):hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(78, 204, 163, 0.6);
+            filter: brightness(1.2);
+        }
+        #project-app-container button:not(.toggle-btn):hover::after {
+            left: 100%;
+        }
+        #project-app-container button:active {
+            transform: translateY(0) scale(0.96);
+        }
+        #project-app-container input, #project-app-container textarea, #project-app-container select {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 16px 24px;
+            color: var(--text-main);
+            outline: none;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            backdrop-filter: blur(10px);
+        }
+        #project-app-container input:focus {
+            border-color: #4ecca3;
+            background: rgba(15, 23, 42, 0.8);
+            box-shadow: 0 0 0 4px rgba(78, 204, 163, 0.2);
+        }
+        /* Scoped Container Styling */
+        #project-app-container * {
+            transition: background 0.5s ease, color 0.5s ease, border 0.5s ease;
+        }
+
+        #project-app-container .project-area, 
+        #project-app-container .quiz-container, 
+        #project-app-container .tracker-container,
+        #project-app-container .app,
+        #project-app-container .container,
+        #project-app-container .board,
+        #project-app-container .column,
+        #project-app-container .task-column,
+        #project-app-container .kanban-column {
+            background: var(--surface) !important;
+            backdrop-filter: var(--glass-blur) !important;
+            border: 1px solid var(--border) !important;
+            border-radius: 40px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: auto;
+            min-width: 400px;
+            max-width: 1000px;
+        }
+        
+        #project-app-container [class*="card"], #project-app-container [class*="item"] {
+            background: var(--surface) !important;
+            color: var(--text-main) !important;
+            border: 1px solid var(--border) !important;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05) !important;
+        }
+
+        #project-app-container h1, #project-app-container h2, #project-app-container h3, #project-app-container h4 {
+            color: var(--text-main) !important;
+            background: none !important;
+            -webkit-text-fill-color: initial !important;
+            filter: none !important;
+        }
+        
+        #project-app-container .column, #project-app-container .task-column {
+            padding: 20px;
+            border-radius: 24px;
+            min-width: 280px;
+            margin: 10px;
+        }
+    #project-app-container :root{
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --secondary: #38bdf8;
+            --success: #10b981;
+            --error: #ef4444;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --border: #334155;
+            --card-face: #1e293b;
+        }
+
+#project-app-container *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+#project-app-container{
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: transparent; /* Scoped */ background-old: var(--bg);
+            color: var(--text-main);
+            min-height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2.5rem;
+        }
+
+#project-app-container .container{
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            padding: 3rem;
+            max-width: 850px;
+            width: 100%;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+#project-app-container h1{
+            font-size: 2.6rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #fff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+#project-app-container .level{
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--secondary);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 99px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 2.5rem;
+        }
+
+
+#project-app-container .stats-bar{
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            background: #0f172a;
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border);
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+#project-app-container .stat-item span{
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+#project-app-container .stat-value{
+            font-size: 2rem;
+            color: var(--secondary);
+            font-weight: 900;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+
+#project-app-container .game-grid{
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 35px;
+            perspective: 1200px;
+        }
+
+#project-app-container .card{
+            aspect-ratio: 1;
+            cursor: pointer;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 16px;
+        }
+
+#project-app-container .card.flipped{
+            transform: rotateY(180deg);
+        }
+
+#project-app-container .card-face{
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            border: 2px solid var(--border);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+#project-app-container .card-back{
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: var(--primary);
+            font-size: 2rem;
+            font-weight: 900;
+        }
+
+#project-app-container .card-back::after{
+            content: "??";
+            opacity: 0.15;
+        }
+
+#project-app-container .card-front{
+            background: #f8fafc;
+            transform: rotateY(180deg);
+        }
+
+#project-app-container .card.matched .card-front{
+            border-color: var(--success);
+            background: #ecfdf5;
+            filter: grayscale(0.5) opacity(0.8);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+        }
+
+#project-app-container .reset-btn{
+            background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+            color: white;
+            border: none;
+            padding: 16px 45px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+#project-app-container .reset-btn:hover{
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(99, 102, 241, 0.3);
+        }
+
+
+#project-app-container .explanation,
+#project-app-container .concepts,
+#project-app-container .step-by-step,
+#project-app-container .tips,
+#project-app-container .expandable{
+            padding: 2.5rem;
+            border-radius: 24px;
+            margin-top: 3rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            text-align: left;
+            color: #e2e8f0;
+        }
+
+#project-app-container .explanation{
+            border-left: 5px solid #f59e0b;
+            margin-top: 5rem;
+        }
+
+#project-app-container .concepts{
+            border-left: 5px solid #0ea5e9;
+        }
+
+#project-app-container .step-by-step{
+            border-left: 5px solid #6366f1;
+        }
+
+#project-app-container .tips{
+            border-left: 5px solid #10b981;
+        }
+
+#project-app-container h3{
+            color: #f8fafc;
+            margin-bottom: 1.25rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+#project-app-container ul{
+            margin-left: 1.5rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+#project-app-container .code-example{
+            background: #0f172a;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            border: 1px solid var(--border);
+            color: #abb2bf;
+        }
+
+#project-app-container .expand-btn{
+            width: 100%;
+            padding: 1.25rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 16px;
+            margin-top: 1.5rem;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+#project-app-container .expand-btn:hover{
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+#project-app-container .expandable{
+            display: none;
+        }
+
+#project-app-container .expandable.show{
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+@keyframes fadeIn{
+from{
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+to{
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+#project-app-container .back-link{
+            display: block;
+            margin-top: 3rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+@media (max-width: 600px){
+#project-app-container .game-grid{
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+#project-app-container .container{
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="toggle-btn" onclick="togglePanel()" title="Instructies verbergen/tonen">📖</button>
+    <button class="theme-btn" id="themeToggle" onclick="toggleTheme()" title="Switch Light/Dark Mode">🌙</button>
+    
+    <aside class="side-panel" id="sidePanel">
+        <a href="../../oefenen.html" class="back-link">← Terug naar galerij</a>
+        <span class="project-meta">Project 92 • State & Match Engine</span>
+        <h1>Emoji Memory Pro</h1>
+        
+        <div class="edu-section">
+            <h2>🎯 Leerdoelen</h2>
+            <div class="extracted-theory"><p>Het bouwen van een memory spel lijkt simpel, maar dwingt je om na te denken over 'race conditions'.</p>
+            <ul>
+                <li><strong>State Locking:</strong> Hoe je voorkomt dat een gebruiker 10 kaarten tegelijk omdraait.</li>
+                <li><strong>3D Transforms:</strong> Het gebruik van <code>preserve-3d</code> om een realistische flip te
+                    maken.</li>
+                <li><strong>Array Shuffling:</strong> Het algoritme om kaarten elke keer willekeurig te verdelen.</li>
+            </ul></div>
+        </div>
+
+        <div class="edu-section">
+            <h2>📝 Takenlijst</h2>
+            <ul class="checklist" id="checklist">
+                 <li class="checklist-item"><input type="checkbox"><span>Bouw de functionaliteit volgens de code.</span></li>
+            </ul>
+        </div>
+
+        <div class="edu-section" style="margin-bottom: 0;">
+            <h2>💻 Oplossing</h2>
+            <pre><code>const grid = document.getElementById('gameGrid');
+        const missesEl = document.getElementById('misses');
+        const progressEl = document.getElementById('progress');
+        const resetBtn = document.getElementById('resetBtn');
+        const expBtn = document.getElementById('toggleExp');
+        const expansions = document.getElementById('expansions');
+
+        const emojis = ['🚀', '👽', '💀', '👻', '🍔', '🍕', '🎮', '🌈'];
+        let firstCard = null, secondCard = null, lockBoard = false, misses = 0, matches = 0;
+
+        function createBoard() {
+            grid.innerHTML = "";
+            const cards = [...emojis, ...emojis].sort(() =&gt; Math.random() - 0.5);
+
+            cards.forEach(emoji =&gt; {
+                const card = document.createElement('div');
+                card.classList.add('card');
+                card.dataset.emoji = emoji;
+                card.innerHTML = `
+                    &lt;div class="card-face card-back"&gt;&lt;/div&gt;
+                    &lt;div class="card-face card-front"&gt;${emoji}&lt;/div&gt;
+                `;
+                card.addEventListener('click', flipCard);
+                grid.appendChild(card);
+            });
+
+            misses = 0;
+            matches = 0;
+            missesEl.innerText = "0";
+            progressEl.innerText = "0/8";
+            lockBoard = false;
+        }
+
+        function flipCard() {
+            if (lockBoard) return;
+            if (this === firstCard) return;
+            if (this.classList.contains('matched')) return;
+
+            this.classList.add('flipped');
+
+            if (!firstCard) {
+                firstCard = this;
+                return;
+            }
+
+            secondCard = this;
+            checkForMatch();
+        }
+
+        function checkForMatch() {
+            let isMatch = firstCard.dataset.emoji === secondCard.dataset.emoji;
+
+            if (isMatch) {
+                disableCards();
+            } else {
+                unflipCards();
+            }
+        }
+
+        function disableCards() {
+            firstCard.classList.add('matched');
+            secondCard.classList.add('matched');
+            matches++;
+            progressEl.innerText = `${matches}/8`;
+            resetTurn();
+            if (matches === 8) {
+                setTimeout(() =&gt; alert(`💥 LEKKER BEZIG! Je hebt gewonnen met ${misses} missers.`), 500);
+            }
+        }
+
+        function unflipCards() {
+            lockBoard = true;
+            misses++;
+            missesEl.innerText = misses;
+
+            setTimeout(() =&gt; {
+                firstCard.classList.remove('flipped');
+                secondCard.classList.remove('flipped');
+                resetTurn();
+            }, 1000);
+        }
+
+        function resetTurn() {
+            [firstCard, secondCard, lockBoard] = [null, null, false];
+        }
+
+        expBtn.onclick = () =&gt; {
+            expansions.classList.toggle('show');
+            expBtn.innerText = expansions.classList.contains('show') ? '📖 Verberg Fouten & Uitbreidingen' : '📖 Toon Fouten & Uitbreidingen';
+        };
+
+        resetBtn.addEventListener('click', createBoard);
+
+        // Init
+        createBoard();</code></pre>
+        </div>
+    </aside>
+
+    <main class="workspace" id="workspace">
+        <div class="project-container">
+            <div id="project-app-container">
+                <div class="container">
+        
+        <span class="level">State & Match Engine</span>
+
+        <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 1rem; line-height: 1.6;">Vind alle paren
+            emoji's. Een klassieke oefening in asynchrone status-handling en CSS 3D-animaties.</p>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span>Mistakes</span>
+                <div class="stat-value" id="misses">0</div>
+            </div>
+            <div class="stat-item">
+                <span>Voortgang</span>
+                <div class="stat-value" id="progress">0/8</div>
+            </div>
+        </div>
+
+        <div class="game-grid" id="gameGrid"></div>
+
+        <button class="reset-btn" id="resetBtn">🔄 Herstart Spel</button>
+
+        <!-- Tutorial Secties -->
+        
+
+        
+
+        
+
+        <button class="expand-btn" id="toggleExp">📖 Toon Fouten & Uitbreidingen</button>
+
+        
+
+        <a href="../index.html#projects" class="back-link">← Terug naar Projecten Overzicht</a>
+    </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function togglePanel() {
+            const panel = document.getElementById('sidePanel');
+            panel.classList.toggle('collapsed');
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.getElementById('themeToggle');
+            const isLight = body.classList.toggle('light-theme');
+            btn.textContent = isLight ? '☀️' : '🌙';
+            localStorage.setItem('js-learn-theme', isLight ? 'light' : 'dark');
+        }
+
+        // Apply theme on load
+        (function() {
+            const savedTheme = localStorage.getItem('js-learn-theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-theme');
+                document.getElementById('themeToggle').textContent = '☀️';
+            }
+        })();
+
+        document.querySelectorAll('.checklist-item').forEach(item => {
+            const cb = item.querySelector('input');
+            item.addEventListener('click', (e) => {
+                if(e.target !== cb) cb.checked = !cb.checked;
+                item.classList.toggle('done', cb.checked);
+            });
+        });
+
+        (function() {
+            const grid = document.getElementById('gameGrid');
+        const missesEl = document.getElementById('misses');
+        const progressEl = document.getElementById('progress');
+        const resetBtn = document.getElementById('resetBtn');
+        const expBtn = document.getElementById('toggleExp');
+        const expansions = document.getElementById('expansions');
+
+        const emojis = ['🚀', '👽', '💀', '👻', '🍔', '🍕', '🎮', '🌈'];
+        let firstCard = null, secondCard = null, lockBoard = false, misses = 0, matches = 0;
+
+        function createBoard() {
+            grid.innerHTML = "";
+            const cards = [...emojis, ...emojis].sort(() => Math.random() - 0.5);
+
+            cards.forEach(emoji => {
+                const card = document.createElement('div');
+                card.classList.add('card');
+                card.dataset.emoji = emoji;
+                card.innerHTML = `
+                    <div class="card-face card-back"></div>
+                    <div class="card-face card-front">${emoji}</div>
+                `;
+                card.addEventListener('click', flipCard);
+                grid.appendChild(card);
+            });
+
+            misses = 0;
+            matches = 0;
+            missesEl.innerText = "0";
+            progressEl.innerText = "0/8";
+            lockBoard = false;
+        }
+
+        function flipCard() {
+            if (lockBoard) return;
+            if (this === firstCard) return;
+            if (this.classList.contains('matched')) return;
+
+            this.classList.add('flipped');
+
+            if (!firstCard) {
+                firstCard = this;
+                return;
+            }
+
+            secondCard = this;
+            checkForMatch();
+        }
+
+        function checkForMatch() {
+            let isMatch = firstCard.dataset.emoji === secondCard.dataset.emoji;
+
+            if (isMatch) {
+                disableCards();
+            } else {
+                unflipCards();
+            }
+        }
+
+        function disableCards() {
+            firstCard.classList.add('matched');
+            secondCard.classList.add('matched');
+            matches++;
+            progressEl.innerText = `${matches}/8`;
+            resetTurn();
+            if (matches === 8) {
+                setTimeout(() => alert(`💥 LEKKER BEZIG! Je hebt gewonnen met ${misses} missers.`), 500);
+            }
+        }
+
+        function unflipCards() {
+            lockBoard = true;
+            misses++;
+            missesEl.innerText = misses;
+
+            setTimeout(() => {
+                firstCard.classList.remove('flipped');
+                secondCard.classList.remove('flipped');
+                resetTurn();
+            }, 1000);
+        }
+
+        function resetTurn() {
+            [firstCard, secondCard, lockBoard] = [null, null, false];
+        }
+
+        expBtn.onclick = () => {
+            expansions.classList.toggle('show');
+            expBtn.innerText = expansions.classList.contains('show') ? '📖 Verberg Fouten & Uitbreidingen' : '📖 Toon Fouten & Uitbreidingen';
+        };
+
+        resetBtn.addEventListener('click', createBoard);
+
+        // Init
+        createBoard();
+        })();
+    </script>
+</body>
+</html>

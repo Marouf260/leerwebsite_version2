@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 54: Typing Speed Test</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4ecca3;
+            --primary-bright: #10b981;
+            --primary-glow: rgba(78, 204, 163, 0.3);
+            
+            /* Dark Theme (Default) */
+            --bg: #0b0f1a;
+            --panel-bg: rgba(15, 23, 42, 0.9);
+            --border: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --surface: rgba(30, 41, 59, 0.5);
+            --code-bg: #0d1117;
+            --glass-blur: blur(40px);
+        }
+
+        body.light-theme {
+            --bg: #f0f4f8;
+            --panel-bg: rgba(255, 255, 255, 0.9);
+            --border: rgba(0, 0, 0, 0.08);
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --surface: rgba(255, 255, 255, 0.7);
+            --code-bg: #f8fafc;
+            --glass-blur: blur(10px);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: var(--bg);
+            background-image: 
+                radial-gradient(at 0% 0%, var(--primary-glow) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.05) 0, transparent 50%);
+            color: var(--text-main); 
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            transition: background 0.5s ease, color 0.5s ease;
+        }
+
+        /* Modern Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { 
+            background: rgba(128, 128, 128, 0.2); 
+            border-radius: 20px;
+            border: 2px solid transparent;
+            background-clip: content-box;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        .side-panel {
+            width: 450px;
+            background: var(--panel-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border-right: 1px solid var(--border);
+            height: 100%;
+            overflow-y: auto;
+            padding: 60px 40px;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            z-index: 100;
+            box-shadow: 20px 0 50px rgba(0,0,0,0.1);
+        }
+
+        .side-panel.collapsed {
+            transform: translateX(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .workspace {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+            overflow: auto;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .project-container {
+            background: var(--surface);
+            backdrop-filter: blur(20px);
+            border-radius: 48px;
+            padding: 60px;
+            width: 100%;
+            max-width: 1100px;
+            min-height: 400px;
+            box-shadow: 0 50px 100px -20px rgba(0,0,0,0.2), inset 0 0 0 1px rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            animation: containerEntrance 1s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: background 0.5s ease, border 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        @keyframes containerEntrance {
+            from { opacity: 0; transform: scale(0.95) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .toggle-btn {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            z-index: 200;
+            background: var(--surface);
+            backdrop-filter: blur(10px);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .side-panel h3 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        .side-panel h3::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 4px;
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .theme-btn {
+            position: fixed;
+            top: 30px;
+            left: 90px;
+            z-index: 200;
+            background: var(--surface);
+            backdrop-filter: blur(10px);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .toggle-btn:hover, .theme-btn:hover { 
+            background: var(--primary); 
+            color: #0f172a;
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 15px 30px var(--primary-glow);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.3s;
+        }
+        .back-link:hover { color: var(--primary); transform: translateX(-5px); }
+
+        h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 12px; letter-spacing: -1px; }
+        .project-meta { 
+            font-size: 0.75rem; 
+            color: var(--primary); 
+            font-weight: 800; 
+            text-transform: uppercase; 
+            margin-bottom: 24px; 
+            display: flex; 
+            align-items: center;
+            gap: 12px;
+            letter-spacing: 2px;
+        }
+        .project-meta::before { content: ''; width: 24px; height: 1px; background: var(--primary); }
+        
+        h2 { font-size: 1.25rem; margin: 32px 0 16px; display: flex; align-items: center; gap: 12px; color: var(--text-main); font-weight: 700; }
+        p { font-size: 1rem; line-height: 1.7; color: var(--text-muted); margin-bottom: 16px; }
+
+        .edu-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+        .edu-section:hover { transform: translateY(-3px); border-color: var(--primary); }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            padding: 16px 20px;
+            border-radius: 16px;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+        }
+        .checklist-item:hover { 
+            background: var(--nav-bg); 
+            border-color: var(--primary); 
+            transform: translateX(8px);
+        }
+        .checklist-item input {
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--primary);
+            border-radius: 6px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+            background: transparent;
+        }
+        .checklist-item input:checked { background: var(--primary); border-color: var(--primary); }
+        .checklist-item input:checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            color: #0f172a;
+            font-size: 14px;
+            font-weight: 900;
+        }
+        .checklist-item span, .side-panel li, .side-panel p, .side-panel span:not(.project-meta) { 
+            font-size: 0.95rem; 
+            color: var(--text-main) !important; 
+            font-weight: 500; 
+        }
+        .checklist-item.done { opacity: 0.5; filter: grayscale(1); }
+        .checklist-item.done span { text-decoration: line-through; }
+
+        pre {
+            background: var(--code-bg);
+            padding: 24px;
+            border-radius: 18px;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            margin: 20px 0;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.1);
+            transition: background 0.5s ease;
+        }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: #4ecca3; line-height: 1.6; }
+        /* Custom UI - SCOPED */
+        #project-app-container {
+            width: 100%;
+            height: 100%;
+        }
+        
+        
+        #project-app-container {
+            animation: projectFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            perspective: 1000px;
+        }
+        @keyframes projectFadeIn {
+            from { opacity: 0; transform: translateY(30px) rotateX(-5deg); filter: blur(10px); }
+            to { opacity: 1; transform: translateY(0) rotateX(0); filter: blur(0); }
+        }
+        #project-app-container h1, #project-app-container h2, #project-app-container .project-title {
+            background: linear-gradient(to bottom, #fff, #4ecca3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            margin-bottom: 28px;
+            letter-spacing: -1px;
+            filter: drop-shadow(0 0 15px rgba(78, 204, 163, 0.4));
+        }
+        #project-app-container button:not(.toggle-btn), 
+        #project-app-container .btn, 
+        #project-app-container .btn-primary,
+        #project-app-container .demo-btn {
+            background: linear-gradient(135deg, #4ecca3 0%, #10b981 100%);
+            color: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 16px 32px;
+            border-radius: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 10px 25px rgba(78, 204, 163, 0.4), inset 0 0 0 1px rgba(255,255,255,0.2);
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.85rem;
+            position: relative;
+            overflow: hidden;
+        }
+        #project-app-container button:not(.toggle-btn)::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+        #project-app-container button:not(.toggle-btn):hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(78, 204, 163, 0.6);
+            filter: brightness(1.2);
+        }
+        #project-app-container button:not(.toggle-btn):hover::after {
+            left: 100%;
+        }
+        #project-app-container button:active {
+            transform: translateY(0) scale(0.96);
+        }
+        #project-app-container input, #project-app-container textarea, #project-app-container select {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 16px 24px;
+            color: var(--text-main);
+            outline: none;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            backdrop-filter: blur(10px);
+        }
+        #project-app-container input:focus {
+            border-color: #4ecca3;
+            background: rgba(15, 23, 42, 0.8);
+            box-shadow: 0 0 0 4px rgba(78, 204, 163, 0.2);
+        }
+        /* Scoped Container Styling */
+        #project-app-container * {
+            transition: background 0.5s ease, color 0.5s ease, border 0.5s ease;
+        }
+
+        #project-app-container .project-area, 
+        #project-app-container .quiz-container, 
+        #project-app-container .tracker-container,
+        #project-app-container .app,
+        #project-app-container .container,
+        #project-app-container .board,
+        #project-app-container .column,
+        #project-app-container .task-column,
+        #project-app-container .kanban-column {
+            background: var(--surface) !important;
+            backdrop-filter: var(--glass-blur) !important;
+            border: 1px solid var(--border) !important;
+            border-radius: 40px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: auto;
+            min-width: 400px;
+            max-width: 1000px;
+        }
+        
+        #project-app-container [class*="card"], #project-app-container [class*="item"] {
+            background: var(--surface) !important;
+            color: var(--text-main) !important;
+            border: 1px solid var(--border) !important;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05) !important;
+        }
+
+        #project-app-container h1, #project-app-container h2, #project-app-container h3, #project-app-container h4 {
+            color: var(--text-main) !important;
+            background: none !important;
+            -webkit-text-fill-color: initial !important;
+            filter: none !important;
+        }
+        
+        #project-app-container .column, #project-app-container .task-column {
+            padding: 20px;
+            border-radius: 24px;
+            min-width: 280px;
+            margin: 10px;
+        }
+    #project-app-container *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+#project-app-container{
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: transparent; /* Scoped */ background-old: #0f172a;
+            min-height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            color: #f8fafc;
+        }
+
+#project-app-container .container{
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 2.5rem;
+            max-width: 900px;
+            width: 100%;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            border: 1px solid #334155;
+        }
+
+#project-app-container h1{
+            color: #f8fafc;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+#project-app-container .level{
+            display: block;
+            width: fit-content;
+            margin: 0 auto 1.5rem;
+            padding: 0.25rem 1rem;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+#project-app-container .description{
+            color: #cbd5e1;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+#project-app-container .explanation,
+#project-app-container .concepts,
+#project-app-container .step-by-step,
+#project-app-container .instructions,
+#project-app-container .tips{
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid #334155;
+            color: #e2e8f0;
+        }
+
+#project-app-container .explanation{
+            border-left: 4px solid #f59e0b;
+        }
+
+#project-app-container .concepts{
+            border-left: 4px solid #0ea5e9;
+        }
+
+#project-app-container .step-by-step{
+            border-left: 4px solid #94a3b8;
+        }
+
+#project-app-container .instructions{
+            border-left: 4px solid #3b82f6;
+        }
+
+#project-app-container .tips{
+            border-left: 4px solid #10b981;
+        }
+
+#project-app-container h3{
+            color: #f8fafc;
+            margin-bottom: 1rem;
+        }
+
+#project-app-container ul{
+            margin-left: 1.5rem;
+            line-height: 1.6;
+        }
+
+#project-app-container .code-example{
+            background: #0f172a;
+            color: #abb2bf;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            border: 1px solid #334155;
+        }
+
+#project-app-container .code-example .keyword{
+            color: #c678dd;
+        }
+
+#project-app-container .code-example .string{
+            color: #98c379;
+        }
+
+#project-app-container .code-example .function{
+            color: #61afef;
+        }
+
+#project-app-container .back-link{
+            display: inline-block;
+            margin-top: 1rem;
+            color: #60a5fa;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+
+#project-app-container .project-area{
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin: 2rem 0;
+            border: 1px solid #334155;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+#project-app-container .stats-hud{
+            display: flex;
+            gap: 40px;
+            margin-bottom: 30px;
+            width: 100%;
+            justify-content: center;
+            background: #1e293b;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+
+#project-app-container .stat-box{
+            text-align: center;
+        }
+
+#project-app-container .stat-label{
+            font-size: 0.8rem;
+            color: #cbd5e1;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+#project-app-container .stat-num{
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #f8fafc;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+#project-app-container .text-overlay-view{
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid #334155;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            text-align: justify;
+            line-height: 1.8;
+            font-size: 1.4rem;
+            color: #cbd5e1;
+            width: 100%;
+            position: relative;
+            user-select: none;
+        }
+
+#project-app-container .char{
+            transition: all 0.1s;
+        }
+
+#project-app-container .char.correct{
+            color: #10b981;
+            font-weight: 700;
+        }
+
+#project-app-container .char.error{
+            color: #ef4444;
+            background: rgba(239, 68, 68, 0.2);
+            border-radius: 2px;
+        }
+
+#project-app-container .char.active-cursor{
+            border-bottom: 3px solid #3b82f6;
+            background: rgba(59, 130, 246, 0.1);
+            color: #f8fafc;
+        }
+
+#project-app-container .typ-input{
+            width: 100%;
+            padding: 1.2rem;
+            border-radius: 10px;
+            background: #1e293b;
+            border: 2px solid #334155;
+            color: #f8fafc;
+            font-size: 1.2rem;
+            outline: none;
+            text-align: center;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+#project-app-container .typ-input:focus{
+            border-color: #3b82f6;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+        }
+
+#project-app-container .btn-restart{
+            margin-top: 25px;
+            background: #3b82f6;
+            color: white;
+            padding: 14px 32px;
+            font-weight: 800;
+            border-radius: 8px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 0 #2563eb;
+        }
+
+#project-app-container .btn-restart:hover{
+            background: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #1d4ed8;
+        }
+
+#project-app-container .btn-restart:active{
+            transform: translateY(2px);
+            box-shadow: 0 0 0 #1d4ed8;
+        }
+
+#project-app-container .expandable{
+            display: none;
+        }
+
+#project-app-container .expandable.show{
+            display: block;
+        }
+
+#project-app-container .expand-btn{
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: #cbd5e1;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 2rem;
+            transition: all 0.2s;
+        }
+
+#project-app-container .expand-btn:hover{
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+#project-app-container .step h4{
+            color: #f8fafc;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+#project-app-container .step p{
+            color: #cbd5e1;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <button class="toggle-btn" onclick="togglePanel()" title="Instructies verbergen/tonen">📖</button>
+    <button class="theme-btn" id="themeToggle" onclick="toggleTheme()" title="Switch Light/Dark Mode">🌙</button>
+    
+    <aside class="side-panel" id="sidePanel">
+        <a href="../../oefenen.html" class="back-link">← Terug naar galerij</a>
+        <span class="project-meta">Project 54 • Intermediate</span>
+        <h1>Typing Speed Test</h1>
+        
+        <div class="edu-section">
+            <h2>🎯 Leerdoelen</h2>
+            <div class="extracted-theory"><p>In dit project duik je diep in tekstverwerking en real-time data visualisatie:</p>
+            <ul>
+                <li><strong>Dynamic Span Injection:</strong> Hoe je een string omzet in individuele DOM-elementen voor
+                    per-karakter styling.</li>
+                <li><strong>Input Monitoring:</strong> Het reageren op gebruikersinvoer en deze direct vergelijken met
+                    een 'bron van waarheid'.</li>
+                <li><strong>WPM Algoritme:</strong> Het berekenen van de 'Words Per Minute' standaard (5 karakters = 1
+                    woord).</li>
+                <li><strong>State Awareness:</strong> De applicatie laten weten wanneer de test gestart, bezig of
+                    voltooid
+                    is.</li>
+            </ul></div>
+        </div>
+
+        <div class="edu-section">
+            <h2>📝 Takenlijst</h2>
+            <ul class="checklist" id="checklist">
+                 <li class="checklist-item"><input type="checkbox"><span>Bouw de functionaliteit volgens de code.</span></li>
+            </ul>
+        </div>
+
+        <div class="edu-section" style="margin-bottom: 0;">
+            <h2>💻 Oplossing</h2>
+            <pre><code>const quoteDisplay = document.getElementById('quote-display');
+        const typingInput = document.getElementById('typing-input');
+        const wpmVal = document.getElementById('wpm-val');
+        const errVal = document.getElementById('err-val');
+        const restartBtn = document.getElementById('restart-btn');
+
+        const QUOTES = [
+            "Programmeren is de kunst van het vertellen aan een computer wat hij moet doen.",
+            "De beste manier om de toekomst te voorspellen is om deze zelf te creëren.",
+            "Succes is niet definitief, falen is niet fataal: het is de moed om door te gaan die telt.",
+            "In JavaScript is bijna alles een object, en dat maakt het een zeer krachtige taal.",
+            "Typen is als praten met je vingers, oefen elke dag voor de beste resultaten."
+        ];
+
+        let currentQuote = "";
+        let startTime = 0;
+        let isRunning = false;
+        let timerId = null;
+
+        function initTest() {
+            quoteDisplay.innerHTML = "";
+            typingInput.value = "";
+            typingInput.disabled = false;
+            typingInput.focus();
+            restartBtn.style.display = "none";
+            wpmVal.innerText = "0";
+            errVal.innerText = "0";
+            isRunning = false;
+            clearInterval(timerId);
+
+            currentQuote = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+            currentQuote.split('').forEach(char =&gt; {
+                const span = document.createElement('span');
+                span.classList.add('char');
+                span.innerText = char;
+                quoteDisplay.appendChild(span);
+            });
+
+            // Markeer eerste karakter
+            if (quoteDisplay.firstChild) quoteDisplay.firstChild.classList.add('active-cursor');
+        }
+
+        typingInput.addEventListener('input', () =&gt; {
+            if (!isRunning) {
+                isRunning = true;
+                startTime = Date.now();
+                startTimer();
+            }
+
+            const chars = quoteDisplay.querySelectorAll('.char');
+            const inputChars = typingInput.value.split('');
+            let mistakes = 0;
+            let finished = true;
+
+            chars.forEach((span, i) =&gt; {
+                const typedChar = inputChars[i];
+                span.classList.remove('active-cursor');
+
+                if (typedChar == null) {
+                    span.classList.remove('correct', 'error');
+                    finished = false;
+                    if (inputChars.length === i) span.classList.add('active-cursor');
+                } else if (typedChar === span.innerText) {
+                    span.classList.add('correct');
+                    span.classList.remove('error');
+                } else {
+                    span.classList.add('error');
+                    span.classList.remove('correct');
+                    mistakes++;
+                    finished = false;
+                }
+            });
+
+            errVal.innerText = mistakes;
+
+            if (finished && inputChars.length === currentQuote.length) {
+                endTest();
+            }
+        });
+
+        function startTimer() {
+            timerId = setInterval(() =&gt; {
+                const seconds = (Date.now() - startTime) / 1000;
+                if (seconds &gt; 1) {
+                    const wpm = Math.round((typingInput.value.length / 5) / (seconds / 60));
+                    wpmVal.innerText = wpm &gt; 0 ? wpm : 0;
+                }
+            }, 500);
+        }
+
+        function endTest() {
+            clearInterval(timerId);
+            typingInput.disabled = true;
+            restartBtn.style.display = "block";
+        }
+
+        restartBtn.addEventListener('click', initTest);
+        initTest();</code></pre>
+        </div>
+    </aside>
+
+    <main class="workspace" id="workspace">
+        <div class="project-container">
+            <div id="project-app-container">
+                <div class="project-area">
+            <div class="stats-hud">
+                <div class="stat-box">
+                    <span class="stat-label">WPM</span>
+                    <div class="stat-num" id="wpm-val">0</div>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Fouten</span>
+                    <div class="stat-num" id="err-val" style="color: #ef4444;">0</div>
+                </div>
+            </div>
+
+            <div class="text-overlay-view" id="quote-display">
+                <!-- Tekst wordt hier geladen via JS -->
+            </div>
+
+            <input type="text" class="typ-input" id="typing-input"
+                placeholder="Begin hier te typen om de timer te starten..." autocomplete="off">
+
+            <button class="btn-restart" id="restart-btn" style="display:none;">Volgende Test</button>
+        </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function togglePanel() {
+            const panel = document.getElementById('sidePanel');
+            panel.classList.toggle('collapsed');
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.getElementById('themeToggle');
+            const isLight = body.classList.toggle('light-theme');
+            btn.textContent = isLight ? '☀️' : '🌙';
+            localStorage.setItem('js-learn-theme', isLight ? 'light' : 'dark');
+        }
+
+        // Apply theme on load
+        (function() {
+            const savedTheme = localStorage.getItem('js-learn-theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-theme');
+                document.getElementById('themeToggle').textContent = '☀️';
+            }
+        })();
+
+        document.querySelectorAll('.checklist-item').forEach(item => {
+            const cb = item.querySelector('input');
+            item.addEventListener('click', (e) => {
+                if(e.target !== cb) cb.checked = !cb.checked;
+                item.classList.toggle('done', cb.checked);
+            });
+        });
+
+        (function() {
+            const quoteDisplay = document.getElementById('quote-display');
+        const typingInput = document.getElementById('typing-input');
+        const wpmVal = document.getElementById('wpm-val');
+        const errVal = document.getElementById('err-val');
+        const restartBtn = document.getElementById('restart-btn');
+
+        const QUOTES = [
+            "Programmeren is de kunst van het vertellen aan een computer wat hij moet doen.",
+            "De beste manier om de toekomst te voorspellen is om deze zelf te creëren.",
+            "Succes is niet definitief, falen is niet fataal: het is de moed om door te gaan die telt.",
+            "In JavaScript is bijna alles een object, en dat maakt het een zeer krachtige taal.",
+            "Typen is als praten met je vingers, oefen elke dag voor de beste resultaten."
+        ];
+
+        let currentQuote = "";
+        let startTime = 0;
+        let isRunning = false;
+        let timerId = null;
+
+        function initTest() {
+            quoteDisplay.innerHTML = "";
+            typingInput.value = "";
+            typingInput.disabled = false;
+            typingInput.focus();
+            restartBtn.style.display = "none";
+            wpmVal.innerText = "0";
+            errVal.innerText = "0";
+            isRunning = false;
+            clearInterval(timerId);
+
+            currentQuote = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+            currentQuote.split('').forEach(char => {
+                const span = document.createElement('span');
+                span.classList.add('char');
+                span.innerText = char;
+                quoteDisplay.appendChild(span);
+            });
+
+            // Markeer eerste karakter
+            if (quoteDisplay.firstChild) quoteDisplay.firstChild.classList.add('active-cursor');
+        }
+
+        typingInput.addEventListener('input', () => {
+            if (!isRunning) {
+                isRunning = true;
+                startTime = Date.now();
+                startTimer();
+            }
+
+            const chars = quoteDisplay.querySelectorAll('.char');
+            const inputChars = typingInput.value.split('');
+            let mistakes = 0;
+            let finished = true;
+
+            chars.forEach((span, i) => {
+                const typedChar = inputChars[i];
+                span.classList.remove('active-cursor');
+
+                if (typedChar == null) {
+                    span.classList.remove('correct', 'error');
+                    finished = false;
+                    if (inputChars.length === i) span.classList.add('active-cursor');
+                } else if (typedChar === span.innerText) {
+                    span.classList.add('correct');
+                    span.classList.remove('error');
+                } else {
+                    span.classList.add('error');
+                    span.classList.remove('correct');
+                    mistakes++;
+                    finished = false;
+                }
+            });
+
+            errVal.innerText = mistakes;
+
+            if (finished && inputChars.length === currentQuote.length) {
+                endTest();
+            }
+        });
+
+        function startTimer() {
+            timerId = setInterval(() => {
+                const seconds = (Date.now() - startTime) / 1000;
+                if (seconds > 1) {
+                    const wpm = Math.round((typingInput.value.length / 5) / (seconds / 60));
+                    wpmVal.innerText = wpm > 0 ? wpm : 0;
+                }
+            }, 500);
+        }
+
+        function endTest() {
+            clearInterval(timerId);
+            typingInput.disabled = true;
+            restartBtn.style.display = "block";
+        }
+
+        restartBtn.addEventListener('click', initTest);
+        initTest();
+        })();
+    </script>
+</body>
+</html>

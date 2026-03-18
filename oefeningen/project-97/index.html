@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 97: Markdown Writer Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4ecca3;
+            --primary-bright: #10b981;
+            --primary-glow: rgba(78, 204, 163, 0.3);
+            
+            /* Dark Theme (Default) */
+            --bg: #0b0f1a;
+            --panel-bg: rgba(15, 23, 42, 0.9);
+            --border: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --surface: rgba(30, 41, 59, 0.5);
+            --code-bg: #0d1117;
+            --glass-blur: blur(40px);
+        }
+
+        body.light-theme {
+            --bg: #f0f4f8;
+            --panel-bg: rgba(255, 255, 255, 0.9);
+            --border: rgba(0, 0, 0, 0.08);
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --surface: rgba(255, 255, 255, 0.7);
+            --code-bg: #f8fafc;
+            --glass-blur: blur(10px);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: var(--bg);
+            background-image: 
+                radial-gradient(at 0% 0%, var(--primary-glow) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.05) 0, transparent 50%);
+            color: var(--text-main); 
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            transition: background 0.5s ease, color 0.5s ease;
+        }
+
+        /* Modern Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { 
+            background: rgba(128, 128, 128, 0.2); 
+            border-radius: 20px;
+            border: 2px solid transparent;
+            background-clip: content-box;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        .side-panel {
+            width: 450px;
+            background: var(--panel-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border-right: 1px solid var(--border);
+            height: 100%;
+            overflow-y: auto;
+            padding: 60px 40px;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            z-index: 100;
+            box-shadow: 20px 0 50px rgba(0,0,0,0.1);
+        }
+
+        .side-panel.collapsed {
+            transform: translateX(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .workspace {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+            overflow: auto;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .project-container {
+            background: var(--surface);
+            backdrop-filter: blur(20px);
+            border-radius: 48px;
+            padding: 60px;
+            width: 100%;
+            max-width: 1100px;
+            min-height: 400px;
+            box-shadow: 0 50px 100px -20px rgba(0,0,0,0.2), inset 0 0 0 1px rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            animation: containerEntrance 1s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: background 0.5s ease, border 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        @keyframes containerEntrance {
+            from { opacity: 0; transform: scale(0.95) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .toggle-btn {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            z-index: 200;
+            background: var(--surface);
+            backdrop-filter: blur(10px);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .side-panel h3 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        .side-panel h3::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 4px;
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .theme-btn {
+            position: fixed;
+            top: 30px;
+            left: 90px;
+            z-index: 200;
+            background: var(--surface);
+            backdrop-filter: blur(10px);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .toggle-btn:hover, .theme-btn:hover { 
+            background: var(--primary); 
+            color: #0f172a;
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 15px 30px var(--primary-glow);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.3s;
+        }
+        .back-link:hover { color: var(--primary); transform: translateX(-5px); }
+
+        h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 12px; letter-spacing: -1px; }
+        .project-meta { 
+            font-size: 0.75rem; 
+            color: var(--primary); 
+            font-weight: 800; 
+            text-transform: uppercase; 
+            margin-bottom: 24px; 
+            display: flex; 
+            align-items: center;
+            gap: 12px;
+            letter-spacing: 2px;
+        }
+        .project-meta::before { content: ''; width: 24px; height: 1px; background: var(--primary); }
+        
+        h2 { font-size: 1.25rem; margin: 32px 0 16px; display: flex; align-items: center; gap: 12px; color: var(--text-main); font-weight: 700; }
+        p { font-size: 1rem; line-height: 1.7; color: var(--text-muted); margin-bottom: 16px; }
+
+        .edu-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+        .edu-section:hover { transform: translateY(-3px); border-color: var(--primary); }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            padding: 16px 20px;
+            border-radius: 16px;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+        }
+        .checklist-item:hover { 
+            background: var(--nav-bg); 
+            border-color: var(--primary); 
+            transform: translateX(8px);
+        }
+        .checklist-item input {
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--primary);
+            border-radius: 6px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+            background: transparent;
+        }
+        .checklist-item input:checked { background: var(--primary); border-color: var(--primary); }
+        .checklist-item input:checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            color: #0f172a;
+            font-size: 14px;
+            font-weight: 900;
+        }
+        .checklist-item span, .side-panel li, .side-panel p, .side-panel span:not(.project-meta) { 
+            font-size: 0.95rem; 
+            color: var(--text-main) !important; 
+            font-weight: 500; 
+        }
+        .checklist-item.done { opacity: 0.5; filter: grayscale(1); }
+        .checklist-item.done span { text-decoration: line-through; }
+
+        pre {
+            background: var(--code-bg);
+            padding: 24px;
+            border-radius: 18px;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            margin: 20px 0;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.1);
+            transition: background 0.5s ease;
+        }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: #4ecca3; line-height: 1.6; }
+        /* Custom UI - SCOPED */
+        #project-app-container {
+            width: 100%;
+            height: 100%;
+        }
+        
+        
+        #project-app-container {
+            animation: projectFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            perspective: 1000px;
+        }
+        @keyframes projectFadeIn {
+            from { opacity: 0; transform: translateY(30px) rotateX(-5deg); filter: blur(10px); }
+            to { opacity: 1; transform: translateY(0) rotateX(0); filter: blur(0); }
+        }
+        #project-app-container h1, #project-app-container h2, #project-app-container .project-title {
+            background: linear-gradient(to bottom, #fff, #4ecca3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            margin-bottom: 28px;
+            letter-spacing: -1px;
+            filter: drop-shadow(0 0 15px rgba(78, 204, 163, 0.4));
+        }
+        #project-app-container button:not(.toggle-btn), 
+        #project-app-container .btn, 
+        #project-app-container .btn-primary,
+        #project-app-container .demo-btn {
+            background: linear-gradient(135deg, #4ecca3 0%, #10b981 100%);
+            color: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 16px 32px;
+            border-radius: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 10px 25px rgba(78, 204, 163, 0.4), inset 0 0 0 1px rgba(255,255,255,0.2);
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.85rem;
+            position: relative;
+            overflow: hidden;
+        }
+        #project-app-container button:not(.toggle-btn)::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+        #project-app-container button:not(.toggle-btn):hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(78, 204, 163, 0.6);
+            filter: brightness(1.2);
+        }
+        #project-app-container button:not(.toggle-btn):hover::after {
+            left: 100%;
+        }
+        #project-app-container button:active {
+            transform: translateY(0) scale(0.96);
+        }
+        #project-app-container input, #project-app-container textarea, #project-app-container select {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 16px 24px;
+            color: var(--text-main);
+            outline: none;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            backdrop-filter: blur(10px);
+        }
+        #project-app-container input:focus {
+            border-color: #4ecca3;
+            background: rgba(15, 23, 42, 0.8);
+            box-shadow: 0 0 0 4px rgba(78, 204, 163, 0.2);
+        }
+        /* Scoped Container Styling */
+        #project-app-container * {
+            transition: background 0.5s ease, color 0.5s ease, border 0.5s ease;
+        }
+
+        #project-app-container .project-area, 
+        #project-app-container .quiz-container, 
+        #project-app-container .tracker-container,
+        #project-app-container .app,
+        #project-app-container .container,
+        #project-app-container .board,
+        #project-app-container .column,
+        #project-app-container .task-column,
+        #project-app-container .kanban-column {
+            background: var(--surface) !important;
+            backdrop-filter: var(--glass-blur) !important;
+            border: 1px solid var(--border) !important;
+            border-radius: 40px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: auto;
+            min-width: 400px;
+            max-width: 1000px;
+        }
+        
+        #project-app-container [class*="card"], #project-app-container [class*="item"] {
+            background: var(--surface) !important;
+            color: var(--text-main) !important;
+            border: 1px solid var(--border) !important;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05) !important;
+        }
+
+        #project-app-container h1, #project-app-container h2, #project-app-container h3, #project-app-container h4 {
+            color: var(--text-main) !important;
+            background: none !important;
+            -webkit-text-fill-color: initial !important;
+            filter: none !important;
+        }
+        
+        #project-app-container .column, #project-app-container .task-column {
+            padding: 20px;
+            border-radius: 24px;
+            min-width: 280px;
+            margin: 10px;
+        }
+    #project-app-container :root{
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --border: #334155;
+            --primary: #38bdf8;
+            --primary-hover: #0ea5e9;
+            --text-main: #f8fafc;
+            --text-dim: #cbd5e1;
+            --accent: #10b981;
+        }
+
+#project-app-container *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+#project-app-container{
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: transparent; /* Scoped */ background-old: var(--bg);
+            color: var(--text-main);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+#project-app-container header{
+            height: 70px;
+            background: var(--surface);
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            z-index: 100;
+        }
+
+#project-app-container .brand{
+            font-weight: 800;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: -0.5px;
+        }
+
+#project-app-container .brand i{
+            color: var(--primary);
+        }
+
+#project-app-container .toolbar{
+            display: flex;
+            gap: 15px;
+        }
+
+#project-app-container .btn-action{
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+#project-app-container .btn-action:hover{
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary);
+        }
+
+#project-app-container .btn-action.primary{
+            background: var(--primary);
+            color: var(--bg);
+            border: none;
+        }
+
+#project-app-container .btn-action.primary:hover{
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+#project-app-container main{
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+
+
+#project-app-container .pane{
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+#project-app-container .pane-header{
+            height: 45px;
+            background: rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 25px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+#project-app-container #editor{
+            flex: 1;
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 16px;
+            line-height: 1.6;
+            padding: 40px;
+            resize: none;
+            outline: none;
+        }
+
+#project-app-container #preview{
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+            background: rgba(0, 0, 0, 0.1);
+            border-left: 2px solid var(--border);
+            line-height: 1.7;
+        }
+
+
+#project-app-container #preview h1{
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+        }
+
+#project-app-container #preview h2{
+            font-size: 1.8rem;
+            margin: 2rem 0 1rem;
+        }
+
+#project-app-container #preview h3{
+            font-size: 1.4rem;
+            margin: 1.5rem 0 0.8rem;
+        }
+
+#project-app-container #preview p{
+            margin-bottom: 1rem;
+            color: #cbd5e1;
+        }
+
+#project-app-container #preview code{
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono';
+            color: var(--primary);
+        }
+
+#project-app-container #preview pre{
+            background: #000;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+
+#project-app-container #preview blockquote{
+            border-left: 4px solid var(--primary);
+            padding-left: 20px;
+            color: var(--text-dim);
+            font-style: italic;
+            margin: 20px 0;
+        }
+
+#project-app-container #preview ul{
+            margin-left: 25px;
+            margin-bottom: 1rem;
+        }
+
+#project-app-container #preview a{
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+#project-app-container #preview a:hover{
+            text-decoration: underline;
+        }
+
+
+#project-app-container .tutorial-modal{
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.98);
+            z-index: 1000;
+            padding: 60px;
+            overflow-y: auto;
+            backdrop-filter: blur(10px);
+        }
+
+#project-app-container .modal-content{
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+#project-app-container .explanation,
+#project-app-container .concepts,
+#project-app-container .step-by-step,
+#project-app-container .tips{
+            padding: 2.5rem;
+            border-radius: 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+#project-app-container .explanation{
+            border-left: 5px solid #f59e0b;
+        }
+
+#project-app-container .concepts{
+            border-left: 5px solid #0ea5e9;
+        }
+
+#project-app-container .step-by-step{
+            border-left: 5px solid var(--primary);
+        }
+
+#project-app-container h2.modal-title{
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: 900;
+        }
+
+#project-app-container h3{
+            color: #fff;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+#project-app-container ul.modal-list{
+            margin-left: 1.5rem;
+            color: var(--text-dim);
+            line-height: 1.8;
+        }
+
+#project-app-container .code-example{
+            background: #000;
+            padding: 20px;
+            border-radius: 12px;
+            font-family: 'JetBrains Mono';
+            margin: 20px 0;
+            color: #d1d5db;
+        }
+
+#project-app-container .btn-help{
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            z-index: 500;
+        }
+
+#project-app-container .back-link{
+            display: inline-block;
+            margin-top: 30px;
+            color: var(--primary);
+            font-weight: 800;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <button class="toggle-btn" onclick="togglePanel()" title="Instructies verbergen/tonen">📖</button>
+    <button class="theme-btn" id="themeToggle" onclick="toggleTheme()" title="Switch Light/Dark Mode">🌙</button>
+    
+    <aside class="side-panel" id="sidePanel">
+        <a href="../../oefenen.html" class="back-link">← Terug naar galerij</a>
+        <span class="project-meta">Project 97 • Beginner</span>
+        <h1>Markdown Writer Pro</h1>
+        
+        <div class="edu-section">
+            <h2>🎯 Leerdoelen</h2>
+            <div class="extracted-theory"><p>Je bouwt een krachtige tekstverwerker die Markdown-tekst in real-time omzet naar HTML.</p>
+                <ul class="modal-list">
+                    <li><strong>Regex Parsing:</strong> Patronen herkennen zoals `#` voor titels en `**` voor
+                        dikgedrukte tekst.</li>
+                    <li><strong>Text Ingestion:</strong> Hoe je input-events gebruikt voor onmiddellijke feedback.</li>
+                    <li><strong>Blob & File API:</strong> Browser-tekst exporteren als downloadbare bestanden.</li>
+                </ul></div>
+        </div>
+
+        <div class="edu-section">
+            <h2>📝 Takenlijst</h2>
+            <ul class="checklist" id="checklist">
+                 <li class="checklist-item"><input type="checkbox"><span>Bouw de functionaliteit volgens de code.</span></li>
+            </ul>
+        </div>
+
+        <div class="edu-section" style="margin-bottom: 0;">
+            <h2>💻 Oplossing</h2>
+            <pre><code>const editor = document.getElementById('editor');
+        const preview = document.getElementById('preview');
+        const modal = document.getElementById('modal');
+
+        // Initiële content
+        editor.value = `# Welkom bij Writer Pro!
+
+Dit is een **Markdown** editor gebouwd met *pure JavaScript*.
+
+### Features:
+1. Live Preview
+2. Regex Parsing
+3. Bestanden exporteren
+
+&gt; "Schrijven is makkelijk, je hoeft alleen maar de verkeerde woorden weg te halen."
+
+\`\`\`javascript
+console.log("Dit is een code blok!");
+\`\`\`
+
+Probeer het zelf!`;
+
+        function parseMarkdown(text) {
+            // Zeer eenvoudige maar effectieve Regex parser
+            let html = text
+                .replace(/^### (.*$)/gim, '&lt;h3&gt;$1&lt;/h3&gt;')
+                .replace(/^## (.*$)/gim, '&lt;h2&gt;$1&lt;/h2&gt;')
+                .replace(/^# (.*$)/gim, '&lt;h1&gt;$1&lt;/h1&gt;')
+                .replace(/^\&gt; (.*$)/gim, '&lt;blockquote&gt;$1&lt;/blockquote&gt;')
+                .replace(/\*\*(.*)\*\*/gim, '&lt;b&gt;$1&lt;/b&gt;')
+                .replace(/\*(.*)\*/gim, '&lt;i&gt;$1&lt;/i&gt;')
+                .replace(/!\[(.*?)\]\((.*?)\)/gim, "&lt;img alt='$1' src='$2' /&gt;")
+                .replace(/\[(.*?)\]\((.*?)\)/gim, "&lt;a href='$2'&gt;$1&lt;/a&gt;")
+                .replace(/\n\n/gim, '&lt;br&gt;&lt;br&gt;');
+
+            // Code blokken (simpel)
+            html = html.replace(/\`\`\`(.*?)\`\`\`/gs, '&lt;pre&gt;&lt;code&gt;$1&lt;/code&gt;&lt;/pre&gt;');
+            html = html.replace(/\`(.*?)\`/gim, '&lt;code&gt;$1&lt;/code&gt;');
+
+            return html.trim();
+        }
+
+        function updatePreview() {
+            preview.innerHTML = parseMarkdown(editor.value);
+        }
+
+        editor.addEventListener('input', updatePreview);
+
+        function clearEditor() {
+            if (confirm('Weet je zeker dat je alles wilt wissen?')) {
+                editor.value = '';
+                updatePreview();
+            }
+        }
+
+        function downloadMD() {
+            const blob = new Blob([editor.value], { type: 'text/markdown' });
+            saveBlob(blob, 'mijn-document.md');
+        }
+
+        function downloadHTML() {
+            const fullHTML = `
+                &lt;!DOCTYPE html&gt;
+                &lt;html&gt;
+                &lt;head&gt;&lt;style&gt;body{font-family:sans-serif;padding:40px;line-height:1.6;}&lt;/style&gt;&lt;/head&gt;
+                &lt;body&gt;${preview.innerHTML}&lt;/body&gt;
+                &lt;/html&gt;
+            `;
+            const blob = new Blob([fullHTML], { type: 'text/html' });
+            saveBlob(blob, 'mijn-document.html');
+        }
+
+        function saveBlob(blob, filename) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function toggleModal(show) {
+            modal.style.display = show ? 'block' : 'none';
+        }
+
+        // Init
+        updatePreview();</code></pre>
+        </div>
+    </aside>
+
+    <main class="workspace" id="workspace">
+        <div class="project-container">
+            <div id="project-app-container">
+                <main>
+        <div class="pane">
+            
+            <textarea id="editor" spellcheck="false" placeholder="# Begin met schrijven..."></textarea>
+        </div>
+
+        <div class="pane">
+            <div class="pane-header">Live Preview</div>
+            <div id="preview"></div>
+        </div>
+    </main>
+
+    <div class="btn-help" onclick="toggleModal(true)"><i class="fas fa-book"></i></div>
+
+    <div class="tutorial-modal" id="modal">
+        <div class="modal-content">
+            <h2 class="modal-title">Markdown Writer Gids</h2>
+
+            
+
+            
+
+            
+
+            
+
+            <button class="btn-action primary" onclick="toggleModal(false)" style="width: 100%; height: 50px;">Sluit
+                Gids</button>
+            <a href="../index.html#projects" class="back-link">← Terug naar Projecten</a>
+        </div>
+    </div>
+
+    <script>
+        const editor = document.getElementById('editor');
+        const preview = document.getElementById('preview');
+        const modal = document.getElementById('modal');
+
+        // Initiële content
+        editor.value = `# Welkom bij Writer Pro!
+
+Dit is een **Markdown** editor gebouwd met *pure JavaScript*.
+
+### Features:
+1. Live Preview
+2. Regex Parsing
+3. Bestanden exporteren
+
+> "Schrijven is makkelijk, je hoeft alleen maar de verkeerde woorden weg te halen."
+
+\`\`\`javascript
+console.log("Dit is een code blok!");
+\`\`\`
+
+Probeer het zelf!`;
+
+        function parseMarkdown(text) {
+            // Zeer eenvoudige maar effectieve Regex parser
+            let html = text
+                .replace(/^### (.*$)/gim, '<h3>$1</h3>')
+                .replace(/^## (.*$)/gim, '<h2>$1</h2>')
+                .replace(/^# (.*$)/gim, '')
+                .replace(/^\> (.*$)/gim, '<blockquote>$1</blockquote>')
+                .replace(/\*\*(.*)\*\*/gim, '<b>$1</b>')
+                .replace(/\*(.*)\*/gim, '<i>$1</i>')
+                .replace(/!\[(.*?)\]\((.*?)\)/gim, "<img alt='$1' src='$2' />")
+                .replace(/\[(.*?)\]\((.*?)\)/gim, "<a href='$2'>$1</a>")
+                .replace(/\n\n/gim, '<br><br>');
+
+            // Code blokken (simpel)
+            html = html.replace(/\`\`\`(.*?)\`\`\`/gs, '<pre><code>$1</code></pre>');
+            html = html.replace(/\`(.*?)\`/gim, '<code>$1</code>');
+
+            return html.trim();
+        }
+
+        function updatePreview() {
+            preview.innerHTML = parseMarkdown(editor.value);
+        }
+
+        editor.addEventListener('input', updatePreview);
+
+        function clearEditor() {
+            if (confirm('Weet je zeker dat je alles wilt wissen?')) {
+                editor.value = '';
+                updatePreview();
+            }
+        }
+
+        function downloadMD() {
+            const blob = new Blob([editor.value], { type: 'text/markdown' });
+            saveBlob(blob, 'mijn-document.md');
+        }
+
+        function downloadHTML() {
+            const fullHTML = `
+                <!DOCTYPE html>
+                <html>
+                <head><style>body{font-family:sans-serif;padding:40px;line-height:1.6;}</style></head>
+                <body>${preview.innerHTML}
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function togglePanel() {
+            const panel = document.getElementById('sidePanel');
+            panel.classList.toggle('collapsed');
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.getElementById('themeToggle');
+            const isLight = body.classList.toggle('light-theme');
+            btn.textContent = isLight ? '☀️' : '🌙';
+            localStorage.setItem('js-learn-theme', isLight ? 'light' : 'dark');
+        }
+
+        // Apply theme on load
+        (function() {
+            const savedTheme = localStorage.getItem('js-learn-theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-theme');
+                document.getElementById('themeToggle').textContent = '☀️';
+            }
+        })();
+
+        document.querySelectorAll('.checklist-item').forEach(item => {
+            const cb = item.querySelector('input');
+            item.addEventListener('click', (e) => {
+                if(e.target !== cb) cb.checked = !cb.checked;
+                item.classList.toggle('done', cb.checked);
+            });
+        });
+
+        (function() {
+            const editor = document.getElementById('editor');
+        const preview = document.getElementById('preview');
+        const modal = document.getElementById('modal');
+
+        // Initiële content
+        editor.value = `# Welkom bij Writer Pro!
+
+Dit is een **Markdown** editor gebouwd met *pure JavaScript*.
+
+### Features:
+1. Live Preview
+2. Regex Parsing
+3. Bestanden exporteren
+
+> "Schrijven is makkelijk, je hoeft alleen maar de verkeerde woorden weg te halen."
+
+\`\`\`javascript
+console.log("Dit is een code blok!");
+\`\`\`
+
+Probeer het zelf!`;
+
+        function parseMarkdown(text) {
+            // Zeer eenvoudige maar effectieve Regex parser
+            let html = text
+                .replace(/^### (.*$)/gim, '<h3>$1</h3>')
+                .replace(/^## (.*$)/gim, '<h2>$1</h2>')
+                .replace(/^# (.*$)/gim, '<h1>$1</h1>')
+                .replace(/^\> (.*$)/gim, '<blockquote>$1</blockquote>')
+                .replace(/\*\*(.*)\*\*/gim, '<b>$1</b>')
+                .replace(/\*(.*)\*/gim, '<i>$1</i>')
+                .replace(/!\[(.*?)\]\((.*?)\)/gim, "<img alt='$1' src='$2' />")
+                .replace(/\[(.*?)\]\((.*?)\)/gim, "<a href='$2'>$1</a>")
+                .replace(/\n\n/gim, '<br><br>');
+
+            // Code blokken (simpel)
+            html = html.replace(/\`\`\`(.*?)\`\`\`/gs, '<pre><code>$1</code></pre>');
+            html = html.replace(/\`(.*?)\`/gim, '<code>$1</code>');
+
+            return html.trim();
+        }
+
+        function updatePreview() {
+            preview.innerHTML = parseMarkdown(editor.value);
+        }
+
+        editor.addEventListener('input', updatePreview);
+
+        function clearEditor() {
+            if (confirm('Weet je zeker dat je alles wilt wissen?')) {
+                editor.value = '';
+                updatePreview();
+            }
+        }
+
+        function downloadMD() {
+            const blob = new Blob([editor.value], { type: 'text/markdown' });
+            saveBlob(blob, 'mijn-document.md');
+        }
+
+        function downloadHTML() {
+            const fullHTML = `
+                <!DOCTYPE html>
+                <html>
+                <head><style>body{font-family:sans-serif;padding:40px;line-height:1.6;}</style></head>
+                <body>${preview.innerHTML}</body>
+                </html>
+            `;
+            const blob = new Blob([fullHTML], { type: 'text/html' });
+            saveBlob(blob, 'mijn-document.html');
+        }
+
+        function saveBlob(blob, filename) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function toggleModal(show) {
+            modal.style.display = show ? 'block' : 'none';
+        }
+
+        // Init
+        updatePreview();
+        })();
+    </script>
+</body>
+</html>

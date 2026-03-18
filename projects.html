@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-world Projects - JS Learn</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/luxury-animations.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+  
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo"><span data-i18n="nav.home">JS Learn</span></a>
+      <button class="mobile-menu-toggle">☰</button>
+      <ul class="nav-menu">
+        <li><a href="index.html"><span data-i18n="nav.home">Home</span></a></li>
+        <li><a href="html-tutorial.html"><span data-i18n="nav.html">HTML</span></a></li>
+        <li><a href="css-tutorial.html"><span data-i18n="nav.css">CSS</span></a></li>
+        <li><a href="js-tutorials.html"><span data-i18n="nav.js">JS</span></a></li>
+        <li><a href="react-tutorials.html"><span data-i18n="nav.react">React</span></a></li>
+        <li><a href="nodejs-tutorials.html"><span data-i18n="nav.node">Node</span></a></li>
+        <li class="dropdown">
+          <a href="#"><span data-i18n="nav.more">Meer</span> ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="apis-json.html">JSON/APIs</a></li>
+            <li><a href="git-tutorial.html">Git & GitHub</a></li>
+            <li><a href="typescript-tutorial.html">TypeScript</a></li>
+            <li><a href="nextjs-tutorial.html">Next.js</a></li>
+            <li><a href="databases.html">Databases</a></li>
+            <li><a href="web-security.html">Web Security</a></li>
+            <li><a href="deployment.html">Deployment</a></li>
+            <li><a href="performance.html">Performance</a></li>
+            <li><a href="testing.html">Testing</a></li>
+            <li><a href="realtime-apps.html">Real-time</a></li>
+            <li><a href="ai-web-dev.html">AI Web Dev</a></li>
+            <li><a href="advanced-concepts.html">Advanced JS</a></li>
+          </ul>
+        </li>
+        <li><a href="projects.html" class="active"><span data-i18n="nav.projects">Projects</span></a></li>
+        <li><a href="challenges.html"><span data-i18n="nav.challenges">Challenges</span></a></li>
+        <li><a href="interview.html"><span data-i18n="nav.interview">Interview</span></a></li>
+      </ul>
+      <button class="theme-toggle" aria-label="Toggle theme">🌗</button>
+    </div>
+  </nav>
+
+
+  <div class="main-layout">
+    <aside class="sidebar">
+      <h3>Portfolio Projects</h3>
+      <div class="sidebar-section">
+        <h4>Beginner Projecten</h4>
+        <ul>
+          <li><a href="#todo-app">De Ultieme Todo App</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>Intermediate Projecten</h4>
+        <ul>
+          <li><a href="#weather-app">Live Weer App (API)</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>Advanced Projecten</h4>
+        <ul>
+          <li><a href="#chat-app">Real-time Chat (WebSockets)</a></li>
+        </ul>
+      </div>
+
+    </aside>
+
+    <main class="main-content">
+      <div class="container">
+        <h1>Bouw je Portfolio</h1>
+        <p>De beste manier om te leren is door te dóen. Hier vind je stap-voor-stap handleidingen voor projecten die je direct op je CV kunt zetten.</p>
+
+        <div id="todo-app" class="lesson">
+
+      <h2>Todo App: De basis van alles (Complete Guide)</h2>
+      <p>Bijna elke grote app (zoals Facebook of Trello) is in de kern een 'Todo Lijst'. Je kunt dingen maken (Create), bekijken (Read), aanpassen (Update) en verwijderen (Delete). Dit noemen we <strong>CRUD</strong>.</p>
+      
+      <div class="analogy">
+        <h4>De Boodschappenlijst-analogie</h4>
+        <p>Denk aan een papieren boodschappenlijstje. Je schrijft iets op (Create), je leest wat je nodig hebt (Read), je streept iets door (Update) of je gooit het lijstje weg (Delete). We gaan dit nu exact zo nabouwen in code.</p>
+      </div>
+
+      <h3>🎯 Wat ga je leren?</h3>
+      <div class="checklist">
+        <h4>Key Skills:</h4>
+        <ul>
+          <li><strong>DOM Manipulatie:</strong> Dynamisch HTML elementen creëren</li>
+          <li><strong>Event Handling:</strong> Klik events en form submits afhandelen</li>
+          <li><strong>Data Management:</strong> Arrays manipuleren en filteren</li>
+          <li><strong>LocalStorage:</strong> Data persistent opslaan in de browser</li>
+          <li><strong>State Management:</strong> Applicatie state bijhouden en updaten</li>
+        </ul>
+      </div>
+
+      <h3>🔧 Probleem Oplossen: Common Challenges</h3>
+      
+      <h4>Challenge 1: Data Persistence</h4>
+      <div class="code-block">
+// ❌ Fout: Data verdwijnt na pagina refresh
+let todos = [];
+
+function addTodo(text) {
+  todos.push({ id: Date.now(), text, completed: false });
+  renderTodos();
+}
+
+// ✅ Correct: Gebruik localStorage
+const STORAGE_KEY = 'my-todo-app';
+
+function getTodos() {
+  const stored = localStorage.getItem(STORAGE_KEY);
+  return stored ? JSON.parse(stored) : [];
+}
+
+function saveTodos(todos) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+}
+
+function addTodo(text) {
+  const todos = getTodos();
+  todos.push({ id: Date.now(), text, completed: false });
+  saveTodos(todos);
+  renderTodos();
+}
+      </div>
+
+      <h4>Challenge 2: Event Delegation</h4>
+      <div class="code-block">
+// ❌ Fout: Event listeners op elke item (performance issue)
+function renderTodos() {
+  todos.forEach(todo =&gt; {
+    const li = document.createElement('li');
+    li.innerHTML = `
+      &lt;span&gt;${todo.text}&lt;/span&gt;
+      &lt;button class="delete-btn"&gt;Delete&lt;/button&gt;
+    `;
+    // Nieuwe listener voor ELK item!
+    li.querySelector('.delete-btn').addEventListener('click', () =&gt; deleteTodo(todo.id));
+    todoList.appendChild(li);
+  });
+}
+
+// ✅ Correct: Event delegation op parent element
+todoList.addEventListener('click', (e) =&gt; {
+  if (e.target.classList.contains('delete-btn')) {
+    const id = parseInt(e.target.closest('li').dataset.id);
+    deleteTodo(id);
+  }
+  
+  if (e.target.classList.contains('toggle-btn')) {
+    const id = parseInt(e.target.closest('li').dataset.id);
+    toggleTodo(id);
+  }
+});
+      </div>
+
+      <h4>Challenge 3: XSS Protection</h4>
+      <div class="code-block">
+// ❌ Fout: Direct innerHTML (XSS vulnerability!)
+li.innerHTML = `&lt;span&gt;${todo.text}&lt;/span&gt;`; // Riskant!
+
+// ✅ Correct: textContent voor user input
+const span = document.createElement('span');
+span.textContent = todo.text; // Veiliger!
+li.appendChild(span);
+      </div>
+
+      <h3>📋 Stap-voor-stap Implementatie Plan</h3>
+      
+      <h4>Fase 1: HTML Structuur</h4>
+      <div class="code-block">
+&lt;div class="todo-app"&gt;
+  &lt;h2&gt;Mijn Todo Lijst&lt;/h2&gt;
+  
+  &lt;!-- Input sectie --&gt;
+  &lt;div class="input-section"&gt;
+    &lt;input type="text" id="todo-input" placeholder="Wat moet je doen?"&gt;
+    &lt;button id="add-btn"&gt;Toevoegen&lt;/button&gt;
+  </div>
+  
+  <!-- Filters -->
+  <div class="filters">
+    <button data-filter="all" class="active">Alle</button>
+    <button data-filter="active">Actief</button>
+    <button data-filter="completed">Afgerond</button>
+  </div>
+  
+  <!-- Todo lijst -->
+  <ul id="todo-list"></ul>
+  
+  <!-- Stats -->
+  <div class="stats">
+    <span id="items-left">0 items over</span>
+    <button id="clear-completed">Verwijder afgeronde</button>
+  </div>
+</div>
+      </div>
+
+      <h4>Fase 2: CSS Styling</h4>
+      <div class="code-block">
+.todo-app {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 20px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  gap: 10px;
+}
+
+.todo-item.completed span {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.todo-item button {
+  margin-left: auto;
+  background: #ff4444;
+  color: white;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+      </div>
+
+      <h4>Fase 3: JavaScript Functionaliteit</h4>
+      <div class="code-block">
+class TodoApp {
+  constructor() {
+    this.todos = this.loadFromStorage();
+    this.filter = 'all';
+    this.init();
+  }
+  
+  init() {
+    this.cacheElements();
+    this.bindEvents();
+    this.render();
+  }
+  
+  cacheElements() {
+    this.input = document.getElementById('todo-input');
+    this.addBtn = document.getElementById('add-btn');
+    this.list = document.getElementById('todo-list');
+    this.filters = document.querySelectorAll('[data-filter]');
+    this.itemsLeft = document.getElementById('items-left');
+  }
+  
+  bindEvents() {
+    this.addBtn.addEventListener('click', () =&gt; this.addTodo());
+    this.input.addEventListener('keypress', (e) =&gt; {
+      if (e.key === 'Enter') this.addTodo();
+    });
+    
+    this.filters.forEach(btn =&gt; {
+      btn.addEventListener('click', () =&gt; this.setFilter(btn.dataset.filter));
+    });
+    
+    this.list.addEventListener('click', (e) =&gt; this.handleListClick(e));
+  }
+  
+  addTodo() {
+    const text = this.input.value.trim();
+    if (!text) return;
+    
+    this.todos.push({
+      id: Date.now(),
+      text,
+      completed: false
+    });
+    
+    this.input.value = '';
+    this.saveToStorage();
+    this.render();
+  }
+  
+  toggleTodo(id) {
+    const todo = this.todos.find(t =&gt; t.id === id);
+    if (todo) {
+      todo.completed = !todo.completed;
+      this.saveToStorage();
+      this.render();
+    }
+  }
+  
+  deleteTodo(id) {
+    this.todos = this.todos.filter(t =&gt; t.id !== id);
+    this.saveToStorage();
+    this.render();
+  }
+  
+  setFilter(filter) {
+    this.filter = filter;
+    this.filters.forEach(btn =&gt; btn.classList.remove('active'));
+    document.querySelector(`[data-filter="${filter}"]`).classList.add('active');
+    this.render();
+  }
+  
+  getFilteredTodos() {
+    switch (this.filter) {
+      case 'active': return this.todos.filter(t =&gt; !t.completed);
+      case 'completed': return this.todos.filter(t =&gt; t.completed);
+      default: return this.todos;
+    }
+  }
+  
+  render() {
+    const filtered = this.getFilteredTodos();
+    
+    this.list.innerHTML = filtered.map(todo =&gt; `
+      &lt;li class="todo-item ${todo.completed ? 'completed' : ''}" data-id="${todo.id}"&gt;
+        &lt;input type="checkbox" ${todo.completed ? 'checked' : ''}&gt;
+        &lt;span&gt;${this.escapeHtml(todo.text)}&lt;/span&gt;
+        &lt;button class="delete-btn"&gt;×&lt;/button&gt;
+      &lt;/li&gt;
+    `).join('');
+    
+    const activeCount = this.todos.filter(t =&gt; !t.completed).length;
+    this.itemsLeft.textContent = `${activeCount} item${activeCount !== 1 ? 's' : ''} over`;
+  }
+  
+  escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+  
+  saveToStorage() {
+    localStorage.setItem('todos', JSON.stringify(this.todos));
+  }
+  
+  loadFromStorage() {
+    const stored = localStorage.getItem('todos');
+    return stored ? JSON.parse(stored) : [];
+  }
+}
+
+// Start de app
+new TodoApp();
+      </div>
+
+      <h3>🎮 Uitbreidingsmogelijkheden</h3>
+      <div class="tip">
+        <h4>Maak het project nog beter:</h4>
+        <ul>
+          <li><strong>Drag & Drop:</strong> Voeg sorteerbaarheid toe met libraries als SortableJS</li>
+          <li><strong>Categorieën:</strong> Laat gebruikers todo's in categorieën groeperen</li>
+          <li><strong>Prioriteiten:</strong> Voeg high/medium/low prioriteit toe met kleuren</li>
+          <li><strong>Due Dates:</strong> Integratie met date pickers voor deadlines</li>
+          <li><strong>Notificaties:</strong> Browser notificaties voor verlopen taken</li>
+          <li><strong>Sync:</strong> Backend integratie voor cross-device synchronisatie</li>
+        </ul>
+      </div>
+
+      <h3>💡 Pro Tips</h3>
+      <ul>
+        <li><strong>Begin klein:</strong> Start met alleen toevoegen en verwijderen</li>
+        <li><strong>Test regelmatig:</strong> Test na elke functionaliteit dat je toevoegt</li>
+        <li><strong>Gebruik console:</strong> Console.log() is je beste vriend voor debugging</li>
+        <li><strong>Responsive design:</strong> Test op mobiel en desktop</li>
+        <li><strong>Accessibility:</strong> Voeg ARIA labels toe voor screen readers</li>
+      </ul>
+    
+        </div>
+
+        <div id="weather-app" class="lesson">
+
+      <h2>Praten met de Cloud</h2>
+      <p>Een website wordt pas echt interessant als hij data ophaalt van de buitenwereld. In dit project bouwen we een app die live vertelt hoe warm het is in jouw stad.</p>
+      
+      <h3>Wat leer je hier?</h3>
+      <ul>
+        <li>Werken met de <strong>Fetch API</strong>.</li>
+        <li>Omgaan met <strong>JSON</strong> data.</li>
+        <li>Fouten afvangen (wat als de stad niet bestaat?).</li>
+      </ul>
+
+      <div class="code-block">
+// Een versimpeld voorbeeld van de weer-check
+async function checkWeer(stad) {
+  const url = "https://api.openweathermap.org/data/2.5/weather?q=" + stad;
+  const response = await fetch(url);
+  const data = await response.json();
+  console.log("Het is " + data.main.temp + " graden.");
+}
+      </div>
+    
+        </div>
+
+        <div id="chat-app" class="lesson">
+
+      <h2>Directe Communicatie</h2>
+      <p>Dit is waar het echt serieus wordt. We gaan een app maken waarbij twee mensen direct met elkaar kunnen praten, net als in WhatsApp of Discord.</p>
+      
+      <h3>De techniek: Socket.io</h3>
+      <p>Normaal gesproken vraagt een website om data. Bij een chat-app moet de server juist data naar de website 'pushen'. Hiervoor gebruiken we <strong>WebSockets</strong>.</p>
+
+      <div class="important">
+        <p><strong>Let op:</strong> Voor dit project heb je zowel een frontend (React/HTML) als een backend (Node.js) nodig!</p>
+      </div>
+    
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>JS Learn</h4>
+          <p>The premium platform for modern web development.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  
+  
+  <!-- i18next Translation -->
+  
+  
+  
+
+  <!-- i18next Translation -->
+  <script src="https://unpkg.com/i18next@21.6.10/dist/umd/i18next.min.js"></script>
+  <script src="js/i18n-init.js"></script>
+  <button id="lang-toggle" class="theme-toggle" style="margin-right: 10px;" onclick="toggleLanguage()">NL</button>
+</body>
+</html>

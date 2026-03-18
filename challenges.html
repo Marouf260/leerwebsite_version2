@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coding Challenges - JS Learn</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+  
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo"><span data-i18n="nav.home">JS Learn</span></a>
+      <button class="mobile-menu-toggle">☰</button>
+      <ul class="nav-menu">
+        <li><a href="index.html"><span data-i18n="nav.home">Home</span></a></li>
+        <li><a href="html-tutorial.html"><span data-i18n="nav.html">HTML</span></a></li>
+        <li><a href="css-tutorial.html"><span data-i18n="nav.css">CSS</span></a></li>
+        <li><a href="js-tutorials.html"><span data-i18n="nav.js">JS</span></a></li>
+        <li><a href="react-tutorials.html"><span data-i18n="nav.react">React</span></a></li>
+        <li><a href="nodejs-tutorials.html"><span data-i18n="nav.node">Node</span></a></li>
+        <li class="dropdown">
+          <a href="#"><span data-i18n="nav.more">Meer</span> ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="apis-json.html">JSON/APIs</a></li>
+            <li><a href="git-tutorial.html">Git & GitHub</a></li>
+            <li><a href="typescript-tutorial.html">TypeScript</a></li>
+            <li><a href="nextjs-tutorial.html">Next.js</a></li>
+            <li><a href="databases.html">Databases</a></li>
+            <li><a href="web-security.html">Web Security</a></li>
+            <li><a href="deployment.html">Deployment</a></li>
+            <li><a href="performance.html">Performance</a></li>
+            <li><a href="testing.html">Testing</a></li>
+            <li><a href="realtime-apps.html">Real-time</a></li>
+            <li><a href="ai-web-dev.html">AI Web Dev</a></li>
+            <li><a href="advanced-concepts.html">Advanced JS</a></li>
+          </ul>
+        </li>
+        <li><a href="projects.html"><span data-i18n="nav.projects">Projects</span></a></li>
+        <li><a href="challenges.html" class="active"><span data-i18n="nav.challenges">Challenges</span></a></li>
+        <li><a href="interview.html"><span data-i18n="nav.interview">Interview</span></a></li>
+      </ul>
+      <button class="theme-toggle" aria-label="Toggle theme">🌗</button>
+    </div>
+  </nav>
+
+
+  <div class="main-layout">
+    <aside class="sidebar">
+      <h3>Coding Challenges</h3>
+      <div class="sidebar-section">
+        <h4>Niveau 1: De Basis</h4>
+        <ul>
+          <li><a href="#basic-challenges">Rekenen en Strings</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>Niveau 2: DOM Mastery</h4>
+        <ul>
+          <li><a href="#dom-challenges">Interactieve UI</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>Niveau 3: Logica</h4>
+        <ul>
+          <li><a href="#logic-challenges">Algoritmes</a></li>
+        </ul>
+      </div>
+
+    </aside>
+
+    <main class="main-content">
+      <div class="container">
+        <h1>Test je Vaardigheden</h1>
+        <p>Denk je dat je het begrijpt? Bewijs het! Los deze uitdagingen op om een echte JavaScript Master te worden.</p>
+
+        <div id="basic-challenges" class="lesson">
+
+      <h2>Level 1: JavaScript Fundamentals (Complete Guide)</h2>
+      <p>Deze uitdagingen testen je basisvaardigheden in JavaScript. Ze zijn essentieel om onder de knie te krijgen voordat je naar complexere onderwerpen gaat.</p>
+      
+      <div class="analogy">
+        <h4>De Sport Analogie</h4>
+        <p>Net zoals een voetballer eerst moet leren dribbelen en passen voordat hij wedstrijden speelt, moet jij deze basisvaardigheden beheersen voordat je complexe applicaties bouwt.</p>
+      </div>
+
+      <h3>🎯 Wat ga je oefenen?</h3>
+      <div class="checklist">
+        <h4>Key Skills:</h4>
+        <ul>
+          <li><strong>Conditionele Logica:</strong> if/else statements correct toepassen</li>
+          <li><strong>String Manipulatie:</strong> Werken met tekst en methoden</li>
+          <li><strong>Wiskundige Operaties:</strong> Berekeningen en formules</li>
+          <li><strong>Functies:</strong> Herbruikbare code blokken schrijven</li>
+          <li><strong>Input Validatie:</strong> Gebruikersinput controleren</li>
+        </ul>
+      </div>
+
+      <h3>🔧 Uitdaging 1: De Slimme Fooi Calculator</h3>
+      <p>Schrijf een functie die een bedrag krijgt en de fooi (15%) berekent. Als het bedrag hoger is dan €50, is de fooi 20%. Als het bedrag boven €100 is, is de fooi 25%.</p>
+      
+      <h4>Probleem Analyse:</h4>
+      <div class="code-block">
+// Wat moet de functie doen?
+// 1. Accepteer een bedrag (number)
+// 2. Bepaal de fooi percentage op basis van bedrag
+//    - ≤ €50: 15%
+//    - €50-€100: 20%
+//    - > €100: 25%
+// 3. Bereken de fooi
+// 4. Return totaal (bedrag + fooi) en fooi bedrag
+
+function calculateTip(amount) {
+  let percentage;
+  
+  if (amount > 100) {
+    percentage = 0.25;
+  } else if (amount > 50) {
+    percentage = 0.20;
+  } else {
+    percentage = 0.15;
+  }
+  
+  const tip = amount * percentage;
+  const total = amount + tip;
+  
+  return {
+    amount: amount,
+    tip: tip,
+    percentage: percentage * 100,
+    total: total
+  };
+}
+
+// Test cases
+console.log(calculateTip(30));   // { amount: 30, tip: 4.5, percentage: 15, total: 34.5 }
+console.log(calculateTip(75));   // { amount: 75, tip: 15, percentage: 20, total: 90 }
+console.log(calculateTip(150));  // { amount: 150, tip: 37.5, percentage: 25, total: 187.5 }
+      </div>
+
+      <h4>Uitbreidingen:</h4>
+      <div class="tip">
+        <ul>
+          <li>Voeg input validatie toe: wat als iemand een negatief bedrag invoert?</li>
+          <li>Maak de percentages configureerbaar</li>
+          <li>Format de output als valuta (€34.50 in plaats van 34.5)</li>
+          <li>Bouw een UI met HTML input velden</li>
+        </ul>
+      </div>
+
+      <h3>🔧 Uitdaging 2: Naam Omdraaien & Meer</h3>
+      <p>Krijg een naam als input en toon de naam achterstevoren in de console. "Jan" wordt "naJ". Voeg daarnaast deze uitbreidingen toe:</p>
+      
+      <h4>Basis Oplossing:</h4>
+      <div class="code-block">
+function reverseName(name) {
+  // String naar array, reverse, terug naar string
+  return name.split('').reverse().join('');
+}
+
+// of met een loop
+function reverseNameLoop(name) {
+  let reversed = '';
+  for (let i = name.length - 1; i >= 0; i--) {
+    reversed += name[i];
+  }
+  return reversed;
+}
+
+console.log(reverseName("Jan"));      // "naJ"
+console.log(reverseName("Marie"));    // "eiraM"
+console.log(reverseName("Racecar"));  // "racecaR"
+      </div>
+
+      <h4>Uitbreidingen:</h4>
+      <div class="code-block">
+// 1. Check of het een palindroom is
+function isPalindrome(name) {
+  const reversed = name.toLowerCase().split('').reverse().join('');
+  return name.toLowerCase() === reversed;
+}
+
+// 2. Tel klinkers en medeklinkers
+function countVowelsAndConsonants(name) {
+  const vowels = name.match(/[aeiou]/gi) || [];
+  const consonants = name.match(/[bcdfghjklmnpqrstvwxyz]/gi) || [];
+  
+  return {
+    vowels: vowels.length,
+    consonants: consonants.length
+  };
+}
+
+// 3. Formatteer als "Achternaam, Voornaam"
+function formatName(fullName) {
+  const parts = fullName.trim().split(' ');
+  if (parts.length < 2) return fullName;
+  
+  const firstName = parts[0];
+  const lastName = parts[parts.length - 1];
+  
+  return `${lastName}, ${firstName}`;
+}
+
+console.log(formatName("Jan van der Berg")); // "Berg, Jan"
+      </div>
+
+      <h3>💡 Pro Tips voor Beginners</h3>
+      <ul>
+        <li><strong>Console.log is je vriend:</strong> Log tussentijdse resultaten om te debuggen</li>
+        <li><strong>Test met verschillende inputs:</strong> Lege strings, speciale karakters, cijfers</li>
+        <li><strong>Lees de error messages:</strong> Ze vertellen je vaak precies wat er mis is</li>
+        <li><strong>Gebruik comments:</strong> Leg uit wat je code doet voor toekomstige jezelf</li>
+        <li><strong>Refactor na het werken:</strong> Maak je code schoner nadat het werkt</li>
+      </ul>
+
+      <h3>🧪 Test Je Kennis</h3>
+      <p>Probeer deze extra uitdagingen zonder te spieken:</p>
+      <ol>
+        <li>Schrijf een functie die checkt of een getal even of oneven is</li>
+        <li>Maak een functie die de som berekent van alle getallen in een array</li>
+        <li>Schrijf een functie die de grootste van drie getallen teruggeeft</li>
+        <li>Maak een functie die een cijfer (1-10) omzet naar een beoordeling (A-F)</li>
+      </ol>
+    
+        </div>
+
+        <div id="dom-challenges" class="lesson">
+
+      <h2>Uitdaging 3: Kleurenwisselaar</h2>
+      <p>Maak een knop die de achtergrondkleur van de pagina verandert naar een willekeurige kleur telkens als je erop klikt.</p>
+      
+      <div class="code-block">
+// Een helpende hand voor de willekeurige kleur:
+const r = Math.floor(Math.random() * 256);
+      </div>
+
+      <h2>Uitdaging 4: Click Counter</h2>
+      <p>Maak een teller die omhoog gaat als je op + klikt en omlaag als je op - klikt. Zorg dat de teller nooit onder de 0 kan gaan.</p>
+    
+        </div>
+
+        <div id="logic-challenges" class="lesson">
+
+      <h2>Uitdaging 5: FizzBuzz</h2>
+      <p>Print de getallen van 1 tot 50. Voor veelvouden van 3 print je Fizz, voor veelvouden van 5 print je Buzz. Voor getallen die beide zijn, print je FizzBuzz.</p>
+
+      <h2>Uitdaging 6: Palindroom Check</h2>
+      <p>Schrijf een functie die checkt of een woord een palindroom is (hetzelfde van voor naar achter, zoals 'lepel').</p>
+    
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>JS Learn</h4>
+          <p>The premium platform for modern web development.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  
+  
+  <!-- i18next Translation -->
+  
+  
+  
+
+  <!-- i18next Translation -->
+  <script src="https://unpkg.com/i18next@21.6.10/dist/umd/i18next.min.js"></script>
+  <script src="js/i18n-init.js"></script>
+  <button id="lang-toggle" class="theme-toggle" style="margin-right: 10px;" onclick="toggleLanguage()">NL</button>
+</body>
+</html>

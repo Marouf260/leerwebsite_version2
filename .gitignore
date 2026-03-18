@@ -1,0 +1,6 @@
+.vscode/
+node_modules/
+*.backup
+files.txt
+thumbs.db
+.DS_Store

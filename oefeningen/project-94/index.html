@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 94: Piano Pro Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4ecca3;
+            --primary-bright: #10b981;
+            --primary-glow: rgba(78, 204, 163, 0.3);
+            
+            /* Dark Theme (Default) */
+            --bg: #0b0f1a;
+            --panel-bg: rgba(15, 23, 42, 0.9);
+            --border: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --surface: rgba(30, 41, 59, 0.5);
+            --code-bg: #0d1117;
+            --glass-blur: blur(40px);
+        }
+
+        body.light-theme {
+            --bg: #f0f4f8;
+            --panel-bg: rgba(255, 255, 255, 0.9);
+            --border: rgba(0, 0, 0, 0.08);
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --surface: rgba(255, 255, 255, 0.7);
+            --code-bg: #f8fafc;
+            --glass-blur: blur(10px);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: var(--bg);
+            background-image: 
+                radial-gradient(at 0% 0%, var(--primary-glow) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.05) 0, transparent 50%);
+            color: var(--text-main); 
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            transition: background 0.5s ease, color 0.5s ease;
+        }
+
+        /* Modern Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { 
+            background: rgba(128, 128, 128, 0.2); 
+            border-radius: 20px;
+            border: 2px solid transparent;
+            background-clip: content-box;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        .side-panel {
+            width: 450px;
+            background: var(--panel-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border-right: 1px solid var(--border);
+            height: 100%;
+            overflow-y: auto;
+            padding: 60px 40px;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            z-index: 100;
+            box-shadow: 20px 0 50px rgba(0,0,0,0.1);
+        }
+
+        .side-panel.collapsed {
+            transform: translateX(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .workspace {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+            overflow: auto;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .project-container {
+            background: var(--surface);
+            backdrop-filter: blur(20px);
+            border-radius: 48px;
+            padding: 60px;
+            width: 100%;
+            max-width: 1100px;
+            min-height: 400px;
+            box-shadow: 0 50px 100px -20px rgba(0,0,0,0.2), inset 0 0 0 1px rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            animation: containerEntrance 1s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: background 0.5s ease, border 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        @keyframes containerEntrance {
+            from { opacity: 0; transform: scale(0.95) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .toggle-btn {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            z-index: 200;
+            background: var(--surface);
+            backdrop-filter: blur(10px);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .side-panel h3 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        .side-panel h3::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 4px;
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .theme-btn {
+            position: fixed;
+            top: 30px;
+            left: 90px;
+            z-index: 200;
+            background: var(--surface);
+            backdrop-filter: blur(10px);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .toggle-btn:hover, .theme-btn:hover { 
+            background: var(--primary); 
+            color: #0f172a;
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 15px 30px var(--primary-glow);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.3s;
+        }
+        .back-link:hover { color: var(--primary); transform: translateX(-5px); }
+
+        h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 12px; letter-spacing: -1px; }
+        .project-meta { 
+            font-size: 0.75rem; 
+            color: var(--primary); 
+            font-weight: 800; 
+            text-transform: uppercase; 
+            margin-bottom: 24px; 
+            display: flex; 
+            align-items: center;
+            gap: 12px;
+            letter-spacing: 2px;
+        }
+        .project-meta::before { content: ''; width: 24px; height: 1px; background: var(--primary); }
+        
+        h2 { font-size: 1.25rem; margin: 32px 0 16px; display: flex; align-items: center; gap: 12px; color: var(--text-main); font-weight: 700; }
+        p { font-size: 1rem; line-height: 1.7; color: var(--text-muted); margin-bottom: 16px; }
+
+        .edu-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+        .edu-section:hover { transform: translateY(-3px); border-color: var(--primary); }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            padding: 16px 20px;
+            border-radius: 16px;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+        }
+        .checklist-item:hover { 
+            background: var(--nav-bg); 
+            border-color: var(--primary); 
+            transform: translateX(8px);
+        }
+        .checklist-item input {
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--primary);
+            border-radius: 6px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+            background: transparent;
+        }
+        .checklist-item input:checked { background: var(--primary); border-color: var(--primary); }
+        .checklist-item input:checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            color: #0f172a;
+            font-size: 14px;
+            font-weight: 900;
+        }
+        .checklist-item span, .side-panel li, .side-panel p, .side-panel span:not(.project-meta) { 
+            font-size: 0.95rem; 
+            color: var(--text-main) !important; 
+            font-weight: 500; 
+        }
+        .checklist-item.done { opacity: 0.5; filter: grayscale(1); }
+        .checklist-item.done span { text-decoration: line-through; }
+
+        pre {
+            background: var(--code-bg);
+            padding: 24px;
+            border-radius: 18px;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            margin: 20px 0;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.1);
+            transition: background 0.5s ease;
+        }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: #4ecca3; line-height: 1.6; }
+        /* Custom UI - SCOPED */
+        #project-app-container {
+            width: 100%;
+            height: 100%;
+        }
+        
+        
+        #project-app-container {
+            animation: projectFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            perspective: 1000px;
+        }
+        @keyframes projectFadeIn {
+            from { opacity: 0; transform: translateY(30px) rotateX(-5deg); filter: blur(10px); }
+            to { opacity: 1; transform: translateY(0) rotateX(0); filter: blur(0); }
+        }
+        #project-app-container h1, #project-app-container h2, #project-app-container .project-title {
+            background: linear-gradient(to bottom, #fff, #4ecca3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            margin-bottom: 28px;
+            letter-spacing: -1px;
+            filter: drop-shadow(0 0 15px rgba(78, 204, 163, 0.4));
+        }
+        #project-app-container button:not(.toggle-btn), 
+        #project-app-container .btn, 
+        #project-app-container .btn-primary,
+        #project-app-container .demo-btn {
+            background: linear-gradient(135deg, #4ecca3 0%, #10b981 100%);
+            color: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 16px 32px;
+            border-radius: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 10px 25px rgba(78, 204, 163, 0.4), inset 0 0 0 1px rgba(255,255,255,0.2);
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.85rem;
+            position: relative;
+            overflow: hidden;
+        }
+        #project-app-container button:not(.toggle-btn)::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+        #project-app-container button:not(.toggle-btn):hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(78, 204, 163, 0.6);
+            filter: brightness(1.2);
+        }
+        #project-app-container button:not(.toggle-btn):hover::after {
+            left: 100%;
+        }
+        #project-app-container button:active {
+            transform: translateY(0) scale(0.96);
+        }
+        #project-app-container input, #project-app-container textarea, #project-app-container select {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 16px 24px;
+            color: var(--text-main);
+            outline: none;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            backdrop-filter: blur(10px);
+        }
+        #project-app-container input:focus {
+            border-color: #4ecca3;
+            background: rgba(15, 23, 42, 0.8);
+            box-shadow: 0 0 0 4px rgba(78, 204, 163, 0.2);
+        }
+        /* Scoped Container Styling */
+        #project-app-container * {
+            transition: background 0.5s ease, color 0.5s ease, border 0.5s ease;
+        }
+
+        #project-app-container .project-area, 
+        #project-app-container .quiz-container, 
+        #project-app-container .tracker-container,
+        #project-app-container .app,
+        #project-app-container .container,
+        #project-app-container .board,
+        #project-app-container .column,
+        #project-app-container .task-column,
+        #project-app-container .kanban-column {
+            background: var(--surface) !important;
+            backdrop-filter: var(--glass-blur) !important;
+            border: 1px solid var(--border) !important;
+            border-radius: 40px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: auto;
+            min-width: 400px;
+            max-width: 1000px;
+        }
+        
+        #project-app-container [class*="card"], #project-app-container [class*="item"] {
+            background: var(--surface) !important;
+            color: var(--text-main) !important;
+            border: 1px solid var(--border) !important;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05) !important;
+        }
+
+        #project-app-container h1, #project-app-container h2, #project-app-container h3, #project-app-container h4 {
+            color: var(--text-main) !important;
+            background: none !important;
+            -webkit-text-fill-color: initial !important;
+            filter: none !important;
+        }
+        
+        #project-app-container .column, #project-app-container .task-column {
+            padding: 20px;
+            border-radius: 24px;
+            min-width: 280px;
+            margin: 10px;
+        }
+    #project-app-container :root{
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --secondary: #38bdf8;
+            --success: #10b981;
+            --error: #ef4444;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --border: #334155;
+            --key-white: #f8fafc;
+            --key-black: #0f172a;
+        }
+
+#project-app-container *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+#project-app-container{
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: transparent; /* Scoped */ background-old: var(--bg);
+            color: var(--text-main);
+            min-height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2.5rem;
+        }
+
+#project-app-container .container{
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            padding: 3rem;
+            max-width: 1000px;
+            width: 100%;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+#project-app-container h1{
+            font-size: 2.6rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #fff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+#project-app-container .level{
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--secondary);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 99px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 2.5rem;
+        }
+
+
+#project-app-container .synth-controls{
+            display: flex;
+            gap: 20px;
+            background: #0f172a;
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border);
+            justify-content: center;
+            align-items: center;
+        }
+
+#project-app-container .control-group{
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            text-align: left;
+        }
+
+#project-app-container label{
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+#project-app-container select{
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            outline: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+
+#project-app-container .piano-keyboard{
+            position: relative;
+            display: flex;
+            justify-content: center;
+            height: 280px;
+            margin-bottom: 35px;
+            padding: 20px;
+            background: #0f172a;
+            border-radius: 24px;
+            border: 2px solid var(--border);
+            box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+#project-app-container .key{
+            position: relative;
+            cursor: pointer;
+            transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+        }
+
+#project-app-container .key.white{
+            width: 60px;
+            height: 220px;
+            background: var(--key-white);
+            border: 1px solid var(--border);
+            border-radius: 0 0 8px 8px;
+            z-index: 1;
+        }
+
+#project-app-container .key.black{
+            width: 35px;
+            height: 130px;
+            background: var(--key-black);
+            z-index: 2;
+            margin-left: -17.5px;
+            margin-right: -17.5px;
+            border-radius: 0 0 6px 6px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+#project-app-container .key::after{
+            content: attr(data-key);
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: #cbd5e1;
+            opacity: 0.5;
+        }
+
+#project-app-container .key.active{
+            transform: translateY(4px);
+            background: var(--primary) !important;
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.6);
+            border-color: var(--primary);
+        }
+
+#project-app-container .key.active::after{
+            color: white;
+            opacity: 1;
+        }
+
+
+#project-app-container .explanation,
+#project-app-container .concepts,
+#project-app-container .step-by-step,
+#project-app-container .tips,
+#project-app-container .expandable{
+            padding: 2.5rem;
+            border-radius: 24px;
+            margin-top: 3rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            text-align: left;
+            color: #e2e8f0;
+        }
+
+#project-app-container .explanation{
+            border-left: 5px solid #f59e0b;
+            margin-top: 5rem;
+        }
+
+#project-app-container .concepts{
+            border-left: 5px solid #0ea5e9;
+        }
+
+#project-app-container .step-by-step{
+            border-left: 5px solid #6366f1;
+        }
+
+#project-app-container .tips{
+            border-left: 5px solid #10b981;
+        }
+
+#project-app-container h3{
+            color: #f8fafc;
+            margin-bottom: 1.25rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+#project-app-container ul{
+            margin-left: 1.5rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+#project-app-container .code-example{
+            background: #0f172a;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            border: 1px solid var(--border);
+            color: #abb2bf;
+        }
+
+#project-app-container .expand-btn{
+            width: 100%;
+            padding: 1.25rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 16px;
+            margin-top: 1.5rem;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+#project-app-container .expand-btn:hover{
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+#project-app-container .expandable{
+            display: none;
+        }
+
+#project-app-container .expandable.show{
+            display: block;
+            animation: slideIn 0.5s ease-out;
+        }
+
+@keyframes slideIn{
+from{
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+to{
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+#project-app-container .back-link{
+            display: block;
+            margin-top: 3rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+@media (max-width: 800px){
+#project-app-container .key.white{
+                width: 40px;
+            }
+
+#project-app-container .key.black{
+                width: 25px;
+                margin-left: -12.5px;
+                margin-right: -12.5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="toggle-btn" onclick="togglePanel()" title="Instructies verbergen/tonen">📖</button>
+    <button class="theme-btn" id="themeToggle" onclick="toggleTheme()" title="Switch Light/Dark Mode">🌙</button>
+    
+    <aside class="side-panel" id="sidePanel">
+        <a href="../../oefenen.html" class="back-link">← Terug naar galerij</a>
+        <span class="project-meta">Project 94 • Web Audio API & Sound Synthesis</span>
+        <h1>Piano Pro Studio</h1>
+        
+        <div class="edu-section">
+            <h2>🎯 Leerdoelen</h2>
+            <div class="extracted-theory"><p>De Web Audio API is een modulair systeem waarmee we geluid kunnen 'patchen' als bij een echte modulaire
+                synthesizer.</p>
+            <ul>
+                <li><strong>Oscillators:</strong> De generator van de basis-golfvorm.</li>
+                <li><strong>Audio Context:</strong> De motor die alle audio-berekeningen in de browser aanstuurt.</li>
+                <li><strong>Gain Nodes:</strong> De volumeregeling die we dynamisch aanpassen via code.</li>
+            </ul></div>
+        </div>
+
+        <div class="edu-section">
+            <h2>📝 Takenlijst</h2>
+            <ul class="checklist" id="checklist">
+                 <li class="checklist-item"><input type="checkbox"><span>Bouw de functionaliteit volgens de code.</span></li>
+            </ul>
+        </div>
+
+        <div class="edu-section" style="margin-bottom: 0;">
+            <h2>💻 Oplossing</h2>
+            <pre><code>let audioCtx = null;
+        const keyboard = document.getElementById('keyboard');
+        const oscType = document.getElementById('oscType');
+        const volSlider = document.getElementById('volume');
+        const expBtn = document.getElementById('toggleExp');
+        const expansions = document.getElementById('expansions');
+
+        const activeNotes = new Map();
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playNote(frequency, keyElement) {
+            initAudio();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            // Voorkom dubbele tonen per toets
+            if (activeNotes.has(frequency)) return;
+
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+
+            osc.type = oscType.value;
+            osc.frequency.setValueAtTime(frequency, audioCtx.currentTime);
+
+            // ADSR Envelope (Attack)
+            gainNode.gain.setValueAtTime(0, audioCtx.currentTime);
+            gainNode.gain.linearRampToValueAtTime(volSlider.value, audioCtx.currentTime + 0.05);
+
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            osc.start();
+            keyElement.classList.add('active');
+
+            activeNotes.set(frequency, { osc, gainNode });
+        }
+
+        function stopNote(frequency, keyElement) {
+            if (activeNotes.has(frequency)) {
+                const { osc, gainNode } = activeNotes.get(frequency);
+
+                // ADSR Envelope (Release) - Voorkomt klikjes
+                gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.3);
+
+                setTimeout(() =&gt; {
+                    osc.stop();
+                    osc.disconnect();
+                }, 300);
+
+                keyElement.classList.remove('active');
+                activeNotes.delete(frequency);
+            }
+        }
+
+        // Muis & Touch Events
+        const keys = document.querySelectorAll('.key');
+        keys.forEach(key =&gt; {
+            const note = key.dataset.note;
+            key.addEventListener('mousedown', () =&gt; playNote(note, key));
+            key.addEventListener('mouseup', () =&gt; stopNote(note, key));
+            key.addEventListener('mouseleave', () =&gt; stopNote(note, key));
+
+            // Touch support
+            key.addEventListener('touchstart', (e) =&gt; {
+                e.preventDefault();
+                playNote(note, key);
+            });
+            key.addEventListener('touchend', () =&gt; stopNote(note, key));
+        });
+
+        // Keyboard Support
+        const keyMap = {
+            'a': 261.63, 'w': 277.18, 's': 293.66, 'e': 311.13, 'd': 329.63,
+            'f': 349.23, 't': 369.99, 'g': 392.00, 'y': 415.30, 'h': 440.00,
+            'u': 466.16, 'j': 493.88, 'k': 523.25
+        };
+
+        window.addEventListener('keydown', (e) =&gt; {
+            const key = e.key.toLowerCase();
+            if (keyMap[key]) {
+                const keyElement = document.querySelector(`.key[data-key="${key.toUpperCase()}"]`);
+                playNote(keyMap[key], keyElement);
+            }
+        });
+
+        window.addEventListener('keyup', (e) =&gt; {
+            const key = e.key.toLowerCase();
+            if (keyMap[key]) {
+                const keyElement = document.querySelector(`.key[data-key="${key.toUpperCase()}"]`);
+                stopNote(keyMap[key], keyElement);
+            }
+        });
+
+        expBtn.onclick = () =&gt; {
+            expansions.classList.toggle('show');
+            expBtn.innerText = expansions.classList.contains('show') ? '📖 Verberg Fouten & Uitbreidingen' : '📖 Toon Fouten & Uitbreidingen';
+        };</code></pre>
+        </div>
+    </aside>
+
+    <main class="workspace" id="workspace">
+        <div class="project-container">
+            <div id="project-app-container">
+                <div class="container">
+        
+        <span class="level">Web Audio API & Sound Synthesis</span>
+
+        <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 1rem; line-height: 1.6;">Verander je browser
+            in een synthesizer. Leer hoe je geluidsgolven genereert, oscillators aanstuurt en ADSR-envelopes gebruikt.
+        </p>
+
+        <div class="synth-controls">
+            <div class="control-group">
+                <label>Waveform</label>
+                <select id="oscType">
+                    <option value="sine">Sine (Zacht)</option>
+                    <option value="square">Square (Retro)</option>
+                    <option value="sawtooth">Sawtooth (Scherp)</option>
+                    <option value="triangle">Triangle (Fluit-achtig)</option>
+                </select>
+            </div>
+            <div class="control-group" style="text-align: center;">
+                <label>Volume</label>
+                <input type="range" id="volume" min="0" max="1" step="0.1" value="0.5"
+                    style="accent-color: var(--secondary);">
+            </div>
+        </div>
+
+        <div class="piano-keyboard" id="keyboard">
+            <!-- Witte toetsen -->
+            <div class="key white" data-note="261.63" data-key="A"></div>
+            <div class="key black" data-note="277.18" data-key="W"></div>
+            <div class="key white" data-note="293.66" data-key="S"></div>
+            <div class="key black" data-note="311.13" data-key="E"></div>
+            <div class="key white" data-note="329.63" data-key="D"></div>
+            <div class="key white" data-note="349.23" data-key="F"></div>
+            <div class="key black" data-note="369.99" data-key="T"></div>
+            <div class="key white" data-note="392.00" data-key="G"></div>
+            <div class="key black" data-note="415.30" data-key="Y"></div>
+            <div class="key white" data-note="440.00" data-key="H"></div>
+            <div class="key black" data-note="466.16" data-key="U"></div>
+            <div class="key white" data-note="493.88" data-key="J"></div>
+            <div class="key white" data-note="523.25" data-key="K"></div>
+        </div>
+
+        <p style="color: var(--text-muted); font-size: 0.85rem; font-weight: 600;">Gebruik je toetsenbord (A tot K) of
+            klik/tap om te spelen.</p>
+
+        <!-- Tutorial Secties -->
+        
+
+        
+
+        
+
+        <button class="expand-btn" id="toggleExp">📖 Toon Fouten & Uitbreidingen</button>
+
+        
+
+        <a href="../index.html#projects" class="back-link">← Terug naar Projecten Overzicht</a>
+    </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function togglePanel() {
+            const panel = document.getElementById('sidePanel');
+            panel.classList.toggle('collapsed');
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.getElementById('themeToggle');
+            const isLight = body.classList.toggle('light-theme');
+            btn.textContent = isLight ? '☀️' : '🌙';
+            localStorage.setItem('js-learn-theme', isLight ? 'light' : 'dark');
+        }
+
+        // Apply theme on load
+        (function() {
+            const savedTheme = localStorage.getItem('js-learn-theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-theme');
+                document.getElementById('themeToggle').textContent = '☀️';
+            }
+        })();
+
+        document.querySelectorAll('.checklist-item').forEach(item => {
+            const cb = item.querySelector('input');
+            item.addEventListener('click', (e) => {
+                if(e.target !== cb) cb.checked = !cb.checked;
+                item.classList.toggle('done', cb.checked);
+            });
+        });
+
+        (function() {
+            let audioCtx = null;
+        const keyboard = document.getElementById('keyboard');
+        const oscType = document.getElementById('oscType');
+        const volSlider = document.getElementById('volume');
+        const expBtn = document.getElementById('toggleExp');
+        const expansions = document.getElementById('expansions');
+
+        const activeNotes = new Map();
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playNote(frequency, keyElement) {
+            initAudio();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            // Voorkom dubbele tonen per toets
+            if (activeNotes.has(frequency)) return;
+
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+
+            osc.type = oscType.value;
+            osc.frequency.setValueAtTime(frequency, audioCtx.currentTime);
+
+            // ADSR Envelope (Attack)
+            gainNode.gain.setValueAtTime(0, audioCtx.currentTime);
+            gainNode.gain.linearRampToValueAtTime(volSlider.value, audioCtx.currentTime + 0.05);
+
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            osc.start();
+            keyElement.classList.add('active');
+
+            activeNotes.set(frequency, { osc, gainNode });
+        }
+
+        function stopNote(frequency, keyElement) {
+            if (activeNotes.has(frequency)) {
+                const { osc, gainNode } = activeNotes.get(frequency);
+
+                // ADSR Envelope (Release) - Voorkomt klikjes
+                gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.3);
+
+                setTimeout(() => {
+                    osc.stop();
+                    osc.disconnect();
+                }, 300);
+
+                keyElement.classList.remove('active');
+                activeNotes.delete(frequency);
+            }
+        }
+
+        // Muis & Touch Events
+        const keys = document.querySelectorAll('.key');
+        keys.forEach(key => {
+            const note = key.dataset.note;
+            key.addEventListener('mousedown', () => playNote(note, key));
+            key.addEventListener('mouseup', () => stopNote(note, key));
+            key.addEventListener('mouseleave', () => stopNote(note, key));
+
+            // Touch support
+            key.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                playNote(note, key);
+            });
+            key.addEventListener('touchend', () => stopNote(note, key));
+        });
+
+        // Keyboard Support
+        const keyMap = {
+            'a': 261.63, 'w': 277.18, 's': 293.66, 'e': 311.13, 'd': 329.63,
+            'f': 349.23, 't': 369.99, 'g': 392.00, 'y': 415.30, 'h': 440.00,
+            'u': 466.16, 'j': 493.88, 'k': 523.25
+        };
+
+        window.addEventListener('keydown', (e) => {
+            const key = e.key.toLowerCase();
+            if (keyMap[key]) {
+                const keyElement = document.querySelector(`.key[data-key="${key.toUpperCase()}"]`);
+                playNote(keyMap[key], keyElement);
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            const key = e.key.toLowerCase();
+            if (keyMap[key]) {
+                const keyElement = document.querySelector(`.key[data-key="${key.toUpperCase()}"]`);
+                stopNote(keyMap[key], keyElement);
+            }
+        });
+
+        expBtn.onclick = () => {
+            expansions.classList.toggle('show');
+            expBtn.innerText = expansions.classList.contains('show') ? '📖 Verberg Fouten & Uitbreidingen' : '📖 Toon Fouten & Uitbreidingen';
+        };
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Concepts - JS Learn</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+  
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo"><span data-i18n="nav.home">JS Learn</span></a>
+      <button class="mobile-menu-toggle">☰</button>
+      <ul class="nav-menu">
+        <li><a href="index.html"><span data-i18n="nav.home">Home</span></a></li>
+        <li><a href="html-tutorial.html"><span data-i18n="nav.html">HTML</span></a></li>
+        <li><a href="css-tutorial.html"><span data-i18n="nav.css">CSS</span></a></li>
+        <li><a href="js-tutorials.html"><span data-i18n="nav.js">JS</span></a></li>
+        <li><a href="react-tutorials.html"><span data-i18n="nav.react">React</span></a></li>
+        <li><a href="nodejs-tutorials.html"><span data-i18n="nav.node">Node</span></a></li>
+        <li class="dropdown">
+          <a href="#" class="active"><span data-i18n="nav.more">Meer</span> ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="apis-json.html">JSON/APIs</a></li>
+            <li><a href="git-tutorial.html">Git & GitHub</a></li>
+            <li><a href="typescript-tutorial.html">TypeScript</a></li>
+            <li><a href="nextjs-tutorial.html">Next.js</a></li>
+            <li><a href="databases.html">Databases</a></li>
+            <li><a href="web-security.html">Web Security</a></li>
+            <li><a href="deployment.html">Deployment</a></li>
+            <li><a href="performance.html">Performance</a></li>
+            <li><a href="testing.html">Testing</a></li>
+            <li><a href="realtime-apps.html">Real-time</a></li>
+            <li><a href="ai-web-dev.html">AI Web Dev</a></li>
+            <li><a href="advanced-concepts.html">Advanced JS</a></li>
+          </ul>
+        </li>
+        <li><a href="projects.html"><span data-i18n="nav.projects">Projects</span></a></li>
+        <li><a href="challenges.html"><span data-i18n="nav.challenges">Challenges</span></a></li>
+        <li><a href="interview.html"><span data-i18n="nav.interview">Interview</span></a></li>
+      </ul>
+      <button class="theme-toggle" aria-label="Toggle theme">🌗</button>
+    </div>
+  </nav>
+
+
+  <div class="main-layout">
+    <aside class="sidebar">
+      <h3>Advanced Concepts</h3>
+      <div class="sidebar-section">
+        <h4>Core Concepts</h4>
+        <ul>
+          <li><a href="#closures">Closures (De Rugzak)</a></li>
+          <li><a href="#prototypes">Prototypes (Stamboom)</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>Optimalisatie</h4>
+        <ul>
+          <li><a href="#performance">Performance (Debouce & Throttle)</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>Onder de Motorkap</h4>
+        <ul>
+          <li><a href="#v8-engine">Hoe Chrome je code leest (V8)</a></li>
+        </ul>
+      </div>
+
+    </aside>
+
+    <main class="main-content">
+      <div class="container">
+        <h1>Advanced JavaScript Mastery</h1>
+        <p>Duik diep in de interne werking van JavaScript. Leer hoe closures, prototypes en de V8 motor echt werken.</p>
+
+        <div id="closures" class="lesson">
+
+      <h2>Closures: Functies met een geheugen</h2>
+      <p>Een closure is een van de krachtigste, maar vaak ook meest verwarrende onderdelen van JavaScript. Het stelt een functie in staat om variabelen uit zijn geboorteplaats te onthouden, zelfs als die plek er technisch gezien niet meer is.</p>
+      
+      <div class="analogy">
+        <h4>De Rugzak-analogie</h4>
+        <p>Stel je voor dat een functie een wandelaar is. Wanneer de wandelaar een dorp (een andere functie) verlaat, mag hij een rugzak meenemen met spullen uit dat dorp. Zelfs als het dorp achter de horizon verdwijnt, heeft de wandelaar nog steeds toegang tot de spullen in zijn rugzak. Die rugzak is de Closure.</p>
+      </div>
+
+      <div class="code-block">
+function maakTeller() {
+  let aantal = 0; // Deze variabele zit in de 'rugzak'
+  
+  return function() {
+    aantal++;
+    return aantal;
+  };
+}
+
+const teller = maakTeller();
+console.log(teller()); // 1
+console.log(teller()); // 2
+      </div>
+
+      <div class="important">
+        <p><strong>Waarom is dit nuttig?</strong> Je kunt informatie "privé" houden. Niemand kan van buitenaf bij de variabele <code>aantal</code>, behalve de functie die we hebben teruggegeven.</p>
+      </div>
+    
+        </div>
+
+        <div id="prototypes" class="lesson">
+
+      <h2>De DNA van JavaScript</h2>
+      <p>JavaScript gebruikt geen klassen zoals Java of C++ (hoewel het er nu wel op lijkt). In plaats daarvan gebruikt het Prototypes. Alles in JavaScript is een erfstuk van iets anders.</p>
+      
+      <div class="analogy">
+        <h4>De Familie-stamboom</h4>
+        <p>Als jij een vraag stelt aan een kind, en het kind weet het niet, dan vraagt het kind het aan zijn vader. Als de vader het niet weet, vraagt die het aan de opa. Dit is precies wat JavaScript doet met objecten. Als een object een methode niet heeft, kijkt hij bij zijn vader (het prototype).</p>
+      </div>
+
+      <div class="code-block">
+const dier = {
+  eet: true
+};
+
+const konijn = {
+  springt: true
+};
+
+konijn.__proto__ = dier; // konijn erft nu van dier
+
+console.log(konijn.eet); // true (gevonden via de stamboom!)
+      </div>
+    
+        </div>
+
+        <div id="performance" class="lesson">
+
+      <h2>Maak je code supersnel</h2>
+      <p>Soms voert JavaScript een functie te vaak uit. Denk aan een zoekbalk die bij elke letter die je typt een zoekopdracht naar de server stuurt. Dat is zonde van de energie!</p>
+      
+      <h3>Debouncing: Wacht even tot ik klaar ben</h3>
+      <p>Bij debouncing zeg je: Voer deze functie pas uit als de gebruiker een halve seconde NIETS meer heeft gedaan.</p>
+
+      <div class="tip">
+        <p>Gebruik Debounce voor zoekbalken en Throttle voor scroll-events.</p>
+      </div>
+    
+        </div>
+
+        <div id="v8-engine" class="lesson">
+
+      <h2>De V8 Motor</h2>
+      <p>Jouw JavaScript-code wordt niet zomaar uitgevoerd. Er zit een ongelooflijk complexe machine achter: de V8 Engine (gemaakt door Google).</p>
+      
+      <h3>De stappen:</h3>
+      <ol>
+        <li><strong>Parser:</strong> Leest je tekst en maakt er een boomstructuur van (AST).</li>
+        <li><strong>Ignition:</strong> Verandert die boom in snelle 'Bytecode'.</li>
+        <li><strong>TurboFan:</strong> De compiler die kijkt welke code je vaak gebruikt en die verandert in razendsnelle machinecode (0 en 1).</li>
+      </ol>
+
+      <div class="important">
+        <p>Wanneer je begrijpt hoe de engine werkt, schrijf je automatisch code die beter presteert!</p>
+      </div>
+    
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>JS Learn</h4>
+          <p>The premium platform for modern web development.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  
+  
+  <!-- i18next Translation -->
+  
+  
+  
+
+  <!-- i18next Translation -->
+  <script src="https://unpkg.com/i18next@21.6.10/dist/umd/i18next.min.js"></script>
+  <script src="js/i18n-init.js"></script>
+  <button id="lang-toggle" class="theme-toggle" style="margin-right: 10px;" onclick="toggleLanguage()">NL</button>
+</body>
+</html>

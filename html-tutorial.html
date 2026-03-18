@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Tutorial - JavaScript & Web Development</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+  
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo"><span data-i18n="nav.home">JS Learn</span></a>
+      <button class="mobile-menu-toggle">☰</button>
+      <ul class="nav-menu">
+        <li><a href="index.html"><span data-i18n="nav.home">Home</span></a></li>
+        <li><a href="html-tutorial.html" class="active"><span data-i18n="nav.html">HTML</span></a></li>
+        <li><a href="css-tutorial.html"><span data-i18n="nav.css">CSS</span></a></li>
+        <li><a href="js-tutorials.html"><span data-i18n="nav.js">JS</span></a></li>
+        <li><a href="react-tutorials.html"><span data-i18n="nav.react">React</span></a></li>
+        <li><a href="nodejs-tutorials.html"><span data-i18n="nav.node">Node</span></a></li>
+        <li class="dropdown">
+          <a href="#"><span data-i18n="nav.more">Meer</span> ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="apis-json.html">JSON/APIs</a></li>
+            <li><a href="git-tutorial.html">Git & GitHub</a></li>
+            <li><a href="typescript-tutorial.html">TypeScript</a></li>
+            <li><a href="nextjs-tutorial.html">Next.js</a></li>
+            <li><a href="databases.html">Databases</a></li>
+            <li><a href="web-security.html">Web Security</a></li>
+            <li><a href="deployment.html">Deployment</a></li>
+            <li><a href="performance.html">Performance</a></li>
+            <li><a href="testing.html">Testing</a></li>
+            <li><a href="realtime-apps.html">Real-time</a></li>
+            <li><a href="ai-web-dev.html">AI Web Dev</a></li>
+            <li><a href="advanced-concepts.html">Advanced JS</a></li>
+          </ul>
+        </li>
+        <li><a href="projects.html"><span data-i18n="nav.projects">Projects</span></a></li>
+        <li><a href="challenges.html"><span data-i18n="nav.challenges">Challenges</span></a></li>
+        <li><a href="interview.html"><span data-i18n="nav.interview">Interview</span></a></li>
+      </ul>
+      <button class="theme-toggle" aria-label="Toggle theme">🌗</button>
+    </div>
+  </nav>
+
+
+  <div class="main-layout">
+    <aside class="sidebar">
+      <h3>HTML Tutorial</h3>
+      <div class="sidebar-section">
+        <h4>Basis HTML</h4>
+        <ul>
+          <li><a href="#intro">Introductie tot HTML</a></li>
+          <li><a href="#html-structuur">HTML structuur uitleg</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>Basics</h4>
+        <ul>
+          <li><a href="#headings">Headings</a></li>
+          <li><a href="#paragraphs">Paragraphs</a></li>
+          <li><a href="#links">Links</a></li>
+          <li><a href="#images">Images</a></li>
+          <li><a href="#lists">Lists</a></li>
+          <li><a href="#tables">Tables</a></li>
+        </ul>
+      </div>
+      
+      <div class="sidebar-section">
+        <h4>Advanced</h4>
+        <ul>
+          <li><a href="#forms">Forms</a></li>
+          <li><a href="#semantic">Semantic tags</a></li>
+          <li><a href="#accessibility">Accessibility (ARIA)</a></li>
+          <li><a href="#seo">SEO basics</a></li>
+        </ul>
+      </div>
+      
+      <div class="sidebar-section">
+        <h4>CSS</h4>
+        <ul>
+          <li><a href="#flexbox">Flexbox</a></li>
+          <li><a href="#grid">Grid</a></li>
+          <li><a href="#animations">Animations</a></li>
+          <li><a href="#variables">Variables</a></li>
+          <li><a href="#media-queries">Media Queries</a></li>
+        </ul>
+      </div>
+      
+      <div class="sidebar-section">
+        <h4>Bootstrap</h4>
+        <ul>
+          <li><a href="#bootstrap-grid">Grid</a></li>
+          <li><a href="#utilities">Utilities</a></li>
+          <li><a href="#components">Advanced Components</a></li>
+        </ul>
+      </div>
+      
+      <div class="sidebar-section pro-section">
+        <h4>Extra "pro" content</h4>
+        <ul>
+          <li><a href="#shadow-dom">Shadow DOM</a></li>
+          <li><a href="#web-components">Web Components</a></li>
+          <li><a href="#css-houdini">CSS Houdini</a></li>
+          <li><a href="#pwa-setup">PWA setup</a></li>
+          <li><a href="#offline-caching">Offline caching</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>HTML Formulieren</h4>
+        <ul>
+          <li><a href="#form-maken">Formulieren bouwen</a></li>
+          <li><a href="#input-types">Alle input types uitgelegd</a></li>
+          <li><a href="#form-validatie">Formulier validatie</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>HTML Layout</h4>
+        <ul>
+          <li><a href="#semantic-html">Semantische HTML</a></li>
+          <li><a href="#div-span">Div en Span: Wanneer gebruiken?</a></li>
+          <li><a href="#tables">Tabellen maken</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>HTML Best Practices</h4>
+        <ul>
+          <li><a href="#html-validatie">Je code valideren</a></li>
+          <li><a href="#seo-tips">SEO tips voor beginners</a></li>
+          <li><a href="#toegankelijkheid">Toegankelijkheid (WCAG)</a></li>
+        </ul>
+      </div>
+
+    </aside>
+
+    <main class="main-content">
+      <div class="container">
+        <h1>HTML Tutorial (Complete Beginners Editie)</h1>
+        <p>Welkom bij de meest uitgebreide HTML gids voor studenten. Hier leer je niet alleen <em>hoe</em> je code schrijft, maar ook <em>waarom</em>. Vanaf 0% kennis naar 100% begrip!</p>
+        
+        <div class="progress-indicator">
+          <h3>🎯 Leerdoelen voor deze module:</h3>
+          <ul>
+            <li>✅ Begrijpen wat HTML is en waarom het belangrijk is</li>
+            <li>✅ Een complete HTML pagina kunnen bouwen vanaf nul</li>
+            <li>✅ Semantische HTML schrijven voor SEO en toegankelijkheid</li>
+            <li>✅ Formulieren maken die data kunnen verzamelen</li>
+            <li>✅ Best practices volgen voor professionele code</li>
+          </ul>
+        </div>
+
+        <div id="intro" class="lesson">
+
+      <h2>Introductie tot HTML: Van 0% naar 100%</h2>
+      <p>HTML (HyperText Markup Language) is de standaard opmaaktaal voor het maken van webpagina's. Het beschrijft de structuur van een webpagina en vertelt de browser hoe de inhoud moet worden weergegeven.</p>
+      
+      <div class="analogy">
+        <h4>Analogie: Het Menselijk Lichaam</h4>
+        <p>Stel je een website voor als een menselijk lichaam:</p>
+        <ul>
+          <li><strong>HTML is het skelet:</strong> Het geeft structuur en bepaalt waar de armen (navigatie), benen (footer) en het hoofd (header) zitten.</li>
+          <li><strong>CSS is de huid en kleding:</strong> Het bepaalt de kleur van de ogen, het kapsel en de kledingstijl.</li>
+          <li><strong>JavaScript zijn de spieren en hersenen:</strong> Het zorgt ervoor dat het lichaam kan bewegen, praten en reageren op de omgeving.</li>
+        </ul>
+      </div>
+
+      <div class="tip">
+        <p><strong>Wist je dat?</strong> HTML is geen programmeertaal! Het is een <em>markup</em> taal (opmaaktaal). Je gebruikt het om de structuur aan te geven, niet om logica (zoals berekeningen) uit te voeren.</p>
+      </div>
+
+      <h3>🌍 Waarom HTML leren?</h3>
+      <p>Elke website op het internet gebruikt HTML. Als je web development wilt leren, is HTML de absolute fundering. Zelfs de meest complexe apps zoals Facebook of YouTube zijn uiteindelijk gewoon HTML code in je browser.</p>
+      
+      <h3>🎯 Wat kun je met HTML?</h3>
+      <p>Met HTML kun je:</p>
+      <ul>
+        <li><strong>Structuur bouwen:</strong> Headers, navigatie, content, footers</li>
+        <li><strong>Tekst opmaken:</strong> Koppen, paragrafen, lijsten, emphasis</li>
+        <li><strong>Media toevoegen:</strong> Afbeeldingen, video's, audio</li>
+        <li><strong>Interactie creëren:</strong> Formulieren, knoppen, input velden</li>
+        <li><strong>Semantische betekenis geven:</strong> Vertellen wat content betekent</li>
+      </ul>
+
+      <h3>🔧 Je Eerste HTML Code</h3>
+      <p>Laten we direct beginnen met iets simpels maar krachtigs. Open een teksteditor (zoals VS Code of Kladblok) en sla dit op als <code>mijn-eerste-pagina.html</code>:</p>
+      
+      <div class="code-block">
+&lt;!DOCTYPE html&gt;
+&lt;html lang="nl"&gt;
+  &lt;head&gt;
+    &lt;title&gt;Mijn Eerste Webpagina&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Hallo Wereld!&lt;/h1&gt;
+    &lt;p&gt;Dit is mijn eerste HTML pagina!&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+      </div>
+      
+      <p>🎉 Gefeliciteerd! Dubbelklik op het bestand en je hebt je eerste werkende webpagina!</p>
+
+      <h3>🔧 Probleem Oplossen: HTML Fouten</h3>
+      
+      <h4>Probleem 1: Pagina laadt niet of toont code</h4>
+      <div class="code-block">
+// ❌ Fout: Verkeerde extensie
+mijn-pagina.txt  // Dit opent als tekstbestand
+
+// ❌ Fout: Verkeerde naam
+index.htm        // Werkt maar .html is standaard
+
+// ✅ Correct: .html extensie
+mijn-pagina.html // Dit opent in browser
+      </div>
+      
+      <div class="error-box">
+        <h4>💡 Quick Fix</h4>
+        <p>Zorg dat je bestand eindigt op <code>.html</code> en niet op <code>.txt</code>. Windows verbergt soms extensies - ga naar Bestandsverkenner → Beeld → Bestandsnaamextensies.</p>
+      </div>
+
+      <h4>Probleem 2: Chinese tekens of rare symbolen</h4>
+      <div class="code-block">
+// ❌ Fout: Geen charset opgegeven
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;Mijn pagina met ë, €, en @&lt;/title&gt;
+  &lt;/head&gt;
+&lt;/html&gt;
+
+// ✅ Correct: UTF-8 charset
+&lt;html lang="nl"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Mijn pagina met ë, €, en @&lt;/title&gt;
+  &lt;/head&gt;
+&lt;/html&gt;
+      </div>
+      
+      <div class="important">
+        <h4>⚠️ Belangrijk: Altijd UTF-8 gebruiken</h4>
+        <p><code>&lt;meta charset="UTF-8"&gt;</code> moet ALTIJD als eerste regel in je &lt;head&gt; staan. Dit zorgt ervoor dat alle speciale tekens (ë, €, @, emoji's) correct worden weergegeven.</p>
+      </div>
+
+      <h3>🎮 Praktische Oefening: Personaliseer je pagina</h3>
+      <p>Probeer deze kleine uitdagingen met je eerste pagina:</p>
+      <ol>
+        <li>Verander de titel in de browser tab</li>
+        <li>Voeg een tweede paragraaf toe</li>
+        <li>Probeer speciale tekens: ë, €, @, 😊</li>
+        <li>Verander de taal van <code>lang="nl"</code> naar <code>lang="en"</code></li>
+        <li>Open de pagina in verschillende browsers</li>
+      </ol>
+
+      <h3>💡 Pro Tips voor Beginners</h3>
+      <ul>
+        <li><strong>Gebruik een goede editor:</strong> VS Code met HTML extensies</li>
+        <li><strong>Live preview:</strong> VS Code Live Server extensie</li>
+        <li><strong>Valideer je HTML:</strong> validator.w3.org om fouten te vinden</li>
+        <li><strong>Gebruik Emmet:</strong> Typ <code>!</code> + Tab voor snelle HTML template</li>
+        <li><strong>Indentatie:</strong> Gebruik 2 spaties of tabs voor leesbaarheid</li>
+      </ul>
+
+      <h3>🧪 Test Je Kennis</h3>
+      <p>Probeer deze vragen te beantwoorden:</p>
+      <ol>
+        <li>Wat is het verschil tussen een programmeertaal en markup taal?</li>
+        <li>Waarom moet je UTF-8 charset specificeren?</li>
+        <li>Wat gebeurt er als je &lt;/html&gt; vergeet?</li>
+        <li>Waarom is de <code>&lt;title&gt;</code> belangrijk?</li>
+      </ol>
+
+      <h3>🚀 Volgende Stap</h3>
+      <p>Nu je de basis begrijpt, gaan we dieper in op de <strong>structuur van een HTML pagina</strong>!</p>
+    
+        </div>
+
+        <div id="html-structuur" class="lesson">
+
+      <h2>Het "Geraamte" van een webpagina: Complete Structuur</h2>
+      <p>Elke webpagina begint met een vaste structuur. Zonder deze structuur kan de browser je pagina niet goed begrijpen. Dit is de fundering van elke website!</p>
+      
+      <div class="code-block">
+&lt;!DOCTYPE html&gt;
+&lt;html lang="nl"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Mijn Eerste Website&lt;/title&gt;
+    &lt;meta name="description" content="Beschrijving van mijn pagina voor Google"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Welkom op mijn site!&lt;/h1&gt;
+    &lt;p&gt;Dit is mijn eerste echte HTML-code.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+      </div>
+
+      <h3>🏗️ Uitleg per onderdeel:</h3>
+      
+      <h4>1. &lt;!DOCTYPE html&gt; - De Identiteitskaart</h4>
+      <p>Dit vertelt de browser: "Hé, ik gebruik de modernste versie van HTML (HTML5)". Zonder dit kan de browser in "quirks mode" gaan, wat rare layout problemen geeft.</p>
+      
+      <h4>2. &lt;html lang="nl"&gt; - De Container</h4>
+      <p>De 'verpakking' voor je hele pagina. Het <code>lang="nl"</code> attribuut is superbelangrijk voor:</p>
+      <ul>
+        <li><strong>Toegankelijkheid:</strong> Screenreaders gebruiken de juiste uitspraak</li>
+        <li><strong>SEO:</strong> Google weet welke taal je content is</li>
+        <li><strong>Browser:</strong> Correcte spelling- en grammaticachecks</li>
+      </ul>
+      
+      <h4>3. &lt;head&gt; - De Hersenen</h4>
+      <p>Hier staan instellingen die de bezoeker niet ziet, maar die cruciaal zijn:</p>
+      <ul>
+        <li><strong>&lt;meta charset="UTF-8"&gt;</strong> - Tekstencoding (altijd als eerste!)</li>
+        <li><strong>&lt;meta name="viewport"&gt;</strong> - Responsive design voor mobiel</li>
+        <li><strong>&lt;title&gt;</strong> - Titel in browser tab (belangrijk voor SEO)</li>
+        <li><strong>&lt;meta name="description"&gt;</strong> - Beschrijving voor Google</li>
+        <li><strong>CSS en JavaScript links</strong> - Later meer hierover</li>
+      </ul>
+      
+      <h4>4. &lt;body&gt; - Het Hart</h4>
+      <p>Alles wat hier staat, verschijnt daadwerkelijk op het scherm. Dit is waar je content komt!</p>
+
+      <h3>🔧 Probleem Oplossen: Structuur Fouten</h3>
+      
+      <h4>Probleem 1: Mobile werkt niet goed</h4>
+      <div class="code-block">
+// ❌ Fout: Geen viewport meta tag
+&lt;html lang="nl"&gt;
+  &lt;head&gt;
+    &lt;title&gt;Mijn site&lt;/title&gt;
+  &lt;/head&gt;
+&lt;/html&gt;
+// Resultaat: Site is te klein op mobiel, niet zoombaar
+
+// ✅ Correct: Met viewport
+&lt;html lang="nl"&gt;
+  &lt;head&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Mijn site&lt;/title&gt;
+  &lt;/head&gt;
+&lt;/html&gt;
+// Resultaat: Perfect op mobiel and desktop
+      </div>
+      
+      <div class="important">
+        <h4>⚠️ Viewport is Verplicht!</h4>
+        <p>Zonder <code>&lt;meta name="viewport"&gt;</code> zal je site er verschrikkelijk uitzien op mobiele apparaten. Dit is de meest voorkomende fout bij beginners!</p>
+      </div>
+
+      <h4>Probleem 2: Tags niet correct genest</h4>
+      <div class="code-block">
+// ❌ Fout: Tags overlappen
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;Mijn site&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Titel
+    &lt;/body&gt;
+&lt;/html&gt;
+// Fout: &lt;h1&gt; wordt niet gesloten!
+
+// ✅ Correct: Perfecte nesting
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;Mijn site&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Titel&lt;/h1&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+      </div>
+      
+      <div class="error-box">
+        <h4>💡 Golden Rule: First In, Last Out</h4>
+        <p>Als je een tag opent, moet je hem sluiten VOORDAT je de parent tag sluit. Denk aan Russische poppen: de kleinste pop gaat als eerste dicht, de grootste als laatste.</p>
+      </div>
+
+      <h4>Probleem 3: Verkeerde DOCTYPE</h4>
+      <div class="code-block">
+// ❌ Oude DOCTYPES (niet gebruiken!)
+&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"&gt;
+&lt;!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"&gt;
+
+// ✅ Modern DOCTYPE (altijd gebruiken!)
+&lt;!DOCTYPE html&gt;
+      </div>
+
+      <h3>🎮 Praktische Oefening: Perfecte Structuur</h3>
+      <p>Bouw een complete HTML pagina met alle essentiële elementen:</p>
+      
+      <div class="code-block">
+&lt;!DOCTYPE html&gt;
+&lt;html lang="nl"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    
+    &lt;!-- SEO Meta Tags --&gt;
+    &lt;title&gt;Jouw Naam - Web Developer&lt;/title&gt;
+    &lt;meta name="description" content="Portfolio van [jouw naam], een enthousiaste web developer."&gt;
+    &lt;meta name="keywords" content="web development, HTML, CSS, JavaScript, portfolio"&gt;
+    
+    &lt;!-- Open Graph voor Social Media --&gt;
+    &lt;meta property="og:title" content="Jouw Naam - Portfolio"&gt;
+    &lt;meta property="og:description" content="Bekijk mijn werk als web developer"&gt;
+    &lt;meta property="og:type" content="website"&gt;
+  &lt;/head&gt;
+  
+  &lt;body&gt;
+    &lt;header&gt;
+      &lt;h1&gt;Welkom op mijn portfolio&lt;/h1&gt;
+      &lt;nav&gt;
+        &lt;ul&gt;
+          &lt;li&gt;&lt;a href="#about"&gt;Over mij&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="#projects"&gt;Projecten&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="#contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/nav&gt;
+    &lt;/header&gt;
+    
+    &lt;main&gt;
+      &lt;section id="about"&gt;
+        &lt;h2&gt;Over mij&lt;/h2&gt;
+        &lt;p&gt;Ik ben een beginnende web developer met passie voor mooie websites.&lt;/p&gt;
+      &lt;/section&gt;
+      
+      &lt;section id="projects"&gt;
+        &lt;h2&gt;Mijn Projecten&lt;/h2&gt;
+        &lt;p&gt;Hier komen mijn projecten...&lt;/p&gt;
+      &lt;/section&gt;
+    &lt;/main&gt;
+    
+    &lt;footer&gt;
+      &lt;p&gt;&amp;copy; 2024 Jouw Naam. Alle rechten voorbehouden.&lt;/p&gt;
+    &lt;/footer&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+      </div>
+
+      <h3>🧪 Test Je Kennis</h3>
+      <p>Probeer deze uitdagingen:</p>
+      <ol>
+        <li>Maak een pagina met een andere taal (bijv. lang="en")</li>
+        <li>Voeg extra meta tags toe voor author en keywords</li>
+        <li>Test je pagina op mobiel (verklein je browser venster)</li>
+        <li>Valideer je HTML op validator.w3.org</li>
+        <li>Probeer een tag expres verkeerd te nesten en zie wat er gebeurt</li>
+      </ol>
+
+      <h3>💡 Pro Tips voor HTML Structuur</h3>
+      <ul>
+        <li><strong>Gebruik Emmet:</strong> Typ <code>html:5</code> + Tab voor complete template</li>
+        <li><strong>Indentatie:</strong> Gebruik consistente spacing (2 spaties of tab)</li>
+        <li><strong>Comments:</strong> Gebruik &lt;!-- comment --&gt; om secties te markeren</li>
+        <li><strong>Valideer altijd:</strong> Check je HTML op fouten voordat je publish</li>
+        <li><strong>Semantisch:</strong> Gebruik &lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, &lt;footer&gt; tags</li>
+      </ul>
+
+      <h3>🚀 Volgende Stap</h3>
+      <p>Nu je de perfecte structuur hebt, leren we hoe we <strong>koppen en titels</strong> gebruiken voor duidelijke hiërarchie!</p>
+    
+        </div>
+
+        <div id="headings" class="lesson">
+
+      <h2>Koppen en Titels: Complete Hiërarchie</h2>
+      <p>In een krant zie je grote koppen voor belangrijke artikelen en kleinere koppen voor details. HTML werkt precies hetzelfde met <code>&lt;h1&gt;</code> tot en met <code>&lt;h6&gt;</code>. Dit is cruciaal voor zowel gebruikers als zoekmachines!</p>
+      
+      <div class="code-block">
+&lt;h1&gt;Hoofdtitel van de pagina&lt;/h1&gt;
+&lt;h2&gt;Hoofdafdeling&lt;/h2&gt;
+  &lt;h3&gt;Subafdeling&lt;/h3&gt;
+    &lt;h4&gt;Detail onder subafdeling&lt;/h4&gt;
+      &lt;h5&gt;Specifiek detail&lt;/h5&gt;
+        &lt;h6&gt;Meest specifieke detail&lt;/h6&gt;
+      </div>
+
+      <div class="analogy">
+        <h4>De Boekenkast Analogie</h4>
+        <p>Denk aan headings als de indeling van een boek:</p>
+        <ul>
+          <li><strong>&lt;h1&gt;</strong> - De boektitel (er is er maar één)</li>
+          <li><strong>&lt;h2&gt;</strong> - Hoofdstukken (1, 2, 3...)</li>
+          <li><strong>&lt;h3&gt;</strong> - Secties binnen hoofdstukken</li>
+          <li><strong>&lt;h4&gt;</strong> - Sub-secties</li>
+          <li><strong>&lt;h5&gt;</strong> - Paragrafen met speciale titels</li>
+          <li><strong>&lt;h6&gt;</strong> - Voetnoten of kleinste details</li>
+        </ul>
+      </div>
+
+      <h3>🎯 De Gouden Regels voor Headings:</h3>
+      
+      <h4>1. Slechts één H1 per pagina</h4>
+      <p>Google gebruikt de H1 om te weten waar je site over gaat. Meerdere H1's maken de zoekmachine in de war.</p>
+      
+      <h4>2. Sla geen levels over</h4>
+      <p>Ga niet van H2 direct naar H4. Gebruik altijd de logische volgorde.</p>
+      
+      <h4>3. Gebruik headings voor structuur, niet voor styling</h4>
+      <p>Gebruik geen H3 omdat je hem 'mooier klein' vindt. Wil je de tekst kleiner? Gebruik CSS!</p>
+      
+      <h4>4. Toegankelijkheid is koning</h4>
+      <p>Blinden gebruiken software die de koppen voorleest om te navigeren. Houd je structuur dus logisch.</p>
+
+      <h3>🔧 Probleem Oplossen: Heading Fouten</h3>
+      
+      <h4>Probleem 1: Verkeerde hiërarchie</h4>
+      <div class="code-block">
+// ❌ Fout: Levels overgeslagen
+&lt;h1&gt;Hoofdtitel&lt;/h1&gt;
+&lt;h2&gt;Hoofdafdeling&lt;/h2&gt;
+&lt;h4&gt;Subafdeling&lt;/h4&gt;  // Fout: H3 overgeslagen!
+&lt;h5&gt;Detail&lt;/h5&gt;
+
+// ✅ Correct: Logische volgorde
+&lt;h1&gt;Hoofdtitel&lt;/h1&gt;
+&lt;h2&gt;Hoofdafdeling&lt;/h2&gt;
+&lt;h3&gt;Subafdeling&lt;/h3&gt;  // Correct: H3 gebruikt
+&lt;h4&gt;Detail&lt;/h4&gt;
+      </div>
+      
+      <div class="error-box">
+        <h4>💡 Waarom is dit belangrijk?</h4>
+        <p>Zoekmachines en screenreaders gebruiken de heading structuur om je content te begrijpen. Een verkeerde hiërarchie kan je SEO score schaden en de site ontoegankelijk maken.</p>
+      </div>
+
+      <h4>Probleem 2: Meerdere H1's</h4>
+      <div class="code-block">
+// ❌ Fout: Meerdere H1's
+&lt;h1&gt;Mijn Portfolio&lt;/h1&gt;
+&lt;section&gt;
+  &lt;h1&gt;Over mij&lt;/h1&gt;  // Fout: Tweede H1!
+&lt;/section&gt;
+&lt;section&gt;
+  &lt;h1&gt;Mijn Projecten&lt;/h1&gt;  // Fout: Derde H1!
+&lt;/section&gt;
+
+// ✅ Correct: Eén H1, rest H2
+&lt;h1&gt;Mijn Portfolio&lt;/h1&gt;
+&lt;section&gt;
+  &lt;h2&gt;Over mij&lt;/h2&gt;  // Correct: H2!
+&lt;/section&gt;
+&lt;section&gt;
+  &lt;h2&gt;Mijn Projecten&lt;/h2&gt;  // Correct: H2!
+&lt;/section&gt;
+      </div>
+
+      <h4>Probleem 3: Headings voor styling gebruiken</h4>
+      <div class="code-block">
+// ❌ Fout: Heading voor styling
+&lt;p&gt;Dit is normale tekst, maar ik wil het kleiner maken: &lt;/p&gt;
+&lt;h4&gt;Dus ik gebruik H4 voor styling&lt;/h4&gt;
+&lt;p&gt;Terug naar normale tekst.&lt;/p&gt;
+
+// ✅ Correct: CSS voor styling
+&lt;p&gt;Dit is normale tekst, maar ik wil het kleiner maken: &lt;/p&gt;
+&lt;p class="kleine-tekst"&gt;Dus ik gebruik CSS voor styling&lt;/p&gt;
+&lt;p&gt;Terug naar normale tekst.&lt;/p&gt;
+
+// In CSS:
+.kleine-tekst {
+  font-size: 0.9em;
+  font-weight: normal;
+}
+      </div>
+
+      <h3>🎮 Praktische Oefening: Perfecte Heading Structuur</h3>
+      <p>Bouw een complete pagina met de juiste heading hiërarchie:</p>
+      
+      <div class="code-block">
+&lt;!DOCTYPE html&gt;
+&lt;html lang="nl"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Web Development Gids&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Complete Web Development Gids&lt;/h1&gt;
+    
+    &lt;nav&gt;
+      &lt;h2 class="visually-hidden"&gt;Navigatie&lt;/h2&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href="#html"&gt;HTML&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#css"&gt;CSS&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#js"&gt;JavaScript&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+    
+    &lt;main&gt;
+      &lt;section id="html"&gt;
+        &lt;h2&gt;HTML: De Fundering&lt;/h2&gt;
+        &lt;p&gt;HTML is de basis van elke website...&lt;/p&gt;
+        
+        &lt;h3&gt;HTML Structuur&lt;/h3&gt;
+        &lt;p&gt;Elke HTML pagina begint met een vaste structuur...&lt;/p&gt;
+        
+        &lt;h4&gt;De HEAD Sectie&lt;/h4&gt;
+        &lt;p&gt;De head bevat meta-informatie...&lt;/p&gt;
+        
+        &lt;h4&gt;De BODY Sectie&lt;/h4&gt;
+        &lt;p&gt;De body bevat alle zichtbare content...&lt;/p&gt;
+        
+        &lt;h3&gt;HTML Elementen&lt;/h3&gt;
+        &lt;p&gt;HTML heeft vele elementen...&lt;/p&gt;
+      &lt;/section&gt;
+      
+      &lt;section id="css"&gt;
+        &lt;h2&gt;CSS: De Stijl&lt;/h2&gt;
+        &lt;p&gt;CSS maakt je website mooi...&lt;/p&gt;
+        
+        &lt;h3&gt;CSS Selectors&lt;/h3&gt;
+        &lt;p&gt;Met selectors kies je elementen...&lt;/p&gt;
+      &lt;/section&gt;
+      
+      &lt;section id="js"&gt;
+        &lt;h2&gt;JavaScript: De Magie&lt;/h2&gt;
+        &lt;p&gt;JavaScript maakt je site interactief...&lt;/p&gt;
+      &lt;/section&gt;
+    &lt;/main&gt;
+    
+    &lt;footer&gt;
+      &lt;h2&gt;Contact&lt;/h2&gt;
+      &lt;p&gt;Neem contact op voor meer informatie...&lt;/p&gt;
+    &lt;/footer&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+      </div>
+
+      <h3>🧪 Test Je Kennis</h3>
+      <p>Probeer deze uitdagingen:</p>
+      <ol>
+        <li>Bouw een pagina met alle 6 heading levels</li>
+        <li>Test je pagina met een screenreader simulator</li>
+        <li>Gebruik de SEO tool om je heading structuur te checken</li>
+        <li>Probeer een pagina met meerdere H1's en zie het verschil</li>
+        <li>Maak een 'visually-hidden' class voor navigatie headings</li>
+      </ol>
+
+      <h3>💡 Pro Tips voor Headings</h3>
+      <ul>
+        <li><strong>Gebruik outline tools:</strong> Chrome DevTools → Elements → Outline</li>
+        <li><strong>SEO checkers:</strong> Gebruik tools om heading structuur te valideren</li>
+        <li><strong>Screenreader testing:</strong> Test met NVDA of VoiceOver</li>
+        <li><strong>Content-first:</strong> Schrijf eerst je content, dan pas de headings</li>
+        <li><strong>Descriptive titles:</strong> Headings moeten de content samenvatten</li>
+      </ul>
+
+      <h3>🚀 Volgende Stap</h3>
+      <p>Nu je perfecte headings kunt maken, leren we hoe we <strong>hyperlinks</strong> gebruiken om pagina's met elkaar te verbinden!</p>
+    
+        </div>
+
+        <div id="links" class="lesson">
+
+      <h2>Het Web verbinden: Hyperlinks</h2>
+      <p>Het internet heet het "World Wide Web" omdat miljarden pagina's met elkaar verbonden zijn via links. Je maakt een link met de <code>&lt;a&gt;</code> tag (Anchor).</p>
+      
+      <h3>Hoe werkt het?</h3>
+      <div class="code-block">
+&lt;a href="https://www.google.com"&gt;Klik hier voor Google&lt;/a&gt;
+      </div>
+
+      <h4>De onderdelen:</h4>
+      <ul>
+        <li><code>href</code>: De bestemming (Hypertext Reference).</li>
+        <li>De tekst tussen de tags: Dat is waar de gebruiker op klikt.</li>
+      </ul>
+
+      <div class="tip">
+        <h4>Nieuw Tabblad</h4>
+        <p>Wil je dat jouw website open blijft staan als iemand op een link naar een andere site klikt? Gebruik <code>target="_blank"</code>.</p>
+        <div class="code-block">&lt;a href="http://site.nl" target="_blank"&gt;Klik&lt;/a&gt;</div>
+      </div>
+    
+        </div>
+
+        <div id="afbeeldingen" class="lesson">
+
+      <h2>Beelden spreken meer dan woorden</h2>
+      <p>Een website zonder plaatjes is saai. We gebruiken de <code>&lt;img&gt;</code> tag om afbeeldingen te tonen.</p>
+
+      <div class="code-block">
+&lt;img src="hondje.jpg" alt="Een vrolijke puppy" width="300"&gt;
+      </div>
+
+      <h3>Drie belangrijke regels voor afbeeldingen:</h3>
+      <ul>
+        <li><strong>src (Source):</strong> Het pad naar je plaatje. Let op: als je een typfout maakt, zie je een gebroken icoontje!</li>
+        <li><strong>alt (Alternatieve tekst):</strong> VERPLICHT voor Google en voor blinden. Beschrijf kort wat er op het plaatje te zien is.</li>
+        <li><strong>Zelfsluitend:</strong> Een <code>&lt;img&gt;</code> heeft geen afsluitende tag zoals <code>&lt;/img&gt;</code> nodig.</li>
+      </ul>
+
+      <div class="error-box">
+        <p><strong>Veelvoorkomende Fout:</strong> De 'alt' tekst leeg laten of vullen met "plaatje1". Google vindt dat niet leuk. Gebruik: "VRO vrouw achter laptop" in plaats van "foto1".</p>
+      </div>
+    
+        </div>
+
+        <div id="form-maken" class="lesson">
+
+      <h2>Interactie met de bezoeker</h2>
+      <p>Formulieren zijn de manier waarop je website 'praat' met de gebruiker. Denk aan een contactformulier of een login-scherm.</p>
+
+      <div class="analogy">
+        <h4>Analogie: De Envelop</h4>
+        <p>Zie de <code>&lt;form&gt;</code> tag als een envelop. De <code>&lt;input&gt;</code> velden zijn de briefjes die je erin stopt. De <code>action</code> op de envelop vertelt de postbode (de browser) naar welk adres (de server) de brief moet worden gebracht.</p>
+      </div>
+
+      <h3>Een basis formulier</h3>
+      <div class="code-block">
+&lt;form action="/verwerk-data" method="POST"&gt;
+  &lt;label for="naam"&gt;Je naam:&lt;/label&gt;
+  &lt;input type="text" id="naam" name="user_name" required&gt;
+  
+  &lt;button type="submit"&gt;Verzenden&lt;/button&gt;
+&lt;/form&gt;
+      </div>
+    
+        </div>
+
+        <div id="semantic-html" class="lesson">
+
+      <h2>Schrijven voor Mensen én Machines</h2>
+      <p>Vroeger bestonden websites bijna alleen maar uit <code>&lt;div&gt;</code> tags. Dat was verwarrend voor Google en voor slechtzienden.</p>
+      <p><strong>Semantische HTML</strong> betekent dat je tags kiest die <em>betekenis</em> geven aan je content.</p>
+
+      <h3>De Belangrijkste Semantische Tags:</h3>
+      <ul>
+        <li><code>&lt;header&gt;</code>: De bovenkant van je pagina (meestal met logo).</li>
+        <li><code>&lt;nav&gt;</code>: Hier staan je navigatielinks.</li>
+        <li><code>&lt;main&gt;</code>: De belangrijkste inhoud van de pagina.</li>
+        <li><code>&lt;article&gt;</code>: Een op zichzelf staand stukje tekst (zoals een blogpost).</li>
+        <li><code>&lt;section&gt;</code>: Een thematisch gedeelte van je pagina.</li>
+        <li><code>&lt;footer&gt;</code>: De onderkant met contactinfo en copyright.</li>
+      </ul>
+
+      <div class="tip">
+        <p><strong>Gouden Tip:</strong> Gebruik een <code>&lt;div&gt;</code> alleen als je geen betere, betekenisvolle tag kunt vinden. Het is je "laatste redmiddel".</p>
+      </div>
+    
+        </div>
+
+        <div id="paragrafen" class="lesson">
+
+      <h2>Paragrafen en Tekstopmaak</h2>
+      <p>Net als in een boek verdeel je je tekst in paragrafen. In HTML gebruik je de <code>&lt;p&gt;</code> tag voor elke paragraaf.</p>
+      
+      <div class="code-block">
+&lt;p&gt;Dit is de eerste paragraaf van mijn website. Ik vertel hier iets interessants.&lt;/p&gt;
+&lt;p&gt;Dit is de tweede paragraaf. Elke paragraaf krijgt automatisch wat witruimte erboven en eronder.&lt;/p&gt;
+      </div>
+
+      <h3>Waarom geen meerdere spaties?</h3>
+      <p>E veelvoorkomende beginnersfout is om meerdere spaties te gebruiken voor witruimte. HTML negeert extra spaties!</p>
+      
+      <div class="code-block">
+&lt;p&gt;Dit     heeft     veel     spaties&lt;/p&gt;
+&lt;!-- Resultaat: Dit heeft veel spaties --&gt;
+      </div>
+
+      <div class="tip">
+        <h4>De Oplossing: CSS</h4>
+        <p>Wil je meer witruimte? Gebruik CSS! <code>margin</code> voor ruimte buiten een element, <code>padding</code> voor ruimte binnenin.</p>
+      </div>
+    
+        </div>
+
+        <div id="lijsten" class="lesson">
+
+      <h2>Lijsten Maken: Geordend en Ongeordend</h2>
+      <p>Lijsten zijn essentieel voor het organiseren van informatie. Denk aan een boodschappenlijst, stappenplan, of menu.</p>
+
+      <h3>Ongeordende lijsten (bullet points)</h3>
+      <p>Gebruik <code>&lt;ul&gt;</code> (Unordered List) met <code>&lt;li&gt;</code> (List Item) elementen.</p>
+      
+      <div class="code-block">
+&lt;ul&gt;
+  &lt;li&gt;Melk&lt;/li&gt;
+  &lt;li&gt;Brood&lt;/li&gt;
+  &lt;li&gt;Eieren&lt;/li&gt;
+&lt;/ul&gt;
+      </div>
+
+      <h3>Geordende lijsten (nummers)</h3>
+      <p>Gebruik <code>&lt;ol&gt;</code> (Ordered List) als de volgorde belangrijk is.</p>
+      
+      <div class="code-block">
+&lt;ol&gt;
+  &lt;li&gt;Word wakker&lt;/li&gt;
+  &lt;li&gt;Koffie zetten&lt;/li&gt;
+  &lt;li&gt;Beginnen met coderen&lt;/li&gt;
+&lt;/ol&gt;
+      </div>
+
+      <div class="analogy">
+        <h4>Analogie: Kookboek</h4>
+        <p>Een <code>&lt;ul&gt;</code> is als een lijst met ingrediënten (volgorde niet belangrijk). Een <code>&lt;ol&gt;</code> is als de stappen van een recept (volgorde cruciaal!).</p>
+      </div>
+    
+        </div>
+
+        <div id="tekst-opmaak" class="lesson">
+
+      <h2>Tekst Opmaak: Vet, Cursief en Meer</h2>
+      <p>Soms wil je bepaalde woorden benadrukken. HTML heeft hier speciale tags voor.</p>
+
+      <h3>Belangrijk vs. Nadruk</h3>
+      <ul>
+        <li><code>&lt;strong&gt;</code>: Zeer belangrijk (SEO waarde)</li>
+        <li><code>&lt;em&gt;</code>: Emphasize/nadruk (semantisch)</li>
+        <li><code>&lt;b&gt;</code>: Vet (alleen visueel)</li>
+        <li><code>&lt;i&gt;</code>: Cursief (alleen visueel)</li>
+      </ul>
+
+      <div class="code-block">
+&lt;p&gt;Dit is &lt;strong&gt;belangrijk&lt;/strong&gt; voor SEO.&lt;/p&gt;
+&lt;p&gt;Dit heeft &lt;em&gt;nadruk&lt;/em&gt; in de tekst.&lt;/p&gt;
+&lt;p&gt;Dit is alleen &lt;b&gt;vet&lt;/b&gt; voor de looks.&lt;/p&gt;
+      </div>
+
+      <div class="tip">
+        <h4>Goede Praktijk</h4>
+        <p>Gebruik <code>&lt;strong&gt;</code> en <code>&lt;em&gt;</code> voor semantische betekenis. Gebruik <code>&lt;b&gt;</code> en <code>&lt;i&gt;</code> alleen als het puur decoratief is.</p>
+      </div>
+    
+        </div>
+
+        <div id="video-audio" class="lesson">
+
+      <h2>Video en Audio Toevoegen</h2>
+      <p>Moderne websites kunnen meer dan alleen plaatjes tonen. Je kunt direct video's en audio's embedden!</p>
+
+      <h3>Video Toevoegen</h3>
+      <div class="code-block">
+&lt;video width=\"400\" controls&gt;
+  &lt;source src=\"video.mp4\" type=\"video/mp4\"&gt;
+  &lt;source src=\"video.webm\" type=\"video/webm\"&gt;
+  Jouw browser ondersteunt geen video.
+&lt;/video&gt;
+      </div>
+
+      <h3>Audio Toevoegen</h3>
+      <div class="code-block">
+&lt;audio controls&gt;
+  &lt;source src=\"muziek.mp3\" type=\"audio/mpeg\"&gt;
+  &lt;source src=\"muziek.ogg\" type=\"audio/ogg\"&gt;
+  Jouw browser ondersteunt geen audio.
+&lt;/audio&gt;
+      </div>
+
+      <div class="tip">
+        <h4>Meerdere Bronnen</h4>
+        <p>Gebruik altijd meerdere formaten (.mp4, .webm voor video; .mp3, .ogg voor audio). Niet alle browsers ondersteunen alle formaten!</p>
+      </div>
+    
+        </div>
+
+        <div id="input-types" class="lesson">
+
+      <h2>Alle Input Types: Een Complete Gids</h2>
+      <p>HTML heeft veel verschillende input types. Hier zijn de belangrijkste:</p>
+
+      <div class="code-block">
+&lt;label for=\"text\"&gt;Tekst:&lt;/label&gt;
+&lt;input type=\"text\" id=\"text\" placeholder=\"Typ hier...\"&gt;
+
+&lt;label for=\"email\"&gt;Email:&lt;/label&gt;
+&lt;input type=\"email\" id=\"email\" required&gt;
+
+&lt;label for=\"password\"&gt;Wachtwoord:&lt;/label&gt;
+&lt;input type=\"password\" id=\"password\"&gt;
+
+&lt;label for=\"number\"&gt;Leeftijd:&lt;/label&gt;
+&lt;input type=\"number\" id=\"number\" min=\"0\" max=\"120\"&gt;
+
+&lt;label for=\"date\"&gt;Geboortedatum:&lt;/label&gt;
+&lt;input type=\"date\" id=\"date\"&gt;
+      </div>
+
+      <h3>Specialere Input Types</h3>
+      <ul>
+        <li><code>type=\"checkbox\"</code>: Aanvinkvakjes</li>
+        <li><code>type=\"radio\"</code>: Keuze rondjes</li>
+        <li><code>type=\"range\"</code>: Schuifbalk</li>
+        <li><code>type=\"color\"</code>: Kleurenkiezer</li>
+        <li><code>type=\"file\"</code>: Bestanden uploaden</li>
+      </ul>
+
+      <div class="error-box">
+        <p><strong>Veelvoorkomende Fout:</strong> Vergeet nooit de <code>&lt;label&gt;</code> tag! Dit is cruciaal voor toegankelijkheid en gebruiksvriendelijkheid.</p>
+      </div>
+    
+        </div>
+
+        <div id="form-validatie" class="lesson">
+
+      <h2>Formulier Validatie: Help de Gebruiker</h2>
+      <p>Goede formulieren helpen de gebruiker fouten te voorkomen. HTML5 heeft ingebouwde validatie!</p>
+
+      <h3>Belangrijkste Validatie Attributen</h3>
+      <ul>
+        <li><code>required</code>: Veld is verplicht</li>
+        <li><code>minlength/maxlength</code>: Minimale/maximale lengte</li>
+        <li><code>min/max</code>: Minimale/maximale waarde</li>
+        <li><code>pattern</code>: Regex patroon</li>
+      </ul>
+
+      <div class="code-block">
+&lt;input type=\"text\" required minlength=\"3\" placeholder=\"Minimaal 3 letters\"&gt;
+&lt;input type=\"email\" required placeholder=\"email@voorbeeld.com\"&gt;
+&lt;input type=\"number\" min=\"18\" max=\"100\" placeholder=\"Leeftijd 18-100\"&gt;
+&lt;input type=\"tel\" pattern=\"06-[0-9]{8}\" placeholder=\"06-12345678\"&gt;
+      </div>
+
+      <div class="tip">
+        <h4>Gebruiksvriendelijkheid</h4>
+        <p>Gebruik <code>placeholder</code> voor hints, maar vertrouw er niet op. Labels zijn nog steeds essentieel!</p>
+      </div>
+    
+        </div>
+
+        <div id="div-span" class="lesson">
+
+      <h2>Div en Span: Wanneer Gebruik Je Wat?</h2>
+      <p>Dit is een van de meest gestelde vragen van beginners. Het antwoord is simpel als je het verschil begrijpt.</p>
+
+      <h3>Div: Block Element</h3>
+      <p>Een <code>&lt;div&gt;</code> is een <strong>block</strong> element. Het neemt de volledige breedte in en begint op een nieuwe regel.</p>
+      
+      <div class="code-block">
+&lt;div&gt;Dit is een div - blok element&lt;/div&gt;
+&lt;div&gt;Deze div staat onder de vorige&lt;/div&gt;
+      </div>
+
+      <h3>Span: Inline Element</h3>
+      <p>Een <code>&lt;span&gt;</code> is een <strong>inline</strong> element. Het blijft binnen de tekstflow.</p>
+      
+      <div class="code-block">
+&lt;p&gt;Dit is normaal, maar &lt;span&gt;dit woord&lt;/span&gt; heeft speciale styling.&lt;/p&gt;
+      </div>
+
+      <div class="analogy">
+        <h4>Analogie: Lego Blokken</h4>
+        <p>Een <code>&lt;div&gt;</code> is als een grote legoplat - je bouwt er grote structuren mee. Een <code>&lt;span&gt;</code> is als een klein legoatje - je gebruikt het voor details binnenin.</p>
+      </div>
+    
+        </div>
+
+        <div id="tables" class="lesson">
+
+      <h2>Tabellen Maken: Data Organiseren</h2>
+      <p>Tabellen zijn perfect voor gestructureerde data zoals roosters, prijzen, of statistieken.</p>
+
+      <div class="code-block">
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Product&lt;/th&gt;
+      &lt;th&gt;Prijs&lt;/th&gt;
+      &lt;th&gt;Voorraad&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Laptop&lt;/td&gt;
+      &lt;td&gt;€899&lt;/td&gt;
+      &lt;td&gt;15&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Muis&lt;/td&gt;
+      &lt;td&gt;€25&lt;/td&gt;
+      &lt;td&gt;50&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+      </div>
+
+      <h3>De Belangrijkste Table Tags</h3>
+      <ul>
+        <li><code>&lt;table&gt;</code>: De container voor de hele tabel</li>
+        <li><code>&lt;thead&gt;</code>: Header sectie (titels)</li>
+        <li><code>&lt;tbody&gt;</code>: Body sectie (data)</li>
+        <li><code>&lt;tr&gt;</code>: Table Row (rij)</li>
+        <li><code>&lt;th&gt;</code>: Table Header (vet, gecentreerd)</li>
+        <li><code>&lt;td&gt;</code>: Table Data (normale cel)</li>
+      </ul>
+
+      <div class="error-box">
+        <p><strong>Veelvoorkomende Fout:</strong> Tabellen gebruiken voor layout! Gebruik tabellen alleen voor data, niet voor het positioneren van elementen.</p>
+      </div>
+    
+        </div>
+
+        <div id="html-validatie" class="lesson">
+
+      <h2>Je Code Valideren: Zorg voor Kwaliteit</h2>
+      <p>Validatie controleert of je HTML correct is. Foutloze HTML werkt beter in alle browsers.</p>
+
+      <h3>Waarom Valideren?</h3>
+      <ul>
+        <li>Vindt fouten die je misschien overzag</li>
+        <li>Zorgt voor betere browser compatibiliteit</li>
+        <li>Beter voor SEO</li>
+        <li>Professionele standaard</li>
+      </ul>
+
+      <h3>Online Validators</h3>
+      <ul>
+        <li><strong>W3C Validator:</strong> validator.w3.org</li>
+        <li><strong>HTML5 Outliner:</strong> html5outliner.com</li>
+      </ul>
+
+      <div class="tip">
+        <h4>Pro Tip</h4>
+        <p>Installeer de 'HTMLHint' extensie in VS Code voor real-time validatie terwijl je typt!</p>
+      </div>
+    
+        </div>
+
+        <div id="seo-tips" class="lesson">
+
+      <h2>SEO Tips voor Beginners</h2>
+      <p>SEO (Search Engine Optimization) begint met goede HTML. Hier zijn de basisprincipes:</p>
+
+      <h3>Essentiële SEO Tags</h3>
+      <div class="code-block">
+&lt;title&gt;Pagina Titel - 50-60 karakters&lt;/title&gt;
+&lt;meta name=\"description\" content=\"Beschrijving van 150-160 karakters\"&gt;
+&lt;h1&gt;Hoofdonderwerp van de pagina&lt;/h1&gt;
+&lt;h2&gt;Subonderwerp 1&lt;/h2&gt;
+&lt;h2&gt;Subonderwerp 2&lt;/h2&gt;
+      </div>
+
+      <h3>SEO Best Practices</h3>
+      <ul>
+        <li><strong>Eén H1 per pagina</strong> - het hoofdonderwerp</li>
+        <li><strong>Logische heading structuur</strong> - spring geen levels over</li>
+        <li><strong>Descriptive alt texts</strong> voor afbeeldingen</li>
+        <li><strong>Meaningful page titles</strong> voor elke pagina</li>
+        <li><strong>Internal linking</strong> tussen gerelateerde pagina's</li>
+      </ul>
+
+      <div class="analogy">
+        <h4>Analogie: Bibliotheek</h4>
+        <p>Google is als een bibliotheek. Goede HTML is als een goed georganiseerd boek met duidelijke hoofdstukken (headings) en een goede beschrijving (meta description).</p>
+      </div>
+    
+        </div>
+
+        <div id="toegankelijkheid" class="lesson">
+
+      <h2>Toegankelijkheid (WCAG): Iedereen Kan Meedoen</h2>
+      <p>Een goede website is bruikbaar voor iedereen, inclusief mensen met beperkingen.</p>
+
+      <h3>Belangrijkste Toegankelijkheidsregels</h3>
+      <ul>
+        <li><strong>Alt texts voor afbeeldingen</strong> - beschrijf wat er te zien is</li>
+        <li><strong>Semantische HTML</strong> - gebruik de juiste tags voor de juiste doeleinden</li>
+        <li><strong>Labels bij formuliervelden</strong> - iedereen moet weten wat ze invullen</li>
+        <li><strong>Voldoende contrast</strong> - tekst moet goed leesbaar zijn</li>
+        <li><strong>Keyboard navigatie</strong> - alles moet met toetsenbord te bedienen</li>
+      </ul>
+
+      <div class="code-block">
+&lt;!-- Goed: beschrijvende alt text --&gt;
+&lt;img src=\"student-studie.jpg\" alt=\"Student die achter laptop studeert in bibliotheek\"&gt;
+
+&lt;!-- Slecht: onbruikbare alt text --&gt;
+&lt;img src=\"student-studie.jpg\" alt=\"foto1\"&gt;
+      </div>
+
+      <div class="tip">
+        <h4>Test Je Toegankelijkheid</h4>
+        <p>Gebruik tools zoals 'axe DevTools' browser extensie om je site te testen op toegankelijkheidsproblemen.</p>
+      </div>
+    
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>JS Learn</h4>
+          <p>The premium platform for modern web development. From zero to hero with interactive tutorials and real-world projects.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="html-tutorial.html"><span data-i18n="nav.html">HTML Course</span></a></li>
+            <li><a href="css-tutorial.html"><span data-i18n="nav.css">CSS Course</span></a></li>
+            <li><a href="js-tutorials.html"><span data-i18n="nav.js">JS Masterclass</span></a></li>
+            <li><a href="projects.html"><span data-i18n="nav.projects">Projects</span></a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="#">Github</a></li>
+            <li><a href="#">Discord Community</a></li>
+            <li><a href="#">Twitter/X</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 JS Learn Company. Built with HTML, CSS & JavaScript.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  
+  
+  <!-- i18next Translation -->
+  
+  
+  
+
+  <!-- i18next Translation -->
+  <script src="https://unpkg.com/i18next@21.6.10/dist/umd/i18next.min.js"></script>
+  <script src="js/i18n-init.js"></script>
+  <button id="lang-toggle" class="theme-toggle" style="margin-right: 10px;" onclick="toggleLanguage()">NL</button>
+</body>
+</html>

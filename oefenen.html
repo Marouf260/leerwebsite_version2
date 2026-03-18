@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Learn - Premium Projecten</title>
+    <link rel="stylesheet" href="styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4ecca3;
+            --primary-bright: #10b981;
+            --primary-glow: rgba(78, 204, 163, 0.4);
+
+            /* Dark Theme (Default) */
+            --bg: #0b0f1a;
+            --card-bg: rgba(30, 41, 59, 0.5);
+            --border: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --nav-bg: rgba(15, 23, 42, 0.8);
+            --neon-shadow: 0 0 20px rgba(78, 204, 163, 0.1);
+        }
+
+        body.light-theme {
+            --bg: #f8fafc;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --border: rgba(0, 0, 0, 0.08);
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --nav-bg: rgba(255, 255, 255, 0.9);
+            --neon-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            background-image:
+                radial-gradient(circle at 10% 20%, var(--primary-glow) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(99, 102, 241, 0.05) 0%, transparent 40%);
+            color: var(--text-main);
+            margin: 0;
+            min-height: 100vh;
+            transition: background 0.5s ease, color 0.5s ease;
+        }
+
+        /* Premium Nav override */
+        .navbar {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            background: var(--nav-bg);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: background 0.5s ease, border 0.5s ease;
+        }
+
+        .practice-hero {
+            padding: 120px 0 60px;
+            text-align: center;
+        }
+
+        .practice-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, var(--text-main) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+        }
+
+        .practice-hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+
+        /* Filter Controls */
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 10px 24px;
+            border-radius: 99px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: #0f172a;
+            border-color: var(--primary);
+            box-shadow: 0 4px 15px var(--primary-glow);
+        }
+
+        /* Grid */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+            padding-bottom: 100px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 32px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.6s ease-out backwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top right, rgba(78, 204, 163, 0.1), transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            pointer-events: none;
+        }
+
+        .project-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15), var(--neon-shadow);
+            background: var(--card-bg);
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .project-id {
+            background: rgba(78, 204, 163, 0.1);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .level-badge {
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .level-beginner {
+            background: rgba(34, 197, 94, 0.1);
+            color: #4ade80;
+        }
+
+        .level-advanced {
+            background: rgba(234, 179, 8, 0.1);
+            color: #fde047;
+        }
+
+        .level-master {
+            background: rgba(239, 68, 68, 0.1);
+            color: #f87171;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 0 12px 0;
+            line-height: 1.2;
+        }
+
+        .project-preview-info {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .card-footer {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-premium {
+            flex: 1;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .btn-live {
+            background: rgba(0, 0, 0, 0.05);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .btn-live:hover {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        body:not(.light-theme) .btn-live {
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+        }
+
+        .btn-ide {
+            background: var(--primary);
+            color: #0f172a;
+            box-shadow: 0 4px 12px rgba(78, 204, 163, 0.3);
+        }
+
+        .btn-ide:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(78, 204, 163, 0.4);
+        }
+
+        /* Search Enhancement */
+        .search-wrapper {
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            position: relative;
+        }
+
+        .search-wrapper i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 18px 25px 18px 55px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            color: white;
+            font-size: 1.1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 30px rgba(78, 204, 163, 0.1);
+            background: var(--card-bg);
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-left: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover {
+            background: var(--primary);
+            color: #0f172a;
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .side-panel {
+                width: 100%;
+                top: 60px;
+                height: calc(100vh - 60px);
+            }
+
+            .side-panel.collapsed {
+                transform: translateX(-100%);
+            }
+
+            .workspace {
+                padding: 20px;
+            }
+
+            .project-container {
+                padding: 30px;
+                border-radius: 24px;
+            }
+
+            .practice-hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">JS Learn <span style="color:var(--primary)">.</span></a>
+            <button class="mobile-menu-toggle">☰</button>
+            <ul class="nav-menu">
+                <li><a href="index.html">Overzicht</a></li>
+                <li><a href="oefenen.html" class="active">Oefeningen</a></li>
+                <li><a href="ide.html">Smart IDE</a></li>
+                <li><button class="theme-toggle" id="themeToggle">🌙</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="practice-hero">
+        <div class="container">
+            <h1>Meester Worden <br>in JavaScript</h1>
+            <p>Ontwikkel je vaardigheden met 100 zorgvuldig samengestelde projecten. <br>Van de absolute basis tot
+                gevorderde applicaties.</p>
+
+            <div class="search-wrapper">
+                <i>🔍</i>
+                <input type="text" class="search-input" placeholder="Zoek een specifiek project..." id="projectSearch">
+            </div>
+
+            <div class="filter-container">
+                <button class="filter-btn active" data-filter="all">Alle Projecten</button>
+                <button class="filter-btn" data-filter="Beginner">Beginner</button>
+                <button class="filter-btn" data-filter="Advanced">Gevorderd</button>
+                <button class="filter-btn" data-filter="Master">Expert</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="projectGrid" class="project-grid">
+            <!-- Populated via JS -->
+        </div>
+        <div id="noResults" style="display:none; text-align:center; padding:100px; color:var(--text-muted);">
+            <h2 style="color:#fff">Geen resultaten gevonden</h2>
+            <p>Probeer een andere zoekterm of filter.</p>
+        </div>
+    </main>
+
+    <script>
+        const projectList = [
+            "Klik Teller",
+          "Tekst Wijzigen",
+          "Kleur Veranderen",
+          "Show Hide Element",
+          "Lijst Toevoegen",
+          "To Do Lijst",
+          "Kleuren Picker",
+          "Accordeon Menu",
+          "Tab Interface",
+          "Modal Popup",
+          "Image Slider",
+          "Form Validatie",
+          "Search Filter",
+          "Drag Drop",
+          "Infinite Scroll",
+          "Dynamische Tabel",
+          "Wysiwyg Editor",
+          "Kanban Board",
+          "Real Time Chat",
+          "Single Page App",
+          "Weer App",
+          "Rekenmachine",
+          "Quiz Applicatie",
+          "Recepten Zoeker",
+          "Uitgaven Tracker",
+          "Muziek Speler",
+          "Typ Snelheid Test",
+          "Geheugenspel",
+          "Ecommerce Winkelwagen",
+          "Dashboard Grafieken",
+          "Parallax Scrolling",
+          "Custom Video Player",
+          "3D Tilt Hover Kaarten",
+          "Multi-Step Formulier",
+          "Circular Progress",
+          "Wachtwoord Sterkte Meter",
+          "Kanban Board",
+          "Toast Notificaties",
+          "Zoek Autocomplete",
+          "Custom Select Dropdown",
+          "Wachtwoord Generator",
+          "RegEx Highlighter",
+          "Sorteer Visualizer",
+          "Stopwatch & Laps",
+          "Tekst Analyse Tool",
+          "Quote & Color Generator",
+          "Valuta Omrekenaar (Mock API)",
+          "Simpele Markdown Previewer",
+          "Notitie App (Local Storage)",
+          "Interactieve Paginering",
+          "Boter, Kaas en Eieren (Tic-Tac-Toe)",
+          "Memory Card Game",
+          "Reactie Timer",
+          "Typing Speed Test",
+          "Snake (DOM Grid)",
+          "Whack-a-Mole",
+          "Steen, Papier, Schaar",
+          "Flappy Bird (DOM)",
+          "Vier op een Rij",
+          "2048 Game",
+          "Drag & Drop Kanban",
+          "Live Markdown Previewer",
+          "Pomodoro Timer",
+          "Weer App (Fetch API)",
+          "Password Strength Meter",
+          "BMI Calculator",
+          "Expense Tracker",
+          "Stopwatch",
+          "Muziek Speler",
+          "Tekst naar Spraak",
+          "Random Joke Generator",
+          "Quote Generator",
+          "Random Dog API",
+          "GitHub User Finder",
+          "Pokédex API",
+          "Landen Info App",
+          "Crypto Prijs Tracker",
+          "Movie Search App",
+          "Advice Generator",
+          "ISS Tracker",
+          "Geolocation Finder",
+          "Tilt Tracker",
+          "Voice-to-Text Studio",
+          "Native Bridge Studio",
+          "Scroll Scène Studio",
+          "Performance Analytics Pro",
+          "Smart Media Studio",
+          "Cloudless Vault",
+          "Copy Master Pro",
+          "Hardware Control Center",
+          "Typing Master Pro",
+          "Emoji Memory Pro",
+          "Canvas Studio Pro",
+          "Piano Pro Studio",
+          "Neon Breakout",
+          "Studio Code Pro",
+          "Markdown Writer Pro",
+          "Neon Flappy",
+          "Cinema Player Pro",
+          "Quantum Void"
+        ];
+
+        const grid = document.getElementById('projectGrid');
+        const searchInput = document.getElementById('projectSearch');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        let activeFilter = 'all';
+
+        function getLevel(index) {
+            if (index < 15) return 'Beginner';
+            if (index < 35) return 'Advanced';
+            return 'Master';
+        }
+
+        function renderProjects() {
+            const query = searchInput.value.toLowerCase();
+            grid.innerHTML = '';
+            let visibleCount = 0;
+
+            projectList.forEach((title, index) => {
+                const level = getLevel(index);
+                const id = String(index + 1).padStart(2, '0');
+                const matchesSearch = title.toLowerCase().includes(query);
+                const matchesFilter = activeFilter === 'all' || level === activeFilter;
+
+                if (matchesSearch && matchesFilter) {
+                    visibleCount++;
+                    const folder = `oefeningen/project-${id}`;
+                    const card = document.createElement('div');
+                    card.className = 'project-card';
+                    card.style.animationDelay = `${visibleCount * 0.05}s`;
+
+                    card.innerHTML = `
+                        <div class="card-header">
+                            <span class="project-id">#${id}</span>
+                            <span class="level-badge level-${level.toLowerCase()}">${level === 'Advanced' ? 'Gevorderd' : level === 'Master' ? 'Expert' : level}</span>
+                        </div>
+                        <h3 class="project-title">${title}</h3>
+                        <p class="project-preview-info">Leer hoe je een ${title.toLowerCase()} bouwt met pure JavaScript en moderne CSS technieken.</p>
+                        <div class="card-footer">
+                            <a href="${folder}/index.html" class="btn-premium btn-live">Bekijken</a>
+                            <a href="ide.html?project=${folder}" class="btn-premium btn-ide">Coden</a>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                }
+            });
+
+            document.getElementById('noResults').style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+
+        searchInput.addEventListener('input', renderProjects);
+
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.getElementById('themeToggle');
+            const isLight = body.classList.toggle('light-theme');
+            btn.textContent = isLight ? '☀️' : '🌙';
+            localStorage.setItem('js-learn-theme', isLight ? 'light' : 'dark');
+        }
+
+        // Apply theme on load
+        (function () {
+            const savedTheme = localStorage.getItem('js-learn-theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-theme');
+                const btn = document.getElementById('themeToggle');
+                if (btn) btn.textContent = '☀️';
+            }
+        })();
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeFilter = btn.dataset.filter;
+                renderProjects();
+            });
+        });
+
+        renderProjects();
+    </script>
+</body>
+
+</html>

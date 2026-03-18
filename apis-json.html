@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APIs & JSON Tutorial - JS Learn</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+  
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo"><span data-i18n="nav.home">JS Learn</span></a>
+      <button class="mobile-menu-toggle">☰</button>
+      <ul class="nav-menu">
+        <li><a href="index.html"><span data-i18n="nav.home">Home</span></a></li>
+        <li><a href="html-tutorial.html"><span data-i18n="nav.html">HTML</span></a></li>
+        <li><a href="css-tutorial.html"><span data-i18n="nav.css">CSS</span></a></li>
+        <li><a href="js-tutorials.html"><span data-i18n="nav.js">JS</span></a></li>
+        <li><a href="react-tutorials.html"><span data-i18n="nav.react">React</span></a></li>
+        <li><a href="nodejs-tutorials.html"><span data-i18n="nav.node">Node</span></a></li>
+        <li class="dropdown">
+          <a href="#" class="active"><span data-i18n="nav.more">Meer</span> ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="apis-json.html">JSON/APIs</a></li>
+            <li><a href="git-tutorial.html">Git & GitHub</a></li>
+            <li><a href="typescript-tutorial.html">TypeScript</a></li>
+            <li><a href="nextjs-tutorial.html">Next.js</a></li>
+            <li><a href="databases.html">Databases</a></li>
+            <li><a href="web-security.html">Web Security</a></li>
+            <li><a href="deployment.html">Deployment</a></li>
+            <li><a href="performance.html">Performance</a></li>
+            <li><a href="testing.html">Testing</a></li>
+            <li><a href="realtime-apps.html">Real-time</a></li>
+            <li><a href="ai-web-dev.html">AI Web Dev</a></li>
+            <li><a href="advanced-concepts.html">Advanced JS</a></li>
+          </ul>
+        </li>
+        <li><a href="projects.html"><span data-i18n="nav.projects">Projects</span></a></li>
+        <li><a href="challenges.html"><span data-i18n="nav.challenges">Challenges</span></a></li>
+        <li><a href="interview.html"><span data-i18n="nav.interview">Interview</span></a></li>
+      </ul>
+      <button class="theme-toggle" aria-label="Toggle theme">🌗</button>
+    </div>
+  </nav>
+
+
+  <div class="main-layout">
+    <aside class="sidebar">
+      <h3>APIs & JSON</h3>
+      <div class="sidebar-section">
+        <h4>JSON Basis</h4>
+        <ul>
+          <li><a href="#json-intro">Wat is JSON?</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>Werken met APIs</h4>
+        <ul>
+          <li><a href="#fetch-api">De Fetch API</a></li>
+          <li><a href="#api-methods">GET, POST, PUT, DELETE</a></li>
+          <li><a href="#async-await-api">Async/Await (De moderne manier)</a></li>
+        </ul>
+      </div>
+
+    </aside>
+
+    <main class="main-content">
+      <div class="container">
+        <h1>JSON & APIs Masterclass</h1>
+        <p>Leer hoe je jouw website verbindt met de wereld. Ontdek hoe je data ophaalt, verstuurt en verwerkt met JSON en de Fetch API.</p>
+
+        <div id="json-intro" class="lesson">
+
+      <h2>JSON: De taal van data</h2>
+      <p>JSON (JavaScript Object Notation) is de manier waarop computers informatie naar elkaar sturen over het internet. Het lijkt sprekend op een JavaScript Object, maar het is eigenlijk gewoon een hele lange tekstsnaar (string).</p>
+      
+      <div class="analogy">
+        <h4>De Tolk-Analogie</h4>
+        <p>Stel je voor dat een Nederlander en een Chinees met elkaar willen praten. Ze spreken beiden geen elkaars taal, maar ze spreken allebei Engels. Engels is hier de tussen-taal. Dat is precies wat JSON is voor computers. Een website (JavaScript) en een server (bijv. Python of Java) gebruiken JSON om elkaar te begrijpen.</p>
+      </div>
+
+      <div class="code-block">
+{
+  "naam": "Marouane",
+  "leeftijd": 25,
+  "vaardigheden": ["JS", "React", "Node"]
+}
+      </div>
+
+      <div class="important">
+        <p><strong>Belangrijk verschil:</strong> In JSON moeten alle 'keys' (zoals "naam") altijd tussen dubbele aanhalingstekens staan. In gewoon JavaScript hoeft dat niet altijd.</p>
+      </div>
+    
+        </div>
+
+        <div id="fetch-api" class="lesson">
+
+      <h2>Data ophalen uit de cloud</h2>
+      <p>Met fetch() stuur je een verzoek naar een server om informatie op te halen. Dit gebeurt op de achtergrond, zodat je website niet bevriest.</p>
+      
+      <div class="analogy">
+        <h4>De Restaurant-analogie</h4>
+        <p>Denk aan een restaurant:</p>
+        <ul>
+          <li><strong>Jij (de website)</strong> bent de gast aan tafel.</li>
+          <li><strong>De API</strong> is het menu.</li>
+          <li><strong>Fetch</strong> is de ober. Je geeft de ober een opdracht ("Ik wil de dagschotel"), de ober loopt naar de keuken (de server) en komt later terug met je eten (de data).</li>
+        </ul>
+      </div>
+
+      <div class="code-block">
+fetch("https://api.github.com/users/octocat")
+  .then(response => response.json())
+  .then(data => {
+    console.log("Gebruikersnaam:", data.login);
+  })
+  .catch(error => console.log("Oeps, er ging iets mis!"));
+      </div>
+    
+        </div>
+
+        <div id="api-methods" class="lesson">
+
+      <h2>De 4 basis-acties</h2>
+      <p>Wanneer je met een API praat, moet je vertellen wat je wilt doen. Dit noemen we HTTP Methods.</p>
+      
+      <table class="reference-table">
+        <thead>
+          <tr><th>Actie</th><th>Betekenis</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>GET</strong></td><td>Informatie ophalen (zoals een post lezen).</td></tr>
+          <tr><td><strong>POST</strong></td><td>Nieuwe informatie maken (zoals een nieuwe post plaatsen).</td></tr>
+          <tr><td><strong>PUT</strong></td><td>Informatie bijwerken (bezig met aanpassen).</td></tr>
+          <tr><td><strong>DELETE</strong></td><td>Informatie verwijderen.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="tip">
+        <p>90% van de tijd zul je als beginner vooral GET en POST gebruiken.</p>
+      </div>
+    
+        </div>
+
+        <div id="async-await-api" class="lesson">
+
+      <h2>Leesbare API-code</h2>
+      <p>Het gebruik van .then() kan soms onoverzichtelijk worden (de Callback Hell). Daarom gebruiken we nu liever async/await. Het ziet eruit als normale code, maar het werkt op de achtergrond.</p>
+
+      <div class="code-block">
+async function haalGebruikerOp() {
+  try {
+    const response = await fetch("https://api.github.com/users/octocat");
+    const data = await response.json();
+    console.log(data);
+  } catch (error) {
+    console.error("Fout bij ophalen:", error);
+  }
+}
+
+haalGebruikerOp();
+      </div>
+    
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>JS Learn</h4>
+          <p>The premium platform for modern web development.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  
+  
+  <!-- i18next Translation -->
+  
+  
+  
+
+  <!-- i18next Translation -->
+  <script src="https://unpkg.com/i18next@21.6.10/dist/umd/i18next.min.js"></script>
+  <script src="js/i18n-init.js"></script>
+  <button id="lang-toggle" class="theme-toggle" style="margin-right: 10px;" onclick="toggleLanguage()">NL</button>
+</body>
+</html>

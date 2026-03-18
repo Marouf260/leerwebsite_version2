@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TypeScript Tutorial - JS Learn</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+  
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo"><span data-i18n="nav.home">JS Learn</span></a>
+      <button class="mobile-menu-toggle">☰</button>
+      <ul class="nav-menu">
+        <li><a href="index.html"><span data-i18n="nav.home">Home</span></a></li>
+        <li><a href="html-tutorial.html"><span data-i18n="nav.html">HTML</span></a></li>
+        <li><a href="css-tutorial.html"><span data-i18n="nav.css">CSS</span></a></li>
+        <li><a href="js-tutorials.html"><span data-i18n="nav.js">JS</span></a></li>
+        <li><a href="react-tutorials.html"><span data-i18n="nav.react">React</span></a></li>
+        <li><a href="nodejs-tutorials.html"><span data-i18n="nav.node">Node</span></a></li>
+        <li class="dropdown">
+          <a href="#" class="active"><span data-i18n="nav.more">Meer</span> ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="apis-json.html">JSON/APIs</a></li>
+            <li><a href="git-tutorial.html">Git & GitHub</a></li>
+            <li><a href="typescript-tutorial.html">TypeScript</a></li>
+            <li><a href="nextjs-tutorial.html">Next.js</a></li>
+            <li><a href="databases.html">Databases</a></li>
+            <li><a href="web-security.html">Web Security</a></li>
+            <li><a href="deployment.html">Deployment</a></li>
+            <li><a href="performance.html">Performance</a></li>
+            <li><a href="testing.html">Testing</a></li>
+            <li><a href="realtime-apps.html">Real-time</a></li>
+            <li><a href="ai-web-dev.html">AI Web Dev</a></li>
+            <li><a href="advanced-concepts.html">Advanced JS</a></li>
+          </ul>
+        </li>
+        <li><a href="projects.html"><span data-i18n="nav.projects">Projects</span></a></li>
+        <li><a href="challenges.html"><span data-i18n="nav.challenges">Challenges</span></a></li>
+        <li><a href="interview.html"><span data-i18n="nav.interview">Interview</span></a></li>
+      </ul>
+      <button class="theme-toggle" aria-label="Toggle theme">🌗</button>
+    </div>
+  </nav>
+
+
+  <div class="main-layout">
+    <aside class="sidebar">
+      <h3>TypeScript Mastery</h3>
+      <div class="sidebar-section">
+        <h4>1. TYPESCRIPT BASIS</h4>
+        <ul>
+          <li><a href="#ts-intro">Wat is TypeScript?</a></li>
+          <li><a href="#ts-install">TypeScript Installeren</a></li>
+          <li><a href="#ts-config">tsconfig.json Configuratie</a></li>
+          <li><a href="#ts-compiler">Compiler Opties</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>2. BASIS TYPES</h4>
+        <ul>
+          <li><a href="#ts-types">String, Number, Boolean</a></li>
+          <li><a href="#ts-arrays">Arrays en Tuples</a></li>
+          <li><a href="#ts-objects">Object Types</a></li>
+          <li><a href="#ts-enums">Enums</a></li>
+          <li><a href="#ts-any-unknown">Any vs Unknown vs Never</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>3. INTERFACES & TYPES</h4>
+        <ul>
+          <li><a href="#ts-interfaces">Interfaces (Sjablonen)</a></li>
+          <li><a href="#ts-type-aliases">Type Aliases</a></li>
+          <li><a href="#ts-union-intersection">Union & Intersection Types</a></li>
+          <li><a href="#ts-generics">Generics (Herbruikbare Types)</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>4. FUNCTIES & CLASSES</h4>
+        <ul>
+          <li><a href="#ts-functions">Function Types</a></li>
+          <li><a href="#ts-classes">Classes met Types</a></li>
+          <li><a href="#ts-inheritance">Inheritance & Implements</a></li>
+          <li><a href="#ts-modifiers">Access Modifiers</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>5. ADVANCED TYPES</h4>
+        <ul>
+          <li><a href="#ts-utility-types">Utility Types</a></li>
+          <li><a href="#ts-mapped-types">Mapped Types</a></li>
+          <li><a href="#ts-conditional-types">Conditional Types</a></li>
+          <li><a href="#ts-type-guards">Type Guards</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>6. TYPESCRIPT MET REACT</h4>
+        <ul>
+          <li><a href="#ts-react-setup">React + TypeScript Setup</a></li>
+          <li><a href="#ts-react-components">Typed Components</a></li>
+          <li><a href="#ts-react-hooks">Typed Hooks</a></li>
+          <li><a href="#ts-react-props">Component Props</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>7. TYPESCRIPT MET NODE</h4>
+        <ul>
+          <li><a href="#ts-node-setup">Node.js + TypeScript</a></li>
+          <li><a href="#ts-node-express">Express met Types</a></li>
+          <li><a href="#ts-node-modules">Module System</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>8. BEST PRACTICES</h4>
+        <ul>
+          <li><a href="#ts-best-practices">TypeScript Best Practices</a></li>
+          <li><a href="#ts-migration">JavaScript naar TypeScript</a></li>
+          <li><a href="#ts-debugging">TypeScript Debugging</a></li>
+          <li><a href="#ts-performance">Performance Optimalisatie</a></li>
+        </ul>
+      </div>
+
+    </aside>
+
+    <main class="main-content">
+      <div class="container">
+        <h1>TypeScript Masterclass (Complete Beginners Editie)</h1>
+        <p>Leer hoe je schaalbare en stabiele applicaties bouwt met de kracht van types. Van 0% kennis naar 100% TypeScript meesterschap!</p>
+        
+        <div class="progress-indicator">
+          <h3>🎯 Leerdoelen voor deze module:</h3>
+          <ul>
+            <li>✅ TypeScript fundamentals en voordelen begrijpen</li>
+            <li>✅ Types, interfaces en generics gebruiken</li>
+            <li>✅ TypeScript met React en Node.js integreren</li>
+            <li>✅ Type-safe code schrijven en onderhouden</li>
+            <li>✅ Geavanceerde TypeScript patterns</li>
+            <li>✅ Productieve development workflow</li>
+          </ul>
+        </div>
+
+        <div id="ts-intro" class="lesson">
+
+      <h2>TypeScript: JavaScript met een veiligheidsgordel</h2>
+      <p>TypeScript is een "super-set" van JavaScript. Dat betekent dat alles wat JavaScript kan, TypeScript ook kan, maar dan met iets extra's: <strong>Types</strong>.</p>
+      
+      <div class="analogy">
+        <h4>De GPS Analogie</h4>
+        <p>Stel je JavaScript voor als rijden zonder GPS. Je kunt prima je bestemming bereiken, maar soms rijd je de verkeerde kant op of raak je verdwaald. <strong>TypeScript</strong> is als een GPS die je constant waarschuwt: "Links afslaan", "Snelheid verlagen", "Je bent aan het verkeerde adres". De GPS bestuurt je auto niet, maar helpt je wel om veiliger en sneller op je bestemming te komen!</p>
+      </div>
+
+      <h3>🎯 Waarom TypeScript?</h3>
+      
+      <h4>1. Catch Bugs Before They Happen</h4>
+      <p>TypeScript vangt fouten op tijdens het schrijven van code, niet wanneer de app al live is!</p>
+      
+      <h4>2. Better IDE Support</h4>
+      <p>Met types krijgt je code editor superpowers: auto-completion, refactoring, en intelligente suggesties.</p>
+      
+      <h4>3. Self-Documenting Code</h4>
+      <p>Types werken als live documentatie. Je kunt direct zien wat een functie verwacht en teruggeeft.</p>
+      
+      <h4>4. Team Collaboration</h4>
+      <p>Grote teams kunnen veilig samenwerken zonder elkaars code te breken.</p>
+
+      <h3>🔧 Probleem Oplossen: JavaScript vs TypeScript</h3>
+      
+      <h4>Probleem 1: Runtime Errors</h4>
+      <div class="code-block">
+// ❌ JavaScript - Fouten ontdek je pas in de browser
+function calculateTotal(items, tax) {
+  let total = 0;
+  for (let item of items) {
+    total += item.price * item.quantity;
+  }
+  return total * (1 + tax);
+}
+
+// Dit werkt prima...
+const result1 = calculateTotal([
+  { price: 10, quantity: 2 },
+  { price: 5, quantity: 3 }
+], 0.21);
+
+// Maar wat als dit gebeurt?
+const result2 = calculateTotal("not an array", "not a number");
+// 💥 KABOOM! Runtime error!
+
+// Of nog erger...
+const result3 = calculateTotal([
+  { price: 10, quantity: 2 },
+  { price: "invalid", quantity: "three" } // Foute data!
+], 0.21);
+// 💥 NaN resultaat, maar geen error!
+      </div>
+      
+      <div class="code-block">
+// ✅ TypeScript - Fouten direct zichtbaar
+interface CartItem {
+  price: number;
+  quantity: number;
+}
+
+function calculateTotal(items: CartItem[], tax: number): number {
+  let total = 0;
+  for (let item of items) {
+    total += item.price * item.quantity;
+  }
+  return total * (1 + tax);
+}
+
+// ✅ Werkt prima
+const result1 = calculateTotal([
+  { price: 10, quantity: 2 },
+  { price: 5, quantity: 3 }
+], 0.21);
+
+// ❌ TypeScript error tijdens het schrijven!
+// Argument of type 'string' is not assignable to parameter of type 'CartItem[]'
+const result2 = calculateTotal("not an array", "not a number");
+
+// ❌ TypeScript error tijdens het schrijven!
+// Type 'string' is not assignable to type 'number'
+const result3 = calculateTotal([
+  { price: 10, quantity: 2 },
+  { price: "invalid", quantity: "three" }
+], 0.21);
+      </div>
+
+      <h4>Probleem 2: Function Signatures</h4>
+      <div class="code-block">
+// ❌ JavaScript - Wat doet deze functie?
+function process(data, options) {
+  // ... 50 lines of complex logic
+  return result;
+}
+
+// Hoe gebruik ik deze functie?
+// Wat moet 'data' zijn?
+// Wat voor 'options'?
+// Wat geeft het terug?
+// Geen idee! Moet de broncode lezen...
+      </div>
+      
+      <div class="code-block">
+// ✅ TypeScript - Direct zichtbaar!
+interface UserData {
+  id: string;
+  name: string;
+  email: string;
+}
+
+interface ProcessOptions {
+  validate: boolean;
+  timeout?: number;
+  retries?: number;
+}
+
+interface ProcessResult {
+  success: boolean;
+  data?: UserData[];
+  error?: string;
+  processingTime: number;
+}
+
+function process(data: UserData[], options: ProcessOptions): ProcessResult {
+  // ... 50 lines of complex logic
+  return result;
+}
+
+// ✅ IDE weet precies wat nodig is!
+// Auto-completion voor properties
+// Type checking voor arguments
+// Direct zichtbaar wat de functie doet!
+      </div>
+
+      <h3>🎮 Praktische Oefening: Type Safety in Action</h3>
+      <p>Laten we een simpele user management functie bouwen:</p>
+      
+      <div class="code-block">
+// JavaScript versie - Riskant!
+function createUser(userData) {
+  // Validatie?
+  if (!userData.name || !userData.email) {
+    throw new Error('Missing required fields');
+  }
+  
+  // Type checking?
+  if (typeof userData.age !== 'number') {
+    userData.age = 0;
+  }
+  
+  // Wat als er velden ontbreken?
+  const user = {
+    id: Math.random(),
+    name: userData.name,
+    email: userData.email,
+    age: userData.age,
+    createdAt: new Date()
+  };
+  
+  return user;
+}
+
+// TypeScript versie - Veilig en duidelijk!
+interface User {
+  id: number;
+  name: string;
+  email: string;
+  age: number;
+  createdAt: Date;
+}
+
+interface CreateUserData {
+  name: string;
+  email: string;
+  age?: number; // Optioneel veld
+}
+
+function createUser(userData: CreateUserData): User {
+  return {
+    id: Math.random(),
+    name: userData.name,
+    email: userData.email,
+    age: userData.age ?? 0, // Default waarde
+    createdAt: new Date()
+  };
+}
+
+// ✅ Type-safe usage!
+const user = createUser({
+  name: "John Doe",
+  email: "john@example.com"
+  // age is optioneel, TypeScript weet dit!
+});
+      </div>
+
+      <h3>📊 TypeScript in de Real World</h3>
+      <div class="important">
+        <h4>Bekende bedrijven die TypeScript gebruiken:</h4>
+        <ul>
+          <li><strong>Microsoft:</strong> De creators van TypeScript</li>
+          <li><strong>Google:</strong> Angular is volledig in TypeScript</li>
+          <li><strong>Slack:</strong> Voor hun desktop applicatie</li>
+          <li><strong>Asana:</strong> Voor hun project management tool</li>
+          <li><strong>Airbnb:</strong> Voor hun frontend development</li>
+          <li><strong>Uber:</strong> Voor hun internal tools</li>
+        </ul>
+      </div>
+
+      <h3>🚀 TypeScript Benefits</h3>
+      <div class="tip">
+        <h4>Directe voordelen:</h4>
+        <ul>
+          <li><strong>Fewer bugs:</strong> Vang 40% van de bugs voor ze gebeuren</li>
+          <li><strong>Better refactoring:</strong> Veilige code changes</li>
+          <li><strong>Team productivity:</strong> Sneller development</li>
+          <li><strong>Code quality:</strong> Consistente en leesbare code</li>
+          <li><strong>Documentation:</strong> Types als live docs</li>
+        </ul>
+      </div>
+
+      <h3>🧪 Test Je Kennis</h3>
+      <p>Probeer deze uitdagingen:</p>
+      <ol>
+        <li>Wat is het verschil tussen JavaScript en TypeScript?</li>
+        <li>Waarom zou je TypeScript gebruiken in een klein project?</li>
+        <li>Hoe voorkomt TypeScript runtime errors?</li>
+      </ol>
+
+      <h3>💡 Pro Tips voor Beginners</h3>
+      <ul>
+        <li><strong>Start strict</strong> - Gebruik strict mode in tsconfig.json</li>
+        <li><strong>Laat TypeScript helpen</strong> - Vertrouw op de compiler</li>
+        <li><strong>Wees specifiek</strong> - Gebruik geen 'any' tenzij nodig</li>
+        <li><strong>Gebruik interfaces</strong> - Voor object structuren</li>
+        <li><strong>Graduele adoptie</strong> - Begin met .ts files, geen grote migratie</li>
+      </ul>
+
+      <h3>🚀 Volgende Stap</h3>
+      <p>Nu je de basis begrijpt, leren we <strong>TypeScript installeren</strong> en je eerste project opzetten!</p>
+    
+        </div>      <div class="analogy">
+        <h4>De Gereedschapskist Analogie</h4>
+        <p>Denk aan een doos met gereedschap. In JavaScript mag je overal alles in stoppen (een hamer in het vakje voor schroeven). Dat geeft later problemen. In TypeScript heeft elk vakje een sticker: "Alleen hamers". Als je een schroevendraaier in het hamer-vakje stopt, geeft TypeScript direct een waarschuwing <em>voordat</em> je de doos zelfs maar gebruikt.</p>
+      </div>
+
+      <h3>Waarom TypeScript?</h3>
+      <ul>
+        <li><strong>Minder bugs:</strong> 15% van de fouten die developers maken worden al ontdekt door TypeScript terwijl ze typen.</li>
+        <li><strong>Betere documentatie:</strong> Je code vertelt zelf wat voor soort data een functie verwacht.</li>
+        <li><strong>Industrie standaard:</strong> Bijna alle grote bedrijven (Google, Microsoft, Facebook) gebruiken TypeScript.</li>
+      </ul>
+    
+        </div>
+
+        <div id="ts-install" class="lesson">
+
+      <h2>TS op je machine</h2>
+      <p>Je kunt TypeScript installeren via NPM (Node Package Manager).</p>
+      
+      <div class="code-block">
+# Installeer TypeScript globaal
+npm install -g typescript
+
+# Check de versie
+tsc -v
+      </div>
+
+      <p>Je schrijft je code in <code>.ts</code> bestanden. Voordat de browser het kan lezen, moet de "compiler" (tsc) het veranderen in gewoon JavaScript.</p>
+    
+        </div>
+
+        <div id="ts-types" class="lesson">
+
+      <h2>Stickers plakken op je data</h2>
+      <p>In TypeScript vertel je bij elke variabele wat voor soort data erin mag.</p>
+      
+      <div class="code-block">
+let naam: string = "Anisa";
+let leeftijd: number = 22;
+let isStudent: boolean = true;
+
+// Dit geeft een ERROR in TypeScript:
+naam = 25; // Error: Type 'number' is not assignable to type 'string'.
+      </div>
+    
+        </div>
+
+        <div id="ts-interfaces" class="lesson">
+
+      <h2>Contracten voor je Objecten</h2>
+      <p>Een <strong>Interface</strong> is als een contract. Je spreekt af hoe een object eruit moet zien.</p>
+      
+      <div class="code-block">
+interface Gebruiker {
+  id: number;
+  naam: string;
+  email: string;
+  isPremium?: boolean; // Het vraagteken betekent: dit hoeft niet verplicht
+}
+
+const nieuweGebruiker: Gebruiker = {
+  id: 1,
+  naam: "Kees",
+  email: "kees@mail.com"
+};
+      </div>
+    
+        </div>
+
+        <div id="ts-react" class="lesson">
+
+      <h2>Het droom-duo</h2>
+      <p>React en TypeScript zijn een ijzersterke combinatie. Vooral bij de "Props" van componenten is het super handig.</p>
+      
+      <div class="code-block">
+interface ButtonProps {
+  label: string;
+  onClick: () =&gt; void;
+}
+
+const MyButton: React.FC&lt;ButtonProps&gt; = ({ label, onClick }) =&gt; {
+  return &lt;button onClick={onClick}&gt;{label}&lt;/button&gt;;
+};
+      </div>
+    
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>JS Learn</h4>
+          <p>The premium platform for modern web development.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  
+  
+  <!-- i18next Translation -->
+  
+  
+  
+
+  <!-- i18next Translation -->
+  <script src="https://unpkg.com/i18next@21.6.10/dist/umd/i18next.min.js"></script>
+  <script src="js/i18n-init.js"></script>
+  <button id="lang-toggle" class="theme-toggle" style="margin-right: 10px;" onclick="toggleLanguage()">NL</button>
+</body>
+</html>

@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 29: Ecommerce Winkelwagen</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4ecca3;
+            --primary-bright: #10b981;
+            --primary-glow: rgba(78, 204, 163, 0.3);
+            
+            /* Dark Theme (Default) */
+            --bg: #0b0f1a;
+            --panel-bg: rgba(15, 23, 42, 0.9);
+            --border: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --surface: rgba(30, 41, 59, 0.5);
+            --code-bg: #0d1117;
+            --glass-blur: blur(40px);
+        }
+
+        body.light-theme {
+            --bg: #f0f4f8;
+            --panel-bg: rgba(255, 255, 255, 0.9);
+            --border: rgba(0, 0, 0, 0.08);
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --surface: rgba(255, 255, 255, 0.7);
+            --code-bg: #f8fafc;
+            --glass-blur: blur(10px);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: var(--bg);
+            background-image: 
+                radial-gradient(at 0% 0%, var(--primary-glow) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.05) 0, transparent 50%);
+            color: var(--text-main); 
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            transition: background 0.5s ease, color 0.5s ease;
+        }
+
+        /* Modern Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { 
+            background: rgba(128, 128, 128, 0.2); 
+            border-radius: 20px;
+            border: 2px solid transparent;
+            background-clip: content-box;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        .side-panel {
+            width: 450px;
+            background: var(--panel-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border-right: 1px solid var(--border);
+            height: 100%;
+            overflow-y: auto;
+            padding: 60px 40px;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            z-index: 100;
+            box-shadow: 20px 0 50px rgba(0,0,0,0.1);
+        }
+
+        .side-panel.collapsed {
+            transform: translateX(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .workspace {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+            overflow: auto;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .project-container {
+            background: var(--surface);
+            backdrop-filter: blur(20px);
+            border-radius: 48px;
+            padding: 60px;
+            width: 100%;
+            max-width: 1100px;
+            min-height: 400px;
+            box-shadow: 0 50px 100px -20px rgba(0,0,0,0.2), inset 0 0 0 1px rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            animation: containerEntrance 1s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: background 0.5s ease, border 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        @keyframes containerEntrance {
+            from { opacity: 0; transform: scale(0.95) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .toggle-btn {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            z-index: 200;
+            background: var(--surface);
+            backdrop-filter: blur(10px);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .side-panel h3 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        .side-panel h3::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 4px;
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .theme-btn {
+            position: fixed;
+            top: 30px;
+            left: 90px;
+            z-index: 200;
+            background: var(--surface);
+            backdrop-filter: blur(10px);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .toggle-btn:hover, .theme-btn:hover { 
+            background: var(--primary); 
+            color: #0f172a;
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 15px 30px var(--primary-glow);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.3s;
+        }
+        .back-link:hover { color: var(--primary); transform: translateX(-5px); }
+
+        h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 12px; letter-spacing: -1px; }
+        .project-meta { 
+            font-size: 0.75rem; 
+            color: var(--primary); 
+            font-weight: 800; 
+            text-transform: uppercase; 
+            margin-bottom: 24px; 
+            display: flex; 
+            align-items: center;
+            gap: 12px;
+            letter-spacing: 2px;
+        }
+        .project-meta::before { content: ''; width: 24px; height: 1px; background: var(--primary); }
+        
+        h2 { font-size: 1.25rem; margin: 32px 0 16px; display: flex; align-items: center; gap: 12px; color: var(--text-main); font-weight: 700; }
+        p { font-size: 1rem; line-height: 1.7; color: var(--text-muted); margin-bottom: 16px; }
+
+        .edu-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+        .edu-section:hover { transform: translateY(-3px); border-color: var(--primary); }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            padding: 16px 20px;
+            border-radius: 16px;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+        }
+        .checklist-item:hover { 
+            background: var(--nav-bg); 
+            border-color: var(--primary); 
+            transform: translateX(8px);
+        }
+        .checklist-item input {
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--primary);
+            border-radius: 6px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+            background: transparent;
+        }
+        .checklist-item input:checked { background: var(--primary); border-color: var(--primary); }
+        .checklist-item input:checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            color: #0f172a;
+            font-size: 14px;
+            font-weight: 900;
+        }
+        .checklist-item span, .side-panel li, .side-panel p, .side-panel span:not(.project-meta) { 
+            font-size: 0.95rem; 
+            color: var(--text-main) !important; 
+            font-weight: 500; 
+        }
+        .checklist-item.done { opacity: 0.5; filter: grayscale(1); }
+        .checklist-item.done span { text-decoration: line-through; }
+
+        pre {
+            background: var(--code-bg);
+            padding: 24px;
+            border-radius: 18px;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            margin: 20px 0;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.1);
+            transition: background 0.5s ease;
+        }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: #4ecca3; line-height: 1.6; }
+        /* Custom UI - SCOPED */
+        #project-app-container {
+            width: 100%;
+            height: 100%;
+        }
+        
+        
+        #project-app-container {
+            animation: projectFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            perspective: 1000px;
+        }
+        @keyframes projectFadeIn {
+            from { opacity: 0; transform: translateY(30px) rotateX(-5deg); filter: blur(10px); }
+            to { opacity: 1; transform: translateY(0) rotateX(0); filter: blur(0); }
+        }
+        #project-app-container h1, #project-app-container h2, #project-app-container .project-title {
+            background: linear-gradient(to bottom, #fff, #4ecca3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            margin-bottom: 28px;
+            letter-spacing: -1px;
+            filter: drop-shadow(0 0 15px rgba(78, 204, 163, 0.4));
+        }
+        #project-app-container button:not(.toggle-btn), 
+        #project-app-container .btn, 
+        #project-app-container .btn-primary,
+        #project-app-container .demo-btn {
+            background: linear-gradient(135deg, #4ecca3 0%, #10b981 100%);
+            color: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 16px 32px;
+            border-radius: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 10px 25px rgba(78, 204, 163, 0.4), inset 0 0 0 1px rgba(255,255,255,0.2);
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.85rem;
+            position: relative;
+            overflow: hidden;
+        }
+        #project-app-container button:not(.toggle-btn)::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+        #project-app-container button:not(.toggle-btn):hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(78, 204, 163, 0.6);
+            filter: brightness(1.2);
+        }
+        #project-app-container button:not(.toggle-btn):hover::after {
+            left: 100%;
+        }
+        #project-app-container button:active {
+            transform: translateY(0) scale(0.96);
+        }
+        #project-app-container input, #project-app-container textarea, #project-app-container select {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 16px 24px;
+            color: var(--text-main);
+            outline: none;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            backdrop-filter: blur(10px);
+        }
+        #project-app-container input:focus {
+            border-color: #4ecca3;
+            background: rgba(15, 23, 42, 0.8);
+            box-shadow: 0 0 0 4px rgba(78, 204, 163, 0.2);
+        }
+        /* Scoped Container Styling */
+        #project-app-container * {
+            transition: background 0.5s ease, color 0.5s ease, border 0.5s ease;
+        }
+
+        #project-app-container .project-area, 
+        #project-app-container .quiz-container, 
+        #project-app-container .tracker-container,
+        #project-app-container .app,
+        #project-app-container .container,
+        #project-app-container .board,
+        #project-app-container .column,
+        #project-app-container .task-column,
+        #project-app-container .kanban-column {
+            background: var(--surface) !important;
+            backdrop-filter: var(--glass-blur) !important;
+            border: 1px solid var(--border) !important;
+            border-radius: 40px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: auto;
+            min-width: 400px;
+            max-width: 1000px;
+        }
+        
+        #project-app-container [class*="card"], #project-app-container [class*="item"] {
+            background: var(--surface) !important;
+            color: var(--text-main) !important;
+            border: 1px solid var(--border) !important;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05) !important;
+        }
+
+        #project-app-container h1, #project-app-container h2, #project-app-container h3, #project-app-container h4 {
+            color: var(--text-main) !important;
+            background: none !important;
+            -webkit-text-fill-color: initial !important;
+            filter: none !important;
+        }
+        
+        #project-app-container .column, #project-app-container .task-column {
+            padding: 20px;
+            border-radius: 24px;
+            min-width: 280px;
+            margin: 10px;
+        }
+    #project-app-container :root{
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --secondary: #ec4899;
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --card-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+
+            --store-bg: rgba(15, 23, 42, 0.6);
+            --product-bg: rgba(30, 41, 59, 0.8);
+            --cart-bg: rgba(30, 41, 59, 0.9);
+        }
+
+#project-app-container *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+#project-app-container{
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: transparent; /* Scoped */ background-old: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+
+#project-app-container .container{
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 3rem;
+            max-width: 1000px;
+            width: 100%;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+#project-app-container .container::before{
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.05) 0%, transparent 60%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+#project-app-container header{
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+#project-app-container h1{
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #fff, #cbd5e1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.025em;
+        }
+
+#project-app-container .level{
+            display: inline-flex;
+            align-items: center;
+            padding: 0.4rem 1rem;
+            background: rgba(99, 102, 241, 0.1);
+            color: #818cf8;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1.5rem;
+        }
+
+#project-app-container .description{
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+
+#project-app-container .explanation,
+#project-app-container .concepts,
+#project-app-container .step-by-step,
+#project-app-container .instructions,
+#project-app-container .tips{
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 2rem;
+            border-radius: 18px;
+            margin-bottom: 2rem;
+        }
+
+#project-app-container h3{
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-main);
+        }
+
+#project-app-container h4{
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #e2e8f0;
+        }
+
+#project-app-container ul{
+            margin-left: 1.5rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+
+#project-app-container p{
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+#project-app-container .step{
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+#project-app-container .code-example{
+            background: #0f172a;
+            border: 1px solid var(--glass-border);
+            padding: 1.5rem;
+            border-radius: 14px;
+            margin: 1.5rem 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            color: #e2e8f0;
+            overflow-x: auto;
+        }
+
+#project-app-container .code-example .keyword{
+            color: #c678dd;
+        }
+
+#project-app-container .code-example .string{
+            color: #98c379;
+        }
+
+#project-app-container .code-example .function{
+            color: #61afef;
+        }
+
+#project-app-container .code-example .comment{
+            color: #5c6370;
+            font-style: italic;
+        }
+
+#project-app-container .expand-btn{
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 1rem;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+#project-app-container .expand-btn:hover{
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
+        }
+
+#project-app-container .expandable{
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+        }
+
+#project-app-container .expandable.show{
+            max-height: 2000px;
+            transition: max-height 0.8s ease-in;
+        }
+
+#project-app-container .back-link{
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+#project-app-container .back-link:hover{
+            color: var(--primary);
+        }
+
+
+#project-app-container .project-area{
+            background: var(--store-bg);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 30px;
+            border: 1px solid var(--glass-border);
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.2);
+        }
+
+@media(max-width: 768px){
+#project-app-container .project-area{
+                flex-direction: column;
+            }
+        }
+
+#project-app-container .products-section{
+            flex: 2;
+        }
+
+#project-app-container .cart-section{
+            flex: 1;
+            background: var(--cart-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 2px dashed rgba(99, 102, 241, 0.3);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+#project-app-container .cart-section.drag-over{
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.15);
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.2);
+        }
+
+#project-app-container .products-grid{
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+#project-app-container .product-card{
+            background: var(--product-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            cursor: grab;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+#project-app-container .product-card:hover{
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+
+#project-app-container .product-card:active{
+            cursor: grabbing;
+            transform: scale(0.95);
+        }
+
+#project-app-container .product-img{
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            display: block;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+        }
+
+#project-app-container .product-title{
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+#project-app-container .product-price{
+            font-weight: 700;
+            color: #38bdf8;
+            margin-bottom: 15px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.2rem;
+        }
+
+#project-app-container .add-to-cart-btn{
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+#project-app-container .add-to-cart-btn:hover{
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+#project-app-container .cart-header{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+
+#project-app-container .cart-header h3{
+            font-size: 1.25rem;
+            margin: 0;
+            color: var(--text-main);
+        }
+
+#project-app-container .cart-count{
+            background: var(--primary);
+            color: white;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4);
+        }
+
+#project-app-container .cart-items{
+            flex: 1;
+            min-height: 200px;
+            max-height: 350px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            padding-right: 5px;
+        }
+
+#project-app-container .cart-items::-webkit-scrollbar{
+            width: 6px;
+        }
+
+#project-app-container .cart-items::-webkit-scrollbar-thumb{
+            background: var(--glass-border);
+            border-radius: 4px;
+        }
+
+#project-app-container .cart-item{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border-left: 4px solid var(--primary);
+            transition: transform 0.2s;
+        }
+
+#project-app-container .cart-item:hover{
+            transform: translateX(4px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+#project-app-container .cart-item-info{
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+#project-app-container .cart-item-title{
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+#project-app-container .cart-item-price{
+            font-size: 0.85rem;
+            color: #38bdf8;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+#project-app-container .del-btn{
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+#project-app-container .del-btn:hover{
+            background: #ef4444;
+            color: white;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+
+#project-app-container .cart-total{
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1.25rem;
+            border-top: 1px solid var(--glass-border);
+            padding-top: 15px;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+#project-app-container #totalPrice{
+            color: #38bdf8;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+#project-app-container .checkout-btn{
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            font-weight: 700;
+            font-size: 1.05rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+#project-app-container .checkout-btn:hover{
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+
+#project-app-container .empty-cart-msg{
+            text-align: center;
+            color: var(--text-muted);
+            padding: 40px 0;
+            font-style: italic;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+#project-app-container .empty-cart-msg i{
+            font-size: 3rem;
+            opacity: 0.2;
+        }
+    </style>
+</head>
+<body>
+    <button class="toggle-btn" onclick="togglePanel()" title="Instructies verbergen/tonen">📖</button>
+    <button class="theme-btn" id="themeToggle" onclick="toggleTheme()" title="Switch Light/Dark Mode">🌙</button>
+    
+    <aside class="side-panel" id="sidePanel">
+        <a href="../../oefenen.html" class="back-link">← Terug naar galerij</a>
+        <span class="project-meta">Project 29 • Master</span>
+        <h1>Ecommerce Winkelwagen</h1>
+        
+        <div class="edu-section">
+            <h2>🎯 Leerdoelen</h2>
+            <div class="extracted-theory"><ul>
+                <li>Complexe Object-Arrays muteren (items toevoegen, aantallen verhogen of items verwijderen).</li>
+                <li>Het dynamisch renderen van een winkelwagen-interface en de achterliggende logica.</li>
+                <li>Wiskundige berekeningen toepassen voor totalen en BTW in JavaScript.</li>
+            </ul></div>
+        </div>
+
+        <div class="edu-section">
+            <h2>📝 Takenlijst</h2>
+            <ul class="checklist" id="checklist">
+                 <li class="checklist-item"><input type="checkbox"><span>Bouw de functionaliteit volgens de code.</span></li>
+            </ul>
+        </div>
+
+        <div class="edu-section" style="margin-bottom: 0;">
+            <h2>💻 Oplossing</h2>
+            <pre><code>const products = [
+            { id: 1, name: 'Draadloze Koptelefoon', price: 89.99, img: '🎧' },
+            { id: 2, name: 'Slimme Horloge', price: 199.50, img: '⌚' },
+            { id: 3, name: 'Mechanisch Toetsenbord', price: 125.00, img: '⌨️' },
+            { id: 4, name: 'Gaming Muis', price: 59.90, img: '🖱️' }
+        ];
+
+        let cart = [];
+
+        const productsContainer = document.getElementById('products');
+        const cartItemsContainer = document.getElementById('cartItems');
+        const cartCount = document.getElementById('cartCount');
+        const totalPrice = document.getElementById('totalPrice');
+        const cartSection = document.getElementById('cartSection');
+
+        function renderProducts() {
+            products.forEach(product =&gt; {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.draggable = true;
+
+                // Drag and Drop Events
+                card.addEventListener('dragstart', (e) =&gt; {
+                    e.dataTransfer.setData('text/plain', product.id);
+                    card.style.opacity = '0.5';
+                });
+                card.addEventListener('dragend', () =&gt; {
+                    card.style.opacity = '1';
+                });
+
+                card.innerHTML = `
+                    &lt;div class="product-img"&gt;${product.img}&lt;/div&gt;
+                    &lt;div class="product-title"&gt;${product.name}&lt;/div&gt;
+                    &lt;div class="product-price"&gt;€${product.price.toFixed(2)}&lt;/div&gt;
+                    &lt;button class="add-to-cart-btn" onclick="addToCart(${product.id})"&gt;&lt;i class="fas fa-plus"&gt;&lt;/i&gt; Toevoegen&lt;/button&gt;
+                `;
+                productsContainer.appendChild(card);
+            });
+        }
+
+        // Cart Drop Zone Events
+        cartSection.addEventListener('dragover', (e) =&gt; {
+            e.preventDefault();
+            cartSection.classList.add('drag-over');
+        });
+
+        cartSection.addEventListener('dragleave', () =&gt; {
+            cartSection.classList.remove('drag-over');
+        });
+
+        cartSection.addEventListener('drop', (e) =&gt; {
+            e.preventDefault();
+            cartSection.classList.remove('drag-over');
+            const id = e.dataTransfer.getData('text/plain');
+            if (id) addToCart(parseInt(id));
+        });
+
+        function addToCart(id) {
+            const product = products.find(p =&gt; p.id === id);
+
+            // Controleer of product al in cart zit, we gaan niet stacken in deze simpele demo, gewoon toevoegen per lijn
+            cart.push({
+                cartId: Math.random(), // Unieke ID voor item in wagen
+                ...product
+            });
+
+            updateCart();
+        }
+
+        function removeFromCart(cartId) {
+            cart = cart.filter(item =&gt; item.cartId !== cartId);
+            updateCart();
+        }
+
+        function updateCart() {
+            cartItemsContainer.innerHTML = '';
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '&lt;div class="empty-cart-msg"&gt;&lt;i class="fas fa-box-open"&gt;&lt;/i&gt;&lt;span&gt;Sleep items hierheen&lt;br&gt;of klik toevoegen.&lt;/span&gt;&lt;/div&gt;';
+            } else {
+                cart.forEach(item =&gt; {
+                    const el = document.createElement('div');
+                    el.className = 'cart-item';
+                    el.innerHTML = `
+                        &lt;div class="cart-item-info"&gt;
+                            &lt;span class="cart-item-title"&gt;${item.img} ${item.name}&lt;/span&gt;
+                            &lt;span class="cart-item-price"&gt;€${item.price.toFixed(2)}&lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;button class="del-btn" onclick="removeFromCart(${item.cartId})"&gt;&lt;i class="fas fa-trash"&gt;&lt;/i&gt;&lt;/button&gt;
+                    `;
+                    cartItemsContainer.appendChild(el);
+                });
+            }
+
+            // Update totale getallen
+            cartCount.innerText = cart.length;
+            const total = cart.reduce((acc, item) =&gt; acc + item.price, 0);
+            totalPrice.innerText = `€${total.toFixed(2)}`;
+        }
+
+        // Initialize
+        renderProducts();
+        updateCart();
+
+        // Functie voor uitbreidingen toggle</code></pre>
+        </div>
+    </aside>
+
+    <main class="workspace" id="workspace">
+        <div class="project-container">
+            <div id="project-app-container">
+                <div class="project-area">
+            <div class="products-section">
+                <h3 style="margin-bottom: 15px; color: var(--text-main);"><i class="fas fa-store"></i> Producten</h3>
+                <div class="products-grid" id="products">
+                    <!-- Products injected -->
+                </div>
+            </div>
+
+            <div class="cart-section" id="cartSection">
+                <div class="cart-header">
+                    <h3><i class="fas fa-shopping-cart"></i> Winkelwagen</h3>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+
+                <div class="cart-items" id="cartItems">
+                    <!-- Items injected -->
+                </div>
+
+                <div class="cart-total">
+                    <span>Totaal:</span>
+                    <span id="totalPrice">€0.00</span>
+                </div>
+
+                <button class="checkout-btn" onclick="alert('Demo voltooid! (Geen echte aankoop)')"><i
+                        class="fas fa-credit-card"></i> Afrekenen</button>
+            </div>
+        </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function togglePanel() {
+            const panel = document.getElementById('sidePanel');
+            panel.classList.toggle('collapsed');
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.getElementById('themeToggle');
+            const isLight = body.classList.toggle('light-theme');
+            btn.textContent = isLight ? '☀️' : '🌙';
+            localStorage.setItem('js-learn-theme', isLight ? 'light' : 'dark');
+        }
+
+        // Apply theme on load
+        (function() {
+            const savedTheme = localStorage.getItem('js-learn-theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-theme');
+                document.getElementById('themeToggle').textContent = '☀️';
+            }
+        })();
+
+        document.querySelectorAll('.checklist-item').forEach(item => {
+            const cb = item.querySelector('input');
+            item.addEventListener('click', (e) => {
+                if(e.target !== cb) cb.checked = !cb.checked;
+                item.classList.toggle('done', cb.checked);
+            });
+        });
+
+        (function() {
+            const products = [
+            { id: 1, name: 'Draadloze Koptelefoon', price: 89.99, img: '🎧' },
+            { id: 2, name: 'Slimme Horloge', price: 199.50, img: '⌚' },
+            { id: 3, name: 'Mechanisch Toetsenbord', price: 125.00, img: '⌨️' },
+            { id: 4, name: 'Gaming Muis', price: 59.90, img: '🖱️' }
+        ];
+
+        let cart = [];
+
+        const productsContainer = document.getElementById('products');
+        const cartItemsContainer = document.getElementById('cartItems');
+        const cartCount = document.getElementById('cartCount');
+        const totalPrice = document.getElementById('totalPrice');
+        const cartSection = document.getElementById('cartSection');
+
+        function renderProducts() {
+            products.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.draggable = true;
+
+                // Drag and Drop Events
+                card.addEventListener('dragstart', (e) => {
+                    e.dataTransfer.setData('text/plain', product.id);
+                    card.style.opacity = '0.5';
+                });
+                card.addEventListener('dragend', () => {
+                    card.style.opacity = '1';
+                });
+
+                card.innerHTML = `
+                    <div class="product-img">${product.img}</div>
+                    <div class="product-title">${product.name}</div>
+                    <div class="product-price">€${product.price.toFixed(2)}</div>
+                    <button class="add-to-cart-btn" onclick="addToCart(${product.id})"><i class="fas fa-plus"></i> Toevoegen</button>
+                `;
+                productsContainer.appendChild(card);
+            });
+        }
+
+        // Cart Drop Zone Events
+        cartSection.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            cartSection.classList.add('drag-over');
+        });
+
+        cartSection.addEventListener('dragleave', () => {
+            cartSection.classList.remove('drag-over');
+        });
+
+        cartSection.addEventListener('drop', (e) => {
+            e.preventDefault();
+            cartSection.classList.remove('drag-over');
+            const id = e.dataTransfer.getData('text/plain');
+            if (id) addToCart(parseInt(id));
+        });
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+
+            // Controleer of product al in cart zit, we gaan niet stacken in deze simpele demo, gewoon toevoegen per lijn
+            cart.push({
+                cartId: Math.random(), // Unieke ID voor item in wagen
+                ...product
+            });
+
+            updateCart();
+        }
+
+        function removeFromCart(cartId) {
+            cart = cart.filter(item => item.cartId !== cartId);
+            updateCart();
+        }
+
+        function updateCart() {
+            cartItemsContainer.innerHTML = '';
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<div class="empty-cart-msg"><i class="fas fa-box-open"></i><span>Sleep items hierheen<br>of klik toevoegen.</span></div>';
+            } else {
+                cart.forEach(item => {
+                    const el = document.createElement('div');
+                    el.className = 'cart-item';
+                    el.innerHTML = `
+                        <div class="cart-item-info">
+                            <span class="cart-item-title">${item.img} ${item.name}</span>
+                            <span class="cart-item-price">€${item.price.toFixed(2)}</span>
+                        </div>
+                        <button class="del-btn" onclick="removeFromCart(${item.cartId})"><i class="fas fa-trash"></i></button>
+                    `;
+                    cartItemsContainer.appendChild(el);
+                });
+            }
+
+            // Update totale getallen
+            cartCount.innerText = cart.length;
+            const total = cart.reduce((acc, item) => acc + item.price, 0);
+            totalPrice.innerText = `€${total.toFixed(2)}`;
+        }
+
+        // Initialize
+        renderProducts();
+        updateCart();
+
+        // Functie voor uitbreidingen toggle
+        })();
+    </script>
+</body>
+</html>

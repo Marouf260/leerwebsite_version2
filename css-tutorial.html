@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Tutorial - JavaScript & Web Development</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+  
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo"><span data-i18n="nav.home">JS Learn</span></a>
+      <button class="mobile-menu-toggle">☰</button>
+      <ul class="nav-menu">
+        <li><a href="index.html"><span data-i18n="nav.home">Home</span></a></li>
+        <li><a href="html-tutorial.html"><span data-i18n="nav.html">HTML</span></a></li>
+        <li><a href="css-tutorial.html" class="active"><span data-i18n="nav.css">CSS</span></a></li>
+        <li><a href="js-tutorials.html"><span data-i18n="nav.js">JS</span></a></li>
+        <li><a href="react-tutorials.html"><span data-i18n="nav.react">React</span></a></li>
+        <li><a href="nodejs-tutorials.html"><span data-i18n="nav.node">Node</span></a></li>
+        <li class="dropdown">
+          <a href="#"><span data-i18n="nav.more">Meer</span> ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="apis-json.html">JSON/APIs</a></li>
+            <li><a href="git-tutorial.html">Git & GitHub</a></li>
+            <li><a href="typescript-tutorial.html">TypeScript</a></li>
+            <li><a href="nextjs-tutorial.html">Next.js</a></li>
+            <li><a href="databases.html">Databases</a></li>
+            <li><a href="web-security.html">Web Security</a></li>
+            <li><a href="deployment.html">Deployment</a></li>
+            <li><a href="performance.html">Performance</a></li>
+            <li><a href="testing.html">Testing</a></li>
+            <li><a href="realtime-apps.html">Real-time</a></li>
+            <li><a href="ai-web-dev.html">AI Web Dev</a></li>
+            <li><a href="advanced-concepts.html">Advanced JS</a></li>
+          </ul>
+        </li>
+        <li><a href="projects.html"><span data-i18n="nav.projects">Projects</span></a></li>
+        <li><a href="challenges.html"><span data-i18n="nav.challenges">Challenges</span></a></li>
+        <li><a href="interview.html"><span data-i18n="nav.interview">Interview</span></a></li>
+      </ul>
+      <button class="theme-toggle" aria-label="Toggle theme">🌗</button>
+    </div>
+  </nav>
+
+
+  <div class="main-layout">
+    <aside class="sidebar">
+      <h3>CSS Tutorial</h3>
+      <div class="sidebar-section">
+        <h4>CSS Basis</h4>
+        <ul>
+          <li><a href="#css-intro">Introductie tot CSS</a></li>
+          <li><a href="#external-css">CSS koppelen (De beste manier)</a></li>
+          <li><a href="#css-syntax">CSS syntax en structuur</a></li>
+          <li><a href="#colors-backgrounds">Kleuren en Achtergronden</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>CSS Selectors</h4>
+        <ul>
+          <li><a href="#class-selector">De Class Selector (.)</a></li>
+          <li><a href="#id-selector">De ID Selector (#)</a></li>
+          <li><a href="#pseudo-selectors">Pseudo Selectors (:hover, :active)</a></li>
+          <li><a href="#combinators">Combinators (descendant, child)</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>Typografie</h4>
+        <ul>
+          <li><a href="#text-styling">Tekst styling (font, size)</a></li>
+          <li><a href="#google-fonts">Google Fonts gebruiken</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>CSS Layout</h4>
+        <ul>
+          <li><a href="#box-model">Het Box Model (Essentieel!)</a></li>
+          <li><a href="#positioning">Positionering (relative, absolute)</a></li>
+          <li><a href="#flexbox-basis">Flexbox: Elementen uitlijnen</a></li>
+          <li><a href="#grid-basis">CSS Grid: 2D layouts</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>Responsive Design</h4>
+        <ul>
+          <li><a href="#media-queries">Media Queries: Mobielvriendelijk</a></li>
+          <li><a href="#viewport">Viewport meta tag</a></li>
+          <li><a href="#responsive-units">Responsive units (rem, vh, vw)</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>CSS Effecten</h4>
+        <ul>
+          <li><a href="#hover-effecten">Hover & Interactie</a></li>
+          <li><a href="#transitions">Transities: Soepele animaties</a></li>
+          <li><a href="#transforms">Transforms: Draaien en schalen</a></li>
+          <li><a href="#animations">Keyframe Animaties</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>Advanced CSS</h4>
+        <ul>
+          <li><a href="#css-variables">CSS Variables</a></li>
+          <li><a href="#specificity">Specificity: Wanneer CSS wint</a></li>
+          <li><a href="#css-best-practices">Best Practices</a></li>
+        </ul>
+      </div>
+
+    </aside>
+
+    <main class="main-content">
+      <div class="container">
+        <h1>CSS Master Course (Complete Beginners Editie)</h1>
+        <p>Leer hoe je saaie HTML pagina's omtovert tot adembenemende websites. Van basis styling tot geavanceerde Flexbox en responsive design. Van 0% naar 100% CSS meesterschap!</p>
+        
+        <div class="progress-indicator">
+          <h3>🎯 Leerdoelen voor deze module:</h3>
+          <ul>
+            <li>✅ CSS syntax en basis concepten begrijpen</li>
+            <li>✅ Professionele layouts maken met Flexbox en Grid</li>
+            <li>✅ Responsive websites bouwen voor alle schermgroottes</li>
+            <li>✅ Animaties en interacties toevoegen</li>
+            <li>✅ Modern CSS schrijven met best practices</li>
+          </ul>
+        </div>
+
+        <div id="css-intro" class="lesson">
+
+      <h2>Introductie tot CSS</h2>
+      <p>CSS (Cascading Style Sheets) is de taal die we gebruiken om een webpagina vorm te geven. Als HTML het skelet is, dan is CSS de kleding, de verf, en het interieurontwerp.</p>
+      
+      <div class="analogy">
+        <h4>Analogie: Het Kleuren van een Kleurplaat</h4>
+        <p>Stel je voor dat HTML een zwart-wit kleurplaat is. De lijnen staan er al (de structuur), maar er is geen kleur. CSS is de set met kleurpotloden en stiften. Met CSS beslis je: "Deze lijn moet dik en blauw worden" of "Dit vlak moet een verloop van geel naar oranje krijgen".</p>
+      </div>
+
+      <div class="tip">
+        <p><strong>Wist je dat?</strong> CSS controleert kleuren, lettertypes, marges, lijnen, achtergrondafbeeldingen en zelfs animaties op de webpagina.</p>
+      </div>
+    
+        </div>
+
+        <div id="external-css" class="lesson">
+
+      <h2>External CSS: De Professionele Standaard</h2>
+      <p>Hoewel je CSS direct in HTML kunt schrijven, doet een echte developer dat bijna nooit. We gebruiken een apart <code>.css</code> bestand.</p>
+
+      <h3>Waarom een apart bestand?</h3>
+      <ol>
+        <li><strong>Overzicht:</strong> Je HTML blijft schoon en leesbaar.</li>
+        <li><strong>Herbruikbaarheid:</strong> Je kunt één CSS-bestand gebruiken voor 10, 100 of zelfs 1000 verschillende HTML-pagina's. Verander je de kleur in dat ene bestand? Dan verandert het overal!</li>
+        <li><strong>Caching:</strong> Browsers onthouden het CSS-bestand, waardoor je website sneller laadt voor terugkerende bezoekers.</li>
+      </ol>
+
+      <div class="code-block">
+&lt;!-- Dit zet je in de &lt;head&gt; van je HTML --&gt;
+&lt;link rel="stylesheet" href="style.css"&gt;
+      </div>
+    
+        </div>
+
+        <div id="class-selector" class="lesson">
+
+      <h2>Elementen gericht selecteren</h2>
+      <p>De Class Selector is je beste vriend. Hiermee geef je een specifieke groep elementen een naam in HTML, zodat je ze in CSS kunt stylen.</p>
+      
+      <h3>Hoe werkt het?</h3>
+      <div class="code-block">
+/* HTML */
+&lt;button class="felle-knop"&gt;Klik op mij!&lt;/button&gt;
+
+/* CSS */
+.felle-knop {
+  background-color: #ffde00;
+  border-radius: 50px;
+  padding: 10px 20px;
+}
+      </div>
+
+      <div class="important">
+        <p><strong>Let op:</strong> In CSS begin je een class ALTIJD met een punt (.). In HTML schrijf je die punt NIET bij het id- of class-attribuut.</p>
+      </div>
+    
+        </div>
+
+        <div id="box-model" class="lesson">
+
+      <h2>Alles is een doos</h2>
+      <p>Dit is het allerbelangrijkste concept van CSS. De browser ziet ELK element op je pagina (of het nu een tekst, plaatje of knop is) als een rechthoekige doos.</p>
+      
+      <div class="analogy">
+        <h4>De Cadeau-analogie</h4>
+        <p>Denk aan een cadeau dat je verstuurt via de post:</p>
+        <ul>
+          <li><strong>Content:</strong> De iPhone in de doos (het eigenlijke element).</li>
+          <li><strong>Padding:</strong> Het bubbeltjesplastic <em>om</em> de iPhone heen (binnenin de doos).</li>
+          <li><strong>Border:</strong> De kartonnen doos zelf (de rand).</li>
+          <li><strong>Margin:</strong> De afstand tussen jouw doos en de andere pakketjes in de vrachtwagen (buiten de doos).</li>
+        </ul>
+      </div>
+
+      <div class="code-block">
+.doos {
+  width: 300px;
+  padding: 20px;
+  border: 5px solid black;
+  margin: 50px;
+}
+      </div>
+    
+        </div>
+
+        <div id="flexbox-basis" class="lesson">
+
+      <h2>Nooit meer worstelen met layouts</h2>
+      <p>Vroeger was het ontzettend lastig om drie blokken netjes naast elkaar te krijgen. Met <strong>Flexbox</strong> is dat een fluitje van een cent.</p>
+      
+      <h3>De basisstappen:</h3>
+      <ol>
+        <li>Maak een container (bijv. een <code>&lt;div&gt;</code>) om je elementen heen.</li>
+        <li>Geef deze container <code>display: flex;</code>.</li>
+        <li>Klaar! Je elementen staan nu direct naast elkaar.</li>
+      </ol>
+
+      <div class="code-block">
+.container {
+  display: flex;
+  justify-content: space-between; /* Verdeel de ruimte gelijkmatig */
+  align-items: center; /* Lijn alles verticaal in het midden uit */
+}
+      </div>
+
+      <div class="tip">
+        <p>Gebruik <code>gap: 20px;</code> om heel makkelijk ruimte <em>tussen</em> de items te maken zonder dat je met marges hoeft te rekenen.</p>
+      </div>
+    
+        </div>
+
+        <div id="media-queries" class="lesson">
+
+      <h2>Jouw site op elk scherm</h2>
+      <p>Een website die er op een laptop goed uitziet, kan op een telefoon onleesbaar zijn. We gebruiken <strong>Media Queries</strong> om de stijl aan te passen op basis van de schermgrootte.</p>
+
+      <div class="code-block">
+/* Standaard voor grote schermen */
+.container {
+  display: flex;
+}
+
+/* Voor schermen kleiner dan 600 pixels (telefoons) */
+@media (max-width: 600px) {
+  .container {
+    flex-direction: column; /* Zet de blokken onder elkaar */
+  }
+}
+      </div>
+
+      <div class="important">
+        <p>Tegenwoordig ontwerpen we vaak <strong>Mobile First</strong>. Dat betekent dat we de basis-CSS schrijven voor de telefoon, en media-queries gebruiken voor de grotere schermen.</p>
+      </div>
+    
+        </div>
+
+        <div id="hover-effecten" class="lesson">
+
+      <h2>Maak je site levendig</h2>
+      <p>Met de <code>:hover</code> selector kun je iets laten gebeuren als de gebruiker met de muis over een element gaat.</p>
+
+      <div class="code-block">
+.knop {
+  background-color: blue;
+  transition: 0.3s; /* Zorgt dat de kleur soepel verandert */
+}
+
+.knop:hover {
+  background-color: darkblue;
+  transform: scale(1.1); /* Laat de knop een klein beetje groeien */
+}
+      </div>
+      <p>Kleine details zoals hovers zorgen ervoor dat een website "premium" en professioneel aanvoelt.</p>
+    
+        </div>
+
+        <div id="css-syntax" class="lesson">
+
+      <h2>CSS Syntax: De Taal van Styling</h2>
+      <p>CSS heeft een simpele, logische structuur. Als je deze eenmaal begrijpt, kun je alles stylen!</p>
+
+      <h3>De Basisstructuur</h3>
+      <div class="code-block">
+selector {
+  property: value;
+  another-property: another-value;
+}
+      </div>
+
+      <div class="analogy">
+        <h4>Analogie: Een Recept</h4>
+        <p>Zie CSS als een kookrecept:</p>
+        <ul>
+          <li><strong>Selector</strong> = Welk gerecht je maakt (bijv. "pasta")</li>
+          <li><strong>Property</strong> = Welke ingrediënt je toevoegt (bijv. "zout")</li>
+          <li><strong>Value</strong> = Hoeveel van het ingrediënt (bijv. "1 theelepel")</li>
+        </ul>
+      </div>
+
+      <h3>Praktisch Voorbeeld</h3>
+      <div class="code-block">
+/* Selecteer alle h1 elementen */
+h1 {
+  color: blue;        /* Maak de tekst blauw */
+  font-size: 32px;    /* Maak de lettergrootte 32 pixels */
+  text-align: center; /* Centreer de tekst */
+}
+      </div>
+
+      <div class="tip">
+        <h4>Commentaar in CSS</h4>
+        <p>Gebruik <code>/* Dit is commentaar */</code> om uitleg in je code te schrijven. Dit wordt genegeerd door de browser maar helpt jou en andere developers!</p>
+      </div>
+    
+        </div>
+
+        <div id="colors-backgrounds" class="lesson">
+
+      <h2>Kleuren en Achtergronden: Visual Sfeer</h2>
+      <p>Kleuren bepalen de sfeer van je website. Goede kleurkeuzes maken je site professioneel en prettig om te gebruiken.</p>
+
+      <h3>Manieren om Kleuren te Definiëren</h3>
+      <div class="code-block">
+/* 1. Kleurnamen (eenvoudig) */
+color: red;
+background-color: lightblue;
+
+/* 2. HEX codes (meest gebruikt) */
+color: #FF5733;
+background-color: #F0F0F0;
+
+/* 3. RGB (rood, groen, blauw) */
+color: rgb(255, 87, 51);
+background-color: rgb(240, 240, 240);
+
+/* 4. RGBA (met transparantie) */
+background-color: rgba(255, 255, 255, 0.8); /* 80% ondoorzichtig wit */
+      </div>
+
+      <h3>Gradiënten: Moderne Achtergronden</h3>
+      <div class="code-block">
+/* Lineaire gradiënt (van boven naar beneden) */
+background: linear-gradient(to bottom, #667eea 0%, #764ba2 100%);
+
+/* Diagonale gradiënt */
+background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+
+/* Radiale gradiënt (cirkelvormig) */
+background: radial-gradient(circle, #ff6b6b, #4ecdc4);
+      </div>
+
+      <div class="tip">
+        <h4>Pro Tip: Kleurenkiezers</h4>
+        <p>Gebruik online tools zoals 'coolors.co' of 'Adobe Color' om professionele kleurenpaletten te maken. VS Code heeft ook een ingebouwde kleurenkiezer!</p>
+      </div>
+    
+        </div>
+
+        <div id="id-selector" class="lesson">
+
+      <h2>De ID Selector: Unieke Elementen</h2>
+      <p>Een ID is als een vingerafdruk - uniek per pagina. Gebruik IDs voor elementen die maar één keer voorkomen.</p>
+
+      <h3>ID vs Class: Wanneer wat gebruiken?</h3>
+      <ul>
+        <li><strong>ID (#)</strong>: Uniek per pagina (bijv. header, footer, main-content)</li>
+        <li><strong>Class (.)</strong>: Kan meerdere keren voorkomen (bijv. knop, kaart, alert)</li>
+      </ul>
+
+      <div class="code-block">
+/* HTML */
+&lt;header id="main-header"&gt;&lt;/header&gt;
+&lt;button class="btn-primary"&gt;Klik&lt;/button&gt;
+&lt;button class="btn-primary"&gt;Nog een knop&lt;/button&gt;
+
+/* CSS */
+#main-header {
+  background: navy;
+  height: 80px;
+}
+
+.btn-primary {
+  background: blue;
+  color: white;
+}
+      </div>
+
+      <div class="error-box">
+        <p><strong>Veelvoorkomende Fout:</strong> Dezelfde ID op meerdere elementen gebruiken! Dit mag niet en kan vreemde bugs veroorzaken.</p>
+      </div>
+    
+        </div>
+
+        <div id="pseudo-selectors" class="lesson">
+
+      <h2>Pseudo Selectors: Magische Toestanden</h2>
+      <p>Pseudo selectors laten je elementen stylen op basis van hun toestand of positie.</p>
+
+      <h3>De Belangrijkste Pseudo Selectors</h3>
+      <div class="code-block">
+/* Toestanden */
+a:hover { color: red; }      /* Muis erboven */
+a:active { color: blue; }    /* Klik moment */
+a:visited { color: purple; } /* Al bezocht */
+
+/* Form elementen */
+input:focus { border: 2px solid blue; }  /* Actief veld */
+input:required { background: #fff3cd; } /* Verplicht veld */
+
+/* Kinderen */
+li:first-child { font-weight: bold; }    /* Eerste kind */
+li:last-child { margin-bottom: 0; }      /* Laatste kind */
+li:nth-child(odd) { background: #f0f0f0; } /* Oneven getallen */
+      </div>
+
+      <h3>Structurale Pseudo Classes</h3>
+      <div class="code-block">
+/* Selecteer het 3e element */
+:nth-child(3) { }
+
+/* Selecteer elke 4e element */
+:nth-child(4n) { }
+
+/* Selecteer de laatste 2 elementen */
+:nth-last-child(-n+2) { }
+      </div>
+
+      <div class="tip">
+        <h4>Pro Tip</h4>
+        <p>Gebruik <code>:hover</code> bijna altijd samen met <code>transition</code> voor soepele animaties!</p>
+      </div>
+    
+        </div>
+
+        <div id="combinators" class="lesson">
+
+      <h2>Combinators: Relaties Tussen Elementen</h2>
+      <p>Soms wil je elementen stylen op basis van hun relatie met andere elementen.</p>
+
+      <h3>De Vier Combinators</h3>
+      <div class="code-block">
+/* 1. Descendant selector (spatie) */
+div p { color: black; }  /* Alle p in div */
+
+/* 2. Child selector (&gt;) */
+div &gt; p { color: blue; }  /* Alleen directe p kinderen van div */
+
+/* 3. Adjacent sibling (+) */
+h1 + p { margin-top: 0; }  /* p direct na h1 */
+
+/* 4. General sibling (~) */
+h1 ~ p { color: gray; }  /* Alle p na h1 */
+      </div>
+
+      <div class="analogy">
+        <h4>Analogie: Familieboom</h4>
+        <ul>
+          <li><strong>Descendant</strong>: Alle achterkleinkinderen</li>
+          <li><strong>Child</strong>: Alleen directe kinderen</li>
+          <li><strong>Adjacent sibling</strong>: De broer/zus direct naast je</li>
+          <li><strong>General sibling</strong>: Alle broers/zussen na je</li>
+        </ul>
+      </div>
+    
+        </div>
+
+        <div id="text-styling" class="lesson">
+
+      <h2>Tekst Styling: Leesbaarheid en Uitstraling</h2>
+      <p>Goeie tekst styling zorgt ervoor dat je content prettig leest en er professioneel uitziet.</p>
+
+      <h3>Belangrijkste Text Properties</h3>
+      <div class="code-block">
+/* Lettertype en grootte */
+font-family: 'Arial', sans-serif;
+font-size: 16px;
+font-weight: bold;  /* normal, bold, 100-900 */
+
+/* Tekst kleur en uitlijning */
+color: #333;
+text-align: center;  /* left, right, center, justify */
+
+/* Ruimte en decoratie */
+line-height: 1.5;     /* Ruimte tussen regels */
+letter-spacing: 1px; /* Ruimte tussen letters */
+text-decoration: none; /* underline, overline, line-through */
+
+/* Transformeren */
+text-transform: uppercase; /* uppercase, lowercase, capitalize */
+      </div>
+
+      <h3>Font Stack Fallback</h3>
+      <div class="code-block">
+/* Als Arial niet beschikbaar is, probeer dan Helvetica, etc. */
+font-family: 'Helvetica Neue', Arial, sans-serif;
+      </div>
+
+      <div class="tip">
+        <h4>Leesbaarheid Tips</h4>
+        <ul>
+          <li>Gebruik <code>line-height: 1.5</code> voor comfortabele leesruimte</li>
+          <li>Contrast ratio minimaal 4.5:1 voor normale tekst</li>
+          <li>Limiteer lettertypes tot 2-3 per website</li>
+        </ul>
+      </div>
+    
+        </div>
+
+        <div id="google-fonts" class="lesson">
+
+      <h2>Google Fonts: Gratis Professionele Lettertypes</h2>
+      <p>Je bent niet beperkt tot de standaard lettertypes! Google Fonts biedt honderden gratis, professionele fonts.</p>
+
+      <h3>Google Fonts Gebruiken in 3 Stappen</h3>
+      <ol>
+        <li>Bezoek <strong>fonts.google.com</strong></li>
+        <li>Kies 1-2 lettertypes en klik "Select this style"</li>
+        <li>Kopieer de <code>&lt;link&gt;</code> en <code>CSS</code> code</li>
+      </ol>
+
+      <div class="code-block">
+&lt;!-- 1. Voeg dit toe aan je HTML head --&gt;
+&lt;link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"&gt;
+&lt;link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin&gt;
+&lt;link href=\"https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&amp;family=Playfair+Display:wght@700&amp;display=swap\" rel=\"stylesheet\"&gt;
+
+&lt;!-- 2. Gebruik in je CSS --&gt;
+body {
+  font-family: 'Roboto', sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+}
+      </div>
+
+      <div class="tip">
+        <h4>Performance Tip</h4>
+        <p>Laad alleen de font weights die je echt gebruikt! <code>wght@300;400;700</code> laadt alleen de light, normal en bold varianten.</p>
+      </div>
+    
+        </div>
+
+        <div id="positioning" class="lesson">
+
+      <h2>Positionering: Elementen Plaatsen</h2>
+      <p>Soms wil je elementen precies op een bepaalde plek positioneren. CSS positioning geeft je volledige controle.</p>
+
+      <h3>De Vijf Position Waarden</h3>
+      <div class="code-block">
+/* 1. Static (default) */
+position: static;  /* Normale document flow */
+
+/* 2. Relative */
+position: relative;  /* Relatief aan normale positie */
+top: 10px;          /* 10px naar beneden */
+left: 20px;         /* 20px naar rechts */
+
+/* 3. Absolute */
+position: absolute; /* Relatief aan dichtstbijzijnde positioned parent */
+top: 0;             /* Bovenaan parent */
+right: 0;           /* Rechterkant parent */
+
+/* 4. Fixed */
+position: fixed;    /* Relatief aan viewport (blijft hangen) */
+bottom: 20px;       /* 20px van onderkant scherm */
+right: 20px;        /* 20px van rechterkant scherm */
+
+/* 5. Sticky */
+position: sticky;   /* Hybrid: normal tot het een bereikt */
+top: 0;             /* Dan plakt het aan bovenkant */
+      </div>
+
+      <div class="analogy">
+        <h4>Analogie: Boekenplank</h4>
+        <ul>
+          <li><strong>Static</strong>: Boeken staan normaal in de kast</li>
+          <li><strong>Relative</strong>: Je schuift een boek een beetje opzij</li>
+          <li><strong>Absolute</strong>: Je plakt een sticker ergens in de kast</li>
+          <li><strong>Fixed</strong>: Een post-it die op je computerscherm plakt</li>
+          <li><strong>Sticky</strong>: Een boekenlegger die meebeweegt maar blijft plakken</li>
+        </ul>
+      </div>
+    
+        </div>
+
+        <div id="grid-basis" class="lesson">
+
+      <h2>CSS Grid: 2D Layouts Made Easy</h2>
+      <p>Flexbox is geweldig voor 1D layouts (rij of kolom). CSS Grid is perfect voor 2D layouts (rij én kolom tegelijk).</p>
+
+      <h3>Grid Basis: Container en Items</h3>
+      <div class="code-block">
+/* HTML */
+&lt;div class=\"grid-container\"&gt;
+  &lt;div&gt;1&lt;/div&gt;
+  &lt;div&gt;2&lt;/div&gt;
+  &lt;div&gt;3&lt;/div&gt;
+  &lt;div&gt;4&lt;/div&gt;
+&lt;/div&gt;
+
+/* CSS */
+.grid-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;  /* 3 gelijke kolommen */
+  grid-template-rows: 100px 100px;      /* 2 rijen van 100px */
+  gap: 10px;                           /* Ruimte tussen items */
+}
+      </div>
+
+      <h3>Grid Terminologie</h3>
+      <ul>
+        <li><strong>Grid Container</strong>: De parent met <code>display: grid</code></li>
+        <li><strong>Grid Item</strong>: Directe kinderen van de container</li>
+        <li><strong>Grid Line</strong>: De lijnen tussen kolommen/rijen</li>
+        <li><strong>Grid Cell</strong>: Eén vakje in de grid</li>
+        <li><strong>Grid Area</strong>: Eén of meer cellen samen</li>
+      </ul>
+
+      <h3>Praktische Grid Voorbeelden</h3>
+      <div class="code-block">
+/*响应式 Grid - automatisch kolommen */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+/* Complex layout met named areas */
+.layout {
+  display: grid;
+  grid-template-areas:
+    "header header header"
+    "sidebar main main"
+    "footer footer footer";
+  grid-template-columns: 200px 1fr 1fr;
+}
+      </div>
+
+      <div class="tip">
+        <h4>Flexbox vs Grid</h4>
+        <p>Gebruik <strong>Flexbox</strong> voor componenten (navigatie, kaarten). Gebruik <strong>Grid</strong> voor de pagina layout (header, sidebar, main).</p>
+      </div>
+    
+        </div>
+
+        <div id="viewport" class="lesson">
+
+      <h2>Viewport Meta Tag: Mobiel Ready Basis</h2>
+      <p>Zonder de viewport meta tag zal je mobiele site eruitzien als een verkleinde desktop site. Dit is essentieel!</p>
+
+      <h3>De Viewport Meta Tag</h3>
+      <div class="code-block">
+&lt;meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"&gt;
+      </div>
+
+      <h3>Wat Doet Deze Tag?</h3>
+      <ul>
+        <li><strong>width=device-width</strong>: Zeg de browser dat de breedte van de site gelijk is aan de schermbreedte</li>
+        <li><strong>initial-scale=1.0</strong>: Zet de initiële zoom op 100%</li>
+        <li><strong>user-scalable=no</strong> (optioneel): Voorkom zoomen (gebruik spaarzaam!)</li>
+      </ul>
+
+      <div class="error-box">
+        <p><strong>Kritieke Fout:</strong> Viewport meta tag vergeten! Je site zal onleesbaar klein zijn op mobiele telefoons.</p>
+      </div>
+
+      <div class="tip">
+        <h4>Test Tip</h4>
+        <p>Gebruik de Developer Tools (F12) en schakel naar mobiele weergave om je responsive design te testen!</p>
+      </div>
+    
+        </div>
+
+        <div id="responsive-units" class="lesson">
+
+      <h2>Responsive Units: Dynamische Metingen</h2>
+      <p>Vaste pixels (px) zijn niet altijd ideaal voor responsive design. Moderne CSS heeft dynamische units!</p>
+
+      <h3>Viewport Relative Units</h3>
+      <div class="code-block">
+/* 1% van de viewport breedte */
+width: 50vw;  /* 50% van schermbreedte */
+
+/* 1% van de viewport hoogte */
+height: 100vh;  /* Volledige schermhoogte */
+
+/* 1% van de kleinere kant */
+font-size: 4vmin;  /* Kleinste van vw/vh */
+
+/* 1% van de grotere kant */
+padding: 2vmax;  /* Grootste van vw/vh */
+      </div>
+
+      <h3>Font Relative Units</h3>
+      <div class="code-block">
+/* Relatief aan root font size */
+font-size: 1rem;  /* 16px als root 16px is */
+
+/* Relatief aan parent font size */
+font-size: 1.2em;  /* 20% groter dan parent */
+
+/* Relatief aan x-hoogte van font */
+line-height: 1.5ex;
+      </div>
+
+      <h3>Praktische Voorbeelden</h3>
+      <div class="code-block">
+/* Hero section die altijd volledig scherm is */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Tekst die schaalt met schermgrootte */
+h1 {
+  font-size: clamp(2rem, 5vw, 4rem); /* 2rem tot 4rem, 5vw tussen */
+}
+      </div>
+
+      <div class="tip">
+        <h4>Clamp Functie</h4>
+        <p><code>clamp(min, preferred, max)</code> is perfect voor typografie die schaalt maar binnen grenzen blijft!</p>
+      </div>
+    
+        </div>
+
+        <div id="transitions" class="lesson">
+
+      <h2>Transities: Soepele Animaties</h2>
+      <p>Transities maken kleurveranderingen, bewegingen en andere animaties soepel en professioneel.</p>
+
+      <h3>Transition Basis</h3>
+      <div class="code-block">
+.btn {
+  background: blue;
+  transition: all 0.3s ease;  /* Alle properties, 0.3s, ease timing */
+}
+
+.btn:hover {
+  background: darkblue;
+  transform: translateY(-2px);
+}
+      </div>
+
+      <h3>Transition Properties</h3>
+      <div class="code-block">
+/* Specifieke properties */
+transition: background 0.3s ease, transform 0.2s ease-out;
+
+/* Transition delay */
+transition: transform 0.3s ease 0.1s;  /* Wacht 0.1s voor start */
+
+/* Timing functions */
+transition: all 0.3s ease;           /* Langzaam starten en eindigen */
+transition: all 0.3s ease-in;        /* Langzaam starten */
+transition: all 0.3s ease-out;       /* Langzaam eindigen */
+transition: all 0.3s ease-in-out;    /* Langzaam starten en eindigen */
+transition: all 0.3s linear;         /* Constante snelheid */
+      </div>
+
+      <div class="tip">
+        <h4>Performance Tip</h4>
+        <p>Gebruik <code>transform</code> en <code>opacity</code> voor animaties. Deze properties worden geaccelereerd door de GPU en zijn veel sneller dan <code>left</code>, <code>top</code>, of <code>width</code>!</p>
+      </div>
+    
+        </div>
+
+        <div id="transforms" class="lesson">
+
+      <h2>Transforms: Draaien, Schalen, Verplaatsen</h2>
+      <p>Transforms laten je elementen manipuleren zonder de page layout te beïnvloeden.</p>
+
+      <h3>2D Transforms</h3>
+      <div class="code-block">
+/* Verplaatsen */
+transform: translateX(50px);  /* 50px naar rechts */
+transform: translateY(20px);   /* 20px naar beneden */
+transform: translate(50px, 20px); /* Beide tegelijk */
+
+/* Schalen */
+transform: scale(1.5);         /* 150% groter */
+transform: scaleX(2);          /* 2x breder */
+transform: scaleY(0.5);        /* 50% hoger */
+
+/* Draaien */
+transform: rotate(45deg);      /* 45 graden rechtsom */
+transform: rotate(-90deg);     /* 90 graden linksom */
+
+/* Scheeftrekken */
+transform: skewX(15deg);       /* 15 graden scheef */
+      </div>
+
+      <h3>Combineren en 3D</h3>
+      <div class="code-block">
+/* Meerdere transforms combineren */
+transform: translateX(50px) rotate(45deg) scale(1.2);
+
+/* 3D transforms */
+transform: rotateX(45deg);     /* Draaien om X-as */
+transform: rotateY(45deg);     /* Draaien om Y-as */
+transform: perspective(1000px) rotateX(45deg);
+      </div>
+
+      <div class="analogy">
+        <h4>Analogie: LEGO</h4>
+        <p>Transforms zijn zoals het draaien en schuiven van LEGO blokken. De basisvorm blijft hetzelfde, maar je kijkt er anders tegenaan.</p>
+      </div>
+    
+        </div>
+
+        <div id="animations" class="lesson">
+
+      <h2>Keyframe Animaties: Complexe Bewegingen</h2>
+      <p>Soms wil je complexere animaties dan simpele transities. Keyframes geven je volledige controle!</p>
+
+      <h3>Animation Basis</h3>
+      <div class="code-block">
+/* 1. Definieer de keyframes */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* 2. Pas de animatie toe */
+.heart {
+  animation: pulse 2s infinite ease-in-out;
+}
+      </div>
+
+      <h3>Animation Properties</h3>
+      <div class="code-block">
+/* Volledige animation shorthand */
+animation: name duration timing-function delay iteration-count direction fill-mode;
+
+/* Voorbeelden */
+animation: slideIn 1s ease-out;                    /* Eenmalig */
+animation: bounce 0.5s infinite alternate;         /* Oneindig heen en weer */
+animation: fadeIn 2s 0.5s forwards;                /* Start na 0.5s, blijf op eind */
+      </div>
+
+      <h3>Praktische Animaties</h3>
+      <div class="code-block">
+/* Loading spinner */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Fade in slide */
+@keyframes slideInFromLeft {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Typewriter effect */
+@keyframes typewriter {
+  from { width: 0; }
+  to { width: 100%; }
+}
+      </div>
+
+      <div class="tip">
+        <h4>Performance Tip</h4>
+        <p>Gebruik <code>will-change: transform, opacity</code> op elementen die vaak animeren. Dit geeft de browser een hint om te optimaliseren.</p>
+      </div>
+    
+        </div>
+
+        <div id="css-variables" class="lesson">
+
+      <h2>CSS Variables: Dynamic Styling</h2>
+      <p>CSS variables (ook wel custom properties genoemd) laten je waarden opslaan en hergebruiken door je hele stylesheet.</p>
+
+      <h3>Variables Definiëren en Gebruiken</h3>
+      <div class="code-block">
+/* Definieer variables (meestal in :root) */
+:root {
+  --primary-color: #3498db;
+  --secondary-color: #2ecc71;
+  --font-size-base: 16px;
+  --spacing-unit: 8px;
+}
+
+/* Gebruik variables met var() */
+.button {
+  background: var(--primary-color);
+  font-size: var(--font-size-base);
+  padding: calc(var(--spacing-unit) * 2);
+}
+
+.card {
+  background: var(--secondary-color);
+  margin: var(--spacing-unit);
+}
+      </div>
+
+      <h3>Variables met JavaScript</h3>
+      <div class="code-block">
+/* JavaScript kan variables veranderen! */
+document.documentElement.style.setProperty('--primary-color', '#e74c3c');
+
+/* Of lees een variable value */
+const color = getComputedStyle(document.documentElement)
+  .getPropertyValue('--primary-color');
+      </div>
+
+      <h3>Theming met Variables</h3>
+      <div class="code-block">
+/* Dark theme */
+[data-theme=\"dark\"] {
+  --bg-color: #1a1a1a;
+  --text-color: #ffffff;
+  --card-bg: #2d2d2d;
+}
+
+/* Light theme */
+[data-theme=\"light\"] {
+  --bg-color: #ffffff;
+  --text-color: #333333;
+  --card-bg: #f8f9fa;
+}
+      </div>
+
+      <div class="tip">
+        <h4>Best Practice</h4>
+        <p>Gebruik variables voor kleuren, spacing, en font sizes. Dit maakt theming en consistentie veel makkelijker!</p>
+      </div>
+    
+        </div>
+
+        <div id="specificity" class="lesson">
+
+      <h2>CSS Specificity: Wanneer Wint Welke Regel?</h2>
+      <p>Soms heb je meerdere CSS regels voor hetzelfde element. Specificity bepaalt welke regel wordt toegepast.</p>
+
+      <h3>Specificity Hierarchy (hoog naar laag)</h3>
+      <ol>
+        <li><strong>Inline styles</strong> - <code>style=\"color: red\"</code> (1000 punten)</li>
+        <li><strong>ID selectors</strong> - <code>#header</code> (100 punten)</li>
+        <li><strong>Class selectors</strong> - <code>.button</code> (10 punten)</li>
+        <li><strong>Element selectors</strong> - <code>div</code> (1 punt)</li>
+      </ol>
+
+      <h3>Praktische Voorbeelden</h3>
+      <div class="code-block">
+/* 100 punten (ID) */
+#header { color: blue; }
+
+/* 11 punten (class + element) */
+h1.title { color: red; }
+
+/* 10 punten (class) */
+.title { color: green; }
+
+/* 1 punt (element) */
+h1 { color: black; }
+
+/* WINNAAR: #header met 100 punten! */
+      </div>
+
+      <h3>Specificity Calculator</h3>
+      <div class="code-block">
+/* Specificity: 0,0,2,0 (20 punten) */
+.nav .menu-item { }
+
+/* Specificity: 0,0,1,1 (11 punten) */
+.menu-item a { }
+
+/* Specificity: 0,0,0,2 (2 punten) */
+nav ul { }
+      </div>
+
+      <div class="error-box">
+        <p><strong>Veelvoorkomende Fout:</strong> <code>!important</code> overal gebruiken! Dit breekt de specificity cascade en maakt debugging onmogelijk.</p>
+      </div>
+
+      <div class="tip">
+        <h4>Pro Tip</h4>
+        <p>Houd je specificity laag en consistent. Gebruik <code>!important</code> alleen voor utility classes en het overriden van third-party CSS.</p>
+      </div>
+    
+        </div>
+
+        <div id="css-best-practices" class="lesson">
+
+      <h2>CSS Best Practices: Schrijf Betere Code</h2>
+      <p>Goede CSS is niet alleen functioneel, maar ook onderhoudbaar, performant en scalable.</p>
+
+      <h3>1. Organisatie en Structuur</h3>
+      <div class="code-block">
+/* CSS Organisatie Template */
+
+/* 1. Variables en resets */
+:root { }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* 2. Base styles */
+body { }
+html { }
+
+/* 3. Layout components */
+.header { }
+.sidebar { }
+.main { }
+
+/* 4. Components */
+.button { }
+.card { }
+.form { }
+
+/* 5. Utilities */
+.text-center { }
+.hidden { }
+.mb-20 { margin-bottom: 20px; }
+      </div>
+
+      <h3>2. Naming Conventions</h3>
+      <div class="code-block">
+/* BEM (Block, Element, Modifier) */
+.card { }                    /* Block */
+.card__title { }             /* Element */
+.card__title--large { }      /* Modifier */
+
+/* Of simpele kebab-case */
+.main-header { }
+.primary-button { }
+.error-message { }
+      </div>
+
+      <h3>3. Performance Optimalisatie</h3>
+      <ul>
+        <li><strong>Minimize CSS</strong> - Verwijder whitespace en comments in production</li>
+        <li><strong>Critical CSS</strong> - Inline CSS voor above-the-fold content</li>
+        <li><strong>Avoid @import</strong> - Gebruik <code>&lt;link&gt;</code> in plaats van <code>@import</code></li>
+        <li><strong>Optimize selectors</strong> - Vermijd diep geneste selectors</li>
+      </ul>
+
+      <h3>4. Responsive Design Principles</h3>
+      <div class="code-block">
+/* Mobile First approach */
+.component {
+  /* Mobile styles first */
+  padding: 10px;
+}
+
+@media (min-width: 768px) {
+  .component {
+    /* Tablet styles */
+    padding: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .component {
+    /* Desktop styles */
+    padding: 30px;
+  }
+}
+      </div>
+
+      <h3>5. Debugging Tips</h3>
+      <ul>
+        <li>Gebruik <code>outline: 2px solid red</code> om layout problemen te zien</li>
+        <li>Chrome DevTools heeft een CSS panel met specificity info</li>
+        <li>Gebruik CSS validation tools zoals 'stylelint'</li>
+      </ul>
+
+      <div class="tip">
+        <h4>Golden Rule</h4>
+        <p>"Write CSS as if someone else will have to maintain it without talking to you." - Good CSS is self-documenting!</p>
+      </div>
+    
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>JS Learn</h4>
+          <p>The premium platform for modern web development. From zero to hero with interactive tutorials and real-world projects.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="html-tutorial.html"><span data-i18n="nav.html">HTML Course</span></a></li>
+            <li><a href="css-tutorial.html"><span data-i18n="nav.css">CSS Course</span></a></li>
+            <li><a href="js-tutorials.html"><span data-i18n="nav.js">JS Masterclass</span></a></li>
+            <li><a href="projects.html"><span data-i18n="nav.projects">Projects</span></a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="#">Github</a></li>
+            <li><a href="#">Discord Community</a></li>
+            <li><a href="#">Twitter/X</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 JS Learn Company. Built with HTML, CSS & JavaScript.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  
+  
+  <!-- i18next Translation -->
+  
+  
+  
+
+  <!-- i18next Translation -->
+  <script src="https://unpkg.com/i18next@21.6.10/dist/umd/i18next.min.js"></script>
+  <script src="js/i18n-init.js"></script>
+  <button id="lang-toggle" class="theme-toggle" style="margin-right: 10px;" onclick="toggleLanguage()">NL</button>
+</body>
+</html>

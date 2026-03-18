@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI in Web Dev Tutorial - JS Learn</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+  
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo"><span data-i18n="nav.home">JS Learn</span></a>
+      <button class="mobile-menu-toggle">☰</button>
+      <ul class="nav-menu">
+        <li><a href="index.html"><span data-i18n="nav.home">Home</span></a></li>
+        <li><a href="html-tutorial.html"><span data-i18n="nav.html">HTML</span></a></li>
+        <li><a href="css-tutorial.html"><span data-i18n="nav.css">CSS</span></a></li>
+        <li><a href="js-tutorials.html"><span data-i18n="nav.js">JS</span></a></li>
+        <li><a href="react-tutorials.html"><span data-i18n="nav.react">React</span></a></li>
+        <li><a href="nodejs-tutorials.html"><span data-i18n="nav.node">Node</span></a></li>
+        <li class="dropdown">
+          <a href="#" class="active"><span data-i18n="nav.more">Meer</span> ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="apis-json.html">JSON/APIs</a></li>
+            <li><a href="git-tutorial.html">Git & GitHub</a></li>
+            <li><a href="typescript-tutorial.html">TypeScript</a></li>
+            <li><a href="nextjs-tutorial.html">Next.js</a></li>
+            <li><a href="databases.html">Databases</a></li>
+            <li><a href="web-security.html">Web Security</a></li>
+            <li><a href="deployment.html">Deployment</a></li>
+            <li><a href="performance.html">Performance</a></li>
+            <li><a href="testing.html">Testing</a></li>
+            <li><a href="realtime-apps.html">Real-time</a></li>
+            <li><a href="ai-web-dev.html">AI Web Dev</a></li>
+            <li><a href="advanced-concepts.html">Advanced JS</a></li>
+          </ul>
+        </li>
+        <li><a href="projects.html"><span data-i18n="nav.projects">Projects</span></a></li>
+        <li><a href="challenges.html"><span data-i18n="nav.challenges">Challenges</span></a></li>
+        <li><a href="interview.html"><span data-i18n="nav.interview">Interview</span></a></li>
+      </ul>
+      <button class="theme-toggle" aria-label="Toggle theme">🌗</button>
+    </div>
+  </nav>
+
+
+  <div class="main-layout">
+    <aside class="sidebar">
+      <h3>AI in Web Development</h3>
+      <div class="sidebar-section">
+        <h4>AI Basis</h4>
+        <ul>
+          <li><a href="#ai-intro">De Toekomst van Web Dev</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>AI Integratie</h4>
+        <ul>
+          <li><a href="#openai-api">OpenAI API gebruiken</a></li>
+        </ul>
+      </div>
+
+    </aside>
+
+    <main class="main-content">
+      <div class="container">
+        <h1>AI Web Development</h1>
+        <p>Combineer moderne webtechnieken met de kracht van AI. Leer hoe je slimme applicaties bouwt die de toekomst vormgeven.</p>
+
+        <div id="ai-intro" class="lesson">
+
+      <h2>Stap in de wereld van AI</h2>
+      <p>AI (Artificial Intelligence) is de grootste verandering in de techniek sinds de uitvinding van het internet. Als web developer is het essentieel om te begrijpen hoe je AI kunt inbouwen in je websites.</p>
+      
+      <div class="analogy">
+        <h4>De Co-piloot Analogie</h4>
+        <p>Denk aan AI in web development niet als iemand die jouw werk vervangt, maar als een super-slimme co-piloot. Jij bent de kapitein van het vliegtuig (de website), en AI regelt de navigatie, checkt op fouten en doet het zware werk, zodat jij je kunt concentreren op de koers en de ervaring van je passagiers (de gebruikers).</p>
+      </div>
+
+      <h3>Wat kun je bouwen met AI?</h3>
+      <ul>
+        <li><strong>Chatbots:</strong> Klantenservice die 24/7 antwoord geeft.</li>
+        <li><strong>Content Generatie:</strong> Automatisch teksten of afbeeldingen maken voor je site.</li>
+        <li><strong>Slimme Zoekfuncties:</strong> Zoeken op basis van betekenis, niet alleen op trefwoorden.</li>
+      </ul>
+    
+        </div>
+
+        <div id="openai-api" class="lesson">
+
+      <h2>Praten met ChatGPT via Code</h2>
+      <p>De makkelijkste manier om AI te gebruiken is via de OpenAI API. Je stuurt een tekst (prompt) naar hun server, en je krijgt een slim antwoord terug.</p>
+      
+      <div class="code-block">
+/* Voorbeeld fetch naar OpenAI */
+const response = await fetch('https://api.openai.com/v1/chat/completions', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer JOUW_API_KEY'
+  },
+  body: JSON.stringify({
+    model: "gpt-3.5-turbo",
+    messages: [{ role: "user", content: "Wat is JavaScript?" }]
+  })
+});
+
+const data = await response.json();
+console.log(data.choices[0].message.content);
+      </div>
+    
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>JS Learn</h4>
+          <p>The premium platform for modern web development.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  
+  
+  <!-- i18next Translation -->
+  
+  
+  
+
+  <!-- i18next Translation -->
+  <script src="https://unpkg.com/i18next@21.6.10/dist/umd/i18next.min.js"></script>
+  <script src="js/i18n-init.js"></script>
+  <button id="lang-toggle" class="theme-toggle" style="margin-right: 10px;" onclick="toggleLanguage()">NL</button>
+</body>
+</html>

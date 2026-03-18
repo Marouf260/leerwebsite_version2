@@ -1,0 +1,4512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Mastery - Learn by Doing</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+  
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo"><span data-i18n="nav.home">JS Learn</span></a>
+      <button class="mobile-menu-toggle">☰</button>
+      <ul class="nav-menu">
+        <li><a href="index.html"><span data-i18n="nav.home">Home</span></a></li>
+        <li><a href="html-tutorial.html"><span data-i18n="nav.html">HTML</span></a></li>
+        <li><a href="css-tutorial.html"><span data-i18n="nav.css">CSS</span></a></li>
+        <li><a href="js-tutorials.html" class="active"><span data-i18n="nav.js">JS</span></a></li>
+        <li><a href="react-tutorials.html"><span data-i18n="nav.react">React</span></a></li>
+        <li><a href="nodejs-tutorials.html"><span data-i18n="nav.node">Node</span></a></li>
+        <li class="dropdown">
+          <a href="#"><span data-i18n="nav.more">Meer</span> ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="apis-json.html">JSON/APIs</a></li>
+            <li><a href="git-tutorial.html">Git & GitHub</a></li>
+            <li><a href="typescript-tutorial.html">TypeScript</a></li>
+            <li><a href="nextjs-tutorial.html">Next.js</a></li>
+            <li><a href="databases.html">Databases</a></li>
+            <li><a href="web-security.html">Web Security</a></li>
+            <li><a href="deployment.html">Deployment</a></li>
+            <li><a href="performance.html">Performance</a></li>
+            <li><a href="testing.html">Testing</a></li>
+            <li><a href="realtime-apps.html">Real-time</a></li>
+            <li><a href="ai-web-dev.html">AI Web Dev</a></li>
+            <li><a href="advanced-concepts.html">Advanced JS</a></li>
+          </ul>
+        </li>
+        <li><a href="projects.html"><span data-i18n="nav.projects">Projects</span></a></li>
+        <li><a href="challenges.html"><span data-i18n="nav.challenges">Challenges</span></a></li>
+        <li><a href="interview.html"><span data-i18n="nav.interview">Interview</span></a></li>
+      </ul>
+      <button class="theme-toggle" aria-label="Toggle theme">🌗</button>
+    </div>
+  </nav>
+
+
+  <div class="main-layout">
+    <aside class="sidebar">
+      <h3>JavaScript Tutorial</h3>
+      <div class="sidebar-section">
+        <h4>1. BASIS CONCEPTEN</h4>
+        <ul>
+          <li><a href="#js-intro">Wat is JavaScript?</a></li>
+          <li><a href="#js-editors">Code Editors (VS Code)</a></li>
+          <li><a href="#js-linking">JS koppelen aan HTML</a></li>
+          <li><a href="#js-debug-console">Debugging met Console</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>2. VARIABELEN & DATA</h4>
+        <ul>
+          <li><a href="#js-variables">Variabelen (let, const)</a></li>
+          <li><a href="#js-datatypes">Datatypes (String, Number, Boolean)</a></li>
+          <li><a href="#js-operators">Operators (Rekenen & Vergelijken)</a></li>
+          <li><a href="#js-template-literals">Template Literals</a></li>
+          <li><a href="#js-string-methods">String Methoden</a></li>
+          <li><a href="#js-math-methods">Math Methoden</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>3. FUNCTIES & LOGICA</h4>
+        <ul>
+          <li><a href="#js-functions">Functies Maken</a></li>
+          <li><a href="#js-conditionals">If Statements (Keuzes)</a></li>
+          <li><a href="#js-loops">Loops (Herhalingen)</a></li>
+          <li><a href="#js-scopes">Scope (Zichtbaarheid)</a></li>
+          <li><a href="#js-timers">Timers (setTimeout, setInterval)</a></li>
+          <li><a href="#js-try-catch">Error Handling (Try/Catch)</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>4. DATA STRUCTUREN</h4>
+        <ul>
+          <li><a href="#js-arrays">Arrays (Lijsten)</a></li>
+          <li><a href="#js-objects">Objects (Eigenschappen)</a></li>
+          <li><a href="#js-map-filter">Map & Filter (Array Magic)</a></li>
+          <li><a href="#js-destructuring">Destructuring (Uitpakken)</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>5. DOM MANIPULATIE</h4>
+        <ul>
+          <li><a href="#js-dom">Elementen Selecteren & Aanpassen</a></li>
+          <li><a href="#js-events">Events (Klikken, Typen, Scrollen)</a></li>
+          <li><a href="#js-forms">Formulieren Werken</a></li>
+          <li><a href="#js-localstorage">LocalStorage (Data Onthouden)</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>6. ASYNCHROON & API's</h4>
+        <ul>
+          <li><a href="#js-async">Asynchroon Programmeren</a></li>
+          <li><a href="#js-fetch">Fetch API (Data Ophalen)</a></li>
+          <li><a href="#js-promises">Promises & Async/Await</a></li>
+          <li><a href="#js-json">JSON Werken</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>7. MODERNE JS (ES6+)</h4>
+        <ul>
+          <li><a href="#js-es6">Arrow Functions</a></li>
+          <li><a href="#js-modules">Modules (Import/Export)</a></li>
+          <li><a href="#js-spread-rest">Spread & Rest Operators</a></li>
+          <li><a href="#js-classes">Classes & Objecten</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>8. PROJECTEN & PRACTICE</h4>
+        <ul>
+          <li><a href="#js-projects">Mini Projecten</a></li>
+          <li><a href="#js-best-practices">Best Practices</a></li>
+          <li><a href="#js-next-steps">Volgende Stappen</a></li>
+        </ul>
+      </div>
+
+    </aside>
+
+    <main class="main-content">
+      <div class="container">
+        <h1>JavaScript Masterclass (Complete Beginners Editie)</h1>
+        <p>Welkom bij de meest complete JavaScript cursus voor studenten. Leer hoe je van een statische HTML pagina een dynamische, moderne webapplicatie maakt. Van 0% kennis naar 100% JavaScript meesterschap!</p>
+        
+        <div class="progress-indicator">
+          <h3>🎯 Leerdoelen voor deze module:</h3>
+          <ul>
+            <li>✅ JavaScript fundamentals en syntax begrijpen</li>
+            <li>✅ Interactieve webpagina's bouwen met DOM manipulatie</li>
+            <li>✅ Data verwerken met arrays en objects</li>
+            <li>✅ Asynchroon programmeren en API's gebruiken</li>
+            <li>✅ Moderne JavaScript (ES6+) toepassen</li>
+            <li>✅ Complete mini-projecten bouwen</li>
+          </ul>
+        </div>
+
+        <div id="js-intro" class="lesson">
+
+      <h2>JavaScript: De Elektriciteit van het Web</h2>
+      <p>Welkom bij de meest complete gids voor JavaScript! Als je HTML en CSS al kent, dan weet je hoe je een mooie 'statische' pagina bouwt. Maar zonder JavaScript is die pagina als een prachtige auto zonder motor: hij ziet er goed uit, maar hij kan nergens heen.</p>
+      
+      <div class="analogy">
+        <h4>De Huis-Analogie</h4>
+        <p>Stel je voor dat je een huis bouwt:</p>
+        <ul>
+          <li><strong>HTML</strong> zijn de muren en het dak (de structuur).</li>
+          <li><strong>CSS</strong> is de verf op de muren en de gordijnen (de stijl).</li>
+          <li><strong>JavaScript</strong> is de elektriciteit en de knoppen. Als je op een schakelaar drukt en het licht gaat aan? Dat is JavaScript!</li>
+        </ul>
+      </div>
+
+      <h3>Waarom is JavaScript zo speciaal?</h3>
+      <p>JavaScript is de <strong>énige</strong> taal die direct in elke browser (Chrome, Safari, Firefox) op aarde kan draaien zonder dat de gebruiker iets hoeft te installeren. Het is de taal van het internet.</p>
+      
+      <div class="important">
+        <p><strong>Let op studenten:</strong> JavaScript is GEEN Java. Het is alsof je "Ham" en "Hamster" met elkaar vergelijkt: ze beginnen met dezelfde letters, maar zijn totaal iets anders!</p>
+      </div>
+
+      <h3>Wat kun je met JavaScript?</h3>
+      <p>Met JavaScript kun je:</p>
+      <ul>
+        <li><strong>Interactie maken:</strong> Reageren op klikken, toetsenbord, muisbewegingen</li>
+        <li><strong>Data veranderen:</strong> Teksten updaten, kleuren wijzigen, elementen verbergen</li>
+        <li><strong>Rekenen:</strong> Prijzen berekenen, scores bijhouden, data analyseren</li>
+        <li><strong>Communiceren:</strong> Data ophalen van servers, formulieren versturen</li>
+        <li><strong>Animeren:</strong> Elementen bewegen, fade-in/out, complexe animaties</li>
+      </ul>
+
+      <h3>Je Eerste JavaScript Code</h3>
+      <p>Laten we direct beginnen met iets simpels maar krachtigs. Open je browser console (F12 → Console tab) en typ:</p>
+      
+      <div class="code-block">
+alert("Hallo Wereld!");
+      </div>
+      
+      <p>🎉 Gefeliciteerd! Je hebt zojuist je eerste JavaScript-code uitgevoerd! Je ziet een pop-up met "Hallo Wereld!".</p>
+
+      <h3>Probleem Oplossen: Debuggen</h3>
+      <p>Soms gaat er iets mis. Geen paniek! Elke developer maakt fouten. De console is je beste vriend:</p>
+      
+      <div class="code-block">
+// Dit geeft een fout!
+console.log(hallo);
+      </div>
+      
+      <div class="error-box">
+        <h4>Foutmelding: Uncaught ReferenceError</h4>
+        <p>Je ziet: <code>Uncaught ReferenceError: hallo is not defined</code>. Dit betekent: JavaScript kent het woord 'hallo' niet. Oplossing: zet het tussen quotes!</p>
+      </div>
+      
+      <div class="code-block">
+// Zo werkt het wel!
+console.log("hallo");
+      </div>
+
+      <h3>⚡ Sneltoetsen voor Beginners</h3>
+      <ul>
+        <li><strong>F12</strong> - Open developer tools in de meeste browsers</li>
+        <li><strong>Ctrl+Shift+I</strong> - Alternatief voor developer tools</li>
+        <li><strong>Ctrl+R</strong> - Herlaad de pagina (test je JavaScript)</li>
+        <li><strong>Ctrl+Shift+R</strong> - Hard refresh (cache legen)</li>
+      </ul>
+    
+        </div>
+
+        <div id="js-editors" class="lesson">
+
+      <h2>Je gereedschapskist</h2>
+      <p>Om goede code te schrijven, heb je een goede editor nodig. Zie het als een tekstverwerker, maar dan superslim.</p>
+      
+      <h3>VS Code: De koning van de editors</h3>
+      <p>Visual Studio Code (VS Code) is momenteel de standaard in de industrie. Het is gratis, snel en je kunt het uitbreiden met duizenden plugins.</p>
+
+      <div class="tip">
+        <h4>Essentiële Plugins voor Studenten:</h4>
+        <ul>
+          <li><strong>Prettier:</strong> Formatteert je code automatisch zodat het er altijd netjes uitziet.</li>
+          <li><strong>Live Server:</strong> Opent je website direct in de browser en herlaadt automatisch als je iets opslaat.</li>
+          <li><strong>ESLint:</strong> Een soort spellingcontrole, maar dan voor programmeerfoutjes.</li>
+        </ul>
+      </div>
+    
+        </div>
+
+        <div id="js-linking" class="lesson">
+
+      <h2>Hoe verbind je het?</h2>
+      <p>Je hebt je JavaScript-code geschreven, maar hoe weet de HTML-pagina dat hij die code moet gebruiken? Er zijn drie manieren, maar er is er maar één die we echt gebruiken in professionele projecten.</p>
+
+      <h3>De professionele manier: Extern bestand</h3>
+      <p>Je maakt een apart bestand (bijv. <code>script.js</code>) en koppelt dit onderaan in je HTML, net voor de afsluitende <code>&lt;/body&gt;</code> tag.</p>
+
+      <div class="code-block">
+&lt;!-- In je HTML bestand --&gt;
+&lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+      </div>
+
+      <div class="important">
+        <h4>Waarom onderaan?</h4>
+        <p>De browser leest je HTML van boven naar beneden. Als je JavaScript bovenaan zet, probeert hij de code uit te voeren voordat de knoppen en teksten op het scherm staan. Dat geeft foutmeldingen!</p>
+      </div>
+    
+        </div>
+
+        <div id="js-variables" class="lesson">
+
+      <h2>Geheugendoosjes: Variabelen</h2>
+      <p>In programmeren moet je constant informatie onthouden. Bijvoorbeeld: de naam van een gebruiker, de score in een game, of de prijs van een product. Hiervoor gebruiken we <strong>variabelen</strong>.</p>
+      
+      <div class="analogy">
+        <h4>De Kast-Analogie</h4>
+        <p>Stel je voor dat je een kast hebt met labeled dozen:</p>
+        <ul>
+          <li><strong>const naam = "Jan";</strong> Je hebt een doos met label "naam" en daarin zit "Jan". Je kunt de inhoud NIET veranderen.</li>
+          <li><strong>let score = 0;</strong> Je hebt een doos met label "score" en daarin zit 0. Je mag de inhoud WEL veranderen.</li>
+        </ul>
+      </div>
+      
+      <h3>Let vs. Const vs Var</h3>
+      <p>Tegenwoordig gebruiken we bijna alleen nog maar <code>let</code> en <code>const</code>. Vergeet de oude <code>var</code> maar snel, die veroorzaakt alleen maar hoofdpijn!</p>
+      
+      <div class="code-block">
+// ✅ Moderne manier (gebruik dit!)
+const naam = "Sarah";     // Dit blijft altijd Sarah
+let leeftijd = 25;        // Dit kunnen we veranderen
+
+// ❌ Oude manier (vermijd dit!)
+var oudeStijl = "Nooit gebruiken";
+      </div>
+
+      <h3>Wanneer gebruik je wat?</h3>
+      <ul>
+        <li><strong>const:</strong> Gebruik dit voor dingen die NOOIT veranderen. Denk aan je geboortedatum, de naam van je bedrijf, of de waarde van PI.</li>
+        <li><strong>let:</strong> Gebruik dit voor dingen die WEL veranderen. Denk aan een 'teller' in een spelletje, de score, of de hoeveelheid items in een winkelmandje.</li>
+      </ul>
+
+
+let aantalProducten = 0;
+aantalProducten = 3;  // ✅ Mag!
+aantalProducten = 5;  // ✅ Mag!
+      </div>
+
+      <div class="important">
+        <p><strong>Gouden Regel:</strong> Probeer standaard altijd <code>const</code> te gebruiken. Pas als je merkt dat je de waarde echt moet veranderen, wissel je naar <code>let</code>. Dit voorkomt onbedoelde wijzigingen!</p>
+      </div>
+
+      <h3>🔧 Probleem Oplossen: Variabele Fouten</h3>
+      
+      <h4>Probleem 1: Proberen een const te veranderen</h4>
+      <div class="code-block">
+const naam = "Peter";
+naam = "Jan"; // ❌ Dit geeft een fout!
+      </div>
+      
+      <div class="error-box">
+        <h4>Foutmelding: TypeError: Assignment to constant variable</h4>
+        <p><strong>Wat betekent dit?</strong> Je probeert de inhoud van een 'const' doos te veranderen, maar dat mag niet.</p>
+        <p><strong>Oplossing:</strong> Gebruik <code>let</code> als je de waarde wilt veranderen:</p>
+      </div>
+      
+      <div class="code-block">
+let naam = "Peter"; // ✅ Gebruik let
+naam = "Jan";       // ✅ Nu mag het wel!
+      </div>
+
+      <h4>Probleem 2: Variabele gebruiken voordat je hem declareert</h4>
+      <div class="code-block">
+console.log(leeftijd); // ❌ Fout!
+let leeftijd = 25;
+      </div>
+      
+      <div class="error-box">
+        <h4>Foutmelding: ReferenceError: Cannot access 'leeftijd' before initialization</h4>
+        <p><strong>Wat betekent dit?</strong> Je probeert iets uit een doos te halen voordat je de doos hebt gemaakt!</p>
+        <p><strong>Oplossing:</strong> Declareer de variabele EERST, gebruik hem DAN:</p>
+      </div>
+      
+      <div class="code-block">
+let leeftijd = 25;     // ✅ Eerst maken
+console.log(leeftijd); // ✅ Dan gebruiken
+      </div>
+
+      <h4>Probleem 3: Verkeerde namen voor variabelen</h4>
+      <div class="code-block">
+// ❌ Slechte namen
+let x = 25;
+let d = "Jan";
+let temp = true;
+
+// ✅ Goede namen
+let leeftijd = 25;
+let gebruikersNaam = "Jan";
+let isActief = true;
+      </div>
+      
+      <div class="tip">
+        <h4>Regels voor Variabele Namen</h4>
+        <ul>
+          <li>Begin met een letter, $ of underscore (_)</li>
+          <li>Gebruik camelCase: <code>mijnVariabeleNaam</code></li>
+          <li>Wees beschrijvend: <code>gebruikersLeeftijd</code> i.p.v. <code>leeftijd</code></li>
+          <li>Geen spaties of speciale tekens</li>
+          <li>Geen JavaScript keywords (if, for, while, etc.)</li>
+        </ul>
+      </div>
+
+      <h3>🎯 Praktische Oefening</h3>
+      <p>Laten we een simpele rekenmachine bouwen met variabelen:</p>
+      
+      <div class="code-block">
+// Stap 1: Maak variabelen voor getallen
+let getal1 = 15;
+let getal2 = 7;
+
+// Stap 2: Bereken het resultaat
+let som = getal1 + getal2;
+let verschil = getal1 - getal2;
+let product = getal1 * getal2;
+
+// Stap 3: Toon de resultaten
+console.log("Som: " + som);           // 22
+console.log("Verschil: " + verschil);  // 8
+console.log("Product: " + product);   // 105
+      </div>
+
+      <h3>💡 Pro Tips voor Beginners</h3>
+      <ul>
+        <li><strong>Gebruik console.log()</strong> om te zien wat er in je variabelen zit</li>
+        <li><strong>Kies betekenisvolle namen</strong> - je toekomstige zelf zal je dankbaar zijn</li>
+        <li><strong>Declareer variabelen bovenaan</strong> voor betere leesbaarheid</li>
+        <li><strong>Gebruik const als standaard</strong> - alleen let als het echt moet</li>
+      </ul>
+
+      <h3>🧪 Test Je Kennis</h3>
+      <p>Probeer deze vragen te beantwoorden:</p>
+      <ol>
+        <li>Maak een variabele <code>naam</code> met jouw naam</li>
+        <li>Maak een variabele <code>studieRichting</code> met jouw studie</li>
+        <li>Maak een variabele <code>jaar</code> met het huidige jaar</li>
+        <li>Gebruik <code>console.log()</code> om een zin te maken: "Ik heet [naam] en studeer [studieRichting] in [jaar]"</li>
+      </ol>
+    
+        </div>
+
+        <div id="js-datatypes" class="lesson">
+
+      <h2>Verschillende soorten data</h2>
+      <p>Net zoals je in het echte leven guldens niet kunt optellen bij uren, heeft JavaScript verschillende "types" voor verschillende soorten informatie. Dit is cruciaal om te begrijpen!</p>
+      
+      <div class="analogy">
+        <h4>De Keuken-Analogie</h4>
+        <p>Stel je voor dat je in de keuken staat:</p>
+        <ul>
+          <li><strong>String:</strong> Een receptkaart met tekst</li>
+          <li><strong>Number:</strong> Een meetbeker met getallen</li>
+          <li><strong>Boolean:</strong> Een aan/uit schakelaar (alleen aan of uit)</li>
+          <li><strong>Undefined:</strong> Een lege doos zonder label</li>
+          <li><strong>Null:</strong> Een doos met label "leeg"</li>
+        </ul>
+      </div>
+      
+      <h3>De 7 Basis Data Types in JavaScript</h3>
+      
+      <h4>1. String (Tekst) 📝</h4>
+      <p>Alles wat tussen quotes staat (enkele of dubbele).</p>
+      <div class="code-block">
+const naam = "Sarah";           // Dubbele quotes
+const stad = 'Amsterdam';       // Enkele quotes
+const boodschap = `Hallo ${naam}`; // Template literals (backticks)
+      </div>
+      
+      <h4>2. Number (Getal) 🔢</h4>
+      <p>Gewone cijfers, zowel hele getallen als kommagetallen.</p>
+      <div class="code-block">
+const leeftijd = 25;             // Heel getal
+const prijs = 19.99;             // Kommagetal
+const temperatuur = -5;          // Negatief getal
+const pi = 3.14159265359;       // Veel decimalen
+      </div>
+      
+      <h4>3. Boolean (Waar/Niet Waar) ✅❌</h4>
+      <p>Slechts twee opties: true of false. Super belangrijk voor beslissingen!</p>
+      <div class="code-block">
+const isStudent = true;          // De persoon is een student
+const isVolwassen = false;       // De persoon is geen volwassene
+const heeftRijbewijs = true;      // De persoon heeft een rijbewijs
+      </div>
+      
+      <h4>4. Undefined (Niet Gedefinieerd) ❓</h4>
+      <p>Een variabele die bestaat maar nog geen waarde heeft gekregen.</p>
+      <div class="code-block">
+let onbekend;                    // Gedeclareerd maar geen waarde
+console.log(onbekend);         // Resultaat: undefined
+      </div>
+      
+      <h4>5. Null (Expliciet Leeg) 📦</h4>
+      <p>Een variabele die bewust op "leeg" is gezet door de programmeur.</p>
+      <div class="code-block">
+const resultaat = null;          // We weten dat er geen resultaat is
+const gebruiker = null;          // Geen gebruiker gevonden
+      </div>
+      
+      <h4>6. Symbol (Unieke Identificatie) 🔑</h4>
+      <p>Altijd unieke waarde, meestal gebruikt voor object properties.</p>
+      <div class="code-block">
+const id = Symbol('gebruiker_id'); // Altijd uniek
+      </div>
+      
+      <h4>7. BigInt (Grote Getallen) 🌍</h4>
+      <p>Voor extreem grote getallen die normale Number niet aankunnen.</p>
+      <div class="code-block">
+const grootGetal = 9007199254740991n; // Let op de 'n' aan het einde
+      </div>
+
+      <h3>🔧 Probleem Oplossen: Type Fouten</h3>
+      
+      <h4>Probleem 1: Number + String = Concatenatie</h4>
+      <div class="code-block">
+let resultaat = 5 + "5"; // Resultaat: "55" (geen 10!)
+console.log(resultaat);  // "55"
+      </div>
+      
+      <div class="error-box">
+        <h4>Waarom gebeurt dit?</h4>
+        <p>JavaScript ziet een string en denkt: "Ah, we gaan teksten aan elkaar plakken!"</p>
+        <p><strong>Oplossingen:</strong></p>
+      </div>
+      
+      <div class="code-block">
+// Oplossing A: Converteer string naar number
+let resultaat1 = 5 + Number("5"); // 10
+
+// Oplossing B: Converteer met parseInt
+let resultaat2 = 5 + parseInt("5"); // 10
+
+// Oplossing C: Converteer met parseFloat (voor kommagetallen)
+let resultaat3 = 5 + parseFloat("5.5"); // 10.5
+
+// Oplossing D: Zorg dat beide numbers zijn
+let getal1 = 5;
+let getal2 = 5;
+let resultaat4 = getal1 + getal2; // 10
+      </div>
+
+      <h4>Probleem 2: Type Checken</h4>
+      <p>Hoe weet je welk type iets heeft? Gebruik <code>typeof</code>!</p>
+      
+      <div class="code-block">
+console.log(typeof "Hallo");     // "string"
+console.log(typeof 42);           // "number"
+console.log(typeof true);         // "boolean"
+console.log(typeof undefined);    // "undefined"
+console.log(typeof null);          // "object" (let op: dit is een bekend JavaScript 'bug'!)
+      </div>
+      
+      <div class="important">
+        <h4>⚠️ Let op: typeof null</h4>
+        <p>In JavaScript geeft <code>typeof null</code> "object" terug. Dit is een historische fout die nooit is opgelost. Om echt te checken of iets null is:</p>
+      </div>
+      
+      <div class="code-block">
+// Juiste manier om null te checken
+let waarde = null;
+console.log(waarde === null);      // true
+console.log(waarde === undefined); // false
+
+// Juiste manier om undefined te checken
+let andereWaarde;
+console.log(andereWaarde === undefined); // true
+console.log(andereWaarde === null);      // false
+      </div>
+
+      <h4>Probleem 3: Truthy en Falsy Waarden</h4>
+      <p>Sommige waarden gedragen zich als true/false in if-statements:</p>
+      
+      <div class="code-block">
+// Falsy waarden (gedragen zich als false)
+if (false)      // false
+if (0)          // false
+if ("")         // false (lege string)
+if (null)       // false
+if (undefined)  // false
+if (NaN)         // false (Not a Number)
+
+// Truthy waarden (gedragen zich als true)
+if (true)       // true
+if (1)          // true
+if ("hello")    // true
+if ([])         // true (lege array)
+if ({})         // true (leeg object)
+      </div>
+      
+      <div class="tip">
+        <h4>💡 Handige Trick for Truthy/Falsy Check</h4>
+        <p>Als je wilt checken of een variabele een waarde heeft:</p>
+      </div>
+      
+      <div class="code-block">
+let naam = "";
+
+// ❌ Dit werkt niet voor empty strings
+if (naam !== null && naam !== undefined && naam !== "") {
+  console.log("Naam is ingevuld");
+}
+
+// ✅ Dit werkt voor alle falsy waarden
+if (naam) {
+  console.log("Naam is ingevuld");
+}
+      </div>
+
+      <h3>🎯 Praktische Oefening: Type Converter</h3>
+      <p>Laten we een functie bouwen die verschillende types kan converteren:</p>
+      
+      <div class="code-block">
+function converteerNaarNumber(waarde) {
+  // Probeer te converteren naar number
+  let resultaat = Number(waarde);
+  
+  // Check of het gelukt is (NaN = Not a Number)
+  if (isNaN(resultaat)) {
+    return "Dit is geen geldig getal!";
+  }
+  
+  return resultaat;
+}
+
+// Test de functie
+console.log(converteerNaarNumber("123"));    // 123
+console.log(converteerNaarNumber("45.67"));  // 45.67
+console.log(converteerNaarNumber("hallo"));  // Dit is geen geldig getal!
+console.log(converteerNaarNumber(true));    // 1
+console.log(converteerNaarNumber(false));   // 0
+      </div>
+
+      <h3>🧪 Test Je Kennis</h3>
+      <p>Probeer deze uitdagingen in je console:</p>
+      <ol>
+        <li>Maak een string variabele met jouw favoriete hobby</li>
+        <li>Maak een number variabele met jouw leeftijd</li>
+        <li>Maak een boolean variabele of je van programmeren houdt</li>
+        <li>Gebruik <code>typeof</code> om het type van elke variabele te checken</li>
+        <li>Probeer 3 verschillende manieren om "10" + 5 = 15 te krijgen</li>
+        <li>Wat is <code>typeof null</code> en waarom?</li>
+      </ol>
+
+      <h3>💡 Pro Tips voor Data Types</h3>
+      <ul>
+        <li><strong>Gebruik altijd ===</strong> in plaats van == voor type-safe vergelijkingen</li>
+        <li><strong>Check input</strong> van gebruikers (altijd strings!) voordat je ermee rekent</li>
+        <li><strong>Gebruik typeof</strong> om te debuggen welke data je hebt</li>
+        <li><strong>Weet het verschil</strong> tussen null (expliciet leeg) en undefined (niet gezet)</li>
+      </ul>
+
+      <h3>🚀 Volgende Stap</h3>
+      <p>Nu je data types begrijpt, kunnen we gaan rekenen met <strong>Operators</strong>!</p>
+    
+        </div>
+
+        <div id="js-operators" class="lesson">
+
+      <h2>Wiskunde in JavaScript</h2>
+      <p>Gelukkig is JavaScript heel goed in rekenen. Je gebruikt dezelfde tekens die je op je rekenmachine vindt.</p>
+      
+      <div class="code-block">
+let a = 10;
+let b = 5;
+
+let som = a + b;  // 15
+let product = a * b; // 50
+let rest = 10 % 3; // 1 (De 'modulo' geeft de restwaarde)
+      </div>
+
+      <div class="tip">
+        <p>De <strong>Modulo (%)</strong> operator is super handig om te checken of een getal even of oneven is. Als <code>getal % 2 === 0</code>, dan is het even!</p>
+      </div>
+    
+        </div>
+
+        <div id="js-functions" class="lesson">
+
+      <h2>De Magie van Herhaling: Functies</h2>
+      <p>Stel je voor dat je elke dag hetzelfde recept moet opschrijven om pannenkoeken te bakken. Dat is saai en inefficient! In het echte leven schrijf je het recept één keer op en noem je het "Pannenkoeken Recept". Elke keer dat je pannenkoeken wilt bakken, pak je gewoon het recept.</p>
+      
+      <p>In JavaScript is een <strong>functie</strong> precies dat: een blok code dat je één keer schrijft en daarna zo vaak kunt 'aanroepen' als je wilt.</p>
+
+      <div class="analogy">
+        <h4>De Koffiezetapparaat Analogie</h4>
+        <p>Een functie is als een koffiezetapparaat:</p>
+        <ul>
+          <li><strong>Input (Parameters):</strong> Je doet koffiebonen en water erin</li>
+          <li><strong>Process (Function Body):</strong> Het apparaat doet zijn magie</li>
+          <li><strong>Output (Return Value):</strong> Je krijgt een kop koffie terug</li>
+        </ul>
+      </div>
+
+      <h3>Je Eerste Functie</h3>
+      <div class="code-block">
+function zegHallo() {
+  console.log("Hallo Wereld!");
+}
+
+// Roep de functie aan
+zegHallo(); // Output: Hallo Wereld!
+zegHallo(); // Output: Hallo Wereld!
+zegHallo(); // Output: Hallo Wereld!
+      </div>
+
+      <h3>🎯 Functies met Parameters</h3>
+      <p>Parameters zijn als 'invoervakjes' voor je functie. Je kunt er data instoppen als je de functie aanroept.</p>
+      
+      <div class="code-block">
+function begroetPersoon(naam) {
+  console.log("Hallo " + naam + "!");
+}
+
+// Roep de functie aan met verschillende namen
+begroetPersoon("Sarah"); // Output: Hallo Sarah!
+begroetPersoon("Ahmed"); // Output: Hallo Ahmed!
+begroetPersoon("Lisa");  // Output: Hallo Lisa!
+      </div>
+
+      <h3>📦 Functies met Meerdere Parameters</h3>
+      <p>Je kunt zoveel parameters gebruiken als je wilt, gescheiden door komma's:</p>
+      
+      <div class="code-block">
+function berekenLeeftijd(geboorteJaar, huidigJaar) {
+  let leeftijd = huidigJaar - geboorteJaar;
+  console.log("Je bent " + leeftijd + " jaar oud.");
+}
+
+berekenLeeftijd(2000, 2024); // Output: Je bent 24 jaar oud.
+berekenLeeftijd(1995, 2024); // Output: Je bent 29 jaar oud.
+      </div>
+
+      <h3>↩️ Return Waarden</h3>
+      <p>Soms wilt je dat een functie iets teruggeeft dat je kunt gebruiken. Hiervoor gebruik je <code>return</code>.</p>
+      
+      <div class="code-block">
+function telOp(a, b) {
+  return a + b; // Geef het resultaat terug
+}
+
+// Sla het resultaat op in een variabele
+let resultaat = telOp(5, 3);
+console.log(resultaat); // Output: 8
+
+// Gebruik het resultaat direct
+console.log(telOp(10, 20)); // Output: 30
+      </div>
+
+      <h3>🔧 Probleem Oplossen: Functie Fouten</h3>
+      
+      <h4>Probleem 1: Verkeerde aantal parameters</h4>
+      <div class="code-block">
+function vermenigvuldig(a, b) {
+  return a * b;
+}
+
+// ❌ Te weinig parameters
+console.log(vermenigvuldig(5)); // Resultaat: NaN (Not a Number)
+
+// ❌ Te veel parameters (extra worden genegeerd)
+console.log(vermenigvuldig(2, 3, 4)); // Resultaat: 6
+      </div>
+      
+      <div class="error-box">
+        <h4>Waarom gebeurt dit?</h4>
+        <p>Als je te weinig parameters geeft, worden de missende <code>undefined</code>. <code>5 * undefined = NaN</code>.</p>
+        <p><strong>Oplossing:</strong> Geef default waarden of check de parameters:</p>
+      </div>
+      
+      <div class="code-block">
+// Oplossing A: Default parameters
+function vermenigvuldig(a, b = 1) {
+  return a * b;
+}
+console.log(vermenigvuldig(5)); // Resultaat: 5
+
+// Oplossing B: Parameter checking
+function vermenigvuldigVeilig(a, b) {
+  if (typeof a !== 'number' || typeof b !== 'number') {
+    return "Beide parameters moeten getallen zijn!";
+  }
+  return a * b;
+}
+      </div>
+
+      <h4>Probleem 2: Functie aanroepen vergeten</h4>
+      <div class="code-block">
+function toonBericht() {
+  console.log("Dit bericht wordt nooit getoond!");
+}
+
+// ❌ Vergeet de haakjes
+toonBericht; // Dit doet niets!
+
+// ✅ Gebruik de haakjes
+toonBericht(); // Dit werkt!
+      </div>
+      
+      <div class="important">
+        <h4>⚠️ Belangrijke Regel</h4>
+        <p>Functies aanroepen = altijd haakjes gebruiken, zelfs als er geen parameters zijn!</p>
+      </div>
+
+      <h4>Probleem 3: Scope Problemen</h4>
+      <div class="code-block">
+function testScope() {
+  let lokaleVariabele = "Ik ben lokaal";
+  console.log(lokaleVariabele); // ✅ Werkt hier
+}
+
+console.log(lokaleVariabele); // ❌ Fout: Bestaat niet buiten de functie
+testScope();
+      </div>
+      
+      <div class="tip">
+        <h4>💡 Scope Regels</h4>
+        <ul>
+          <li>Variabelen binnen een functie zijn <strong>lokaal</strong></li>
+          <li>Variabelen buiten een functie zijn <strong>globaal</strong></li>
+          <li>Functies kunnen wel bij globale variabelen</li>
+          <li>Gebruik <code>const</code> en <code>let</code> voor betere scope control</li>
+        </ul>
+      </div>
+
+      <h3>🎯 Praktische Oefening: Rekenmachine Functie</h3>
+      <p>Laten we een complete rekenmachine bouwen met functies:</p>
+      
+      <div class="code-block">
+// Basis rekenmachine
+function rekenmachine(a, b, operatie) {
+  let resultaat;
+  
+  switch(operatie) {
+    case '+':
+      resultaat = a + b;
+      break;
+    case '-':
+      resultaat = a - b;
+      break;
+    case '*':
+      resultaat = a * b;
+      break;
+    case '/':
+      if (b === 0) {
+        return "Fout: Delen door nul is niet toegestaan!";
+      }
+      resultaat = a / b;
+      break;
+    default:
+      return "Fout: Onbekende operatie!";
+  }
+  
+  return resultaat;
+}
+
+// Test de rekenmachine
+console.log(rekenmachine(10, 5, '+'));  // 15
+console.log(rekenmachine(10, 5, '-'));  // 5
+console.log(rekenmachine(10, 5, '*'));  // 50
+console.log(rekenmachine(10, 5, '/'));  // 2
+console.log(rekenmachine(10, 0, '/'));  // Fout: Delen door nul...
+console.log(rekenmachine(10, 5, 'x'));  // Fout: Onbekende operatie...
+      </div>
+
+      <h3>🚀 Moderne Functies (ES6+)</h3>
+      
+      <h4>Arrow Functions</h4>
+      <p>Kortere syntax voor functies, vooral handig voor kleine functies:</p>
+      
+      <div class="code-block">
+// Traditionele functie
+function kwadraat(x) {
+  return x * x;
+}
+
+// Arrow function (korte versie)
+const kwadraatArrow = (x) => x * x;
+
+// Beide doen hetzelfde
+console.log(kwadraat(5));      // 25
+console.log(kwadraatArrow(5)); // 25
+      </div>
+
+      <h3>🧪 Test Je Kennis</h3>
+      <p>Probeer deze uitdagingen:</p>
+      <ol>
+        <li>Schrijf een functie <code>vierkant(zijde)</code> die de omtrek berekent</li>
+        <li>Schrijf een functie <code>isEven(getal)</code> die true/false teruggeeft</li>
+        <li>Schrijf een functie <code>reverseTekst(tekst)</code> die de tekst omdraait</li>
+        <li>Schrijf een functie <code>gemiddelde(getallen)</code> die het gemiddelde berekent</li>
+      </ol>
+
+      <h3>💡 Pro Tips voor Functies</h3>
+      <ul>
+        <li><strong>Eén taak per functie</strong> - Houd functies klein en focused</li>
+        <li><strong>Beschrijvende namen</strong> - <code>berekenPrijs</code> is beter dan <code>calc</code></li>
+        <li><strong>Gebruik return</strong> - Maak functies herbruikbaar door resultaten terug te geven</li>
+        <li><strong>Test je functies</strong> - Roep ze aan met verschillende inputs</li>
+        <li><strong>Documenteer</strong> - Leg met comments wat je functie doet</li>
+      </ul>
+
+      <h3>🎓 Functie Checklist</h3>
+      <p>Voordat je een functie af hebt, check:</p>
+      <ul>
+        <li>✅ Heeft de functie een duidelijke naam?</li>
+        <li>✅ Doet de functie maar één ding?</li>
+        <li>✅ Zijn de parameters beschreven?</li>
+        <li>✅ Geeft de functie iets terug (indien nodig)?</li>
+        <li>✅ Werkt de functie met edge cases (leeg, null, 0)?</li>
+        <li>✅ Is de functie getest met verschillende inputs?</li>
+      </ul>
+
+      <h3>🚀 Volgende Stap</h3>
+      <p>Nu je functies begrijpt, kunnen we leren hoe we <strong>beslissingen maken</strong> met conditionals!</p>
+      <div class="analogy">
+        <h4>De Wegwijzer Analogie</h4>
+        <p>Stel je voor dat je op een kruispunt staat met een wegwijzer:</p>
+        <ul>
+          <li><strong>IF:</strong> Als je links wilt gaan → Neem de linkerweg</li>
+          <li><strong>ELSE IF:</strong> Als je rechts wilt gaan → Neem de rechterweg</li>
+          <li><strong>ELSE:</strong> Anders → Ga rechtdoor</li>
+        </ul>
+      </div>
+
+      <h3>🎯 Basis If-Else Structuur</h3>
+      <div class="code-block">
+let leeftijd = 16;
+
+if (leeftijd >= 18) {
+  console.log("Toegang verleend!");
+} else {
+  console.log("Helaas, je bent te jong.");
+}
+      </div>
+
+      <h3>🔀 Meerdere Opties: Else If</h3>
+      <p>Soms heb je meer dan twee keuzes. Gebruik <code>else if</code> voor extra opties:</p>
+      
+      <div class="code-block">
+let score = 75;
+
+if (score >= 90) {
+  console.log("Uitmuntend! A");
+} else if (score >= 80) {
+  console.log("Goed! B");
+} else if (score >= 70) {
+  console.log("Voldoende! C");
+} else if (score >= 60) {
+  console.log("Zwak! D");
+} else {
+  console.log("Onvoldoende! F");
+}
+      </div>
+
+      <h3>🔧 Probleem Oplossen: Conditional Fouten</h3>
+      
+      <h4>Probleem 1: Vergelijkingstekens verkeerd gebruiken</h4>
+      <div class="code-block">
+let leeftijd = 18;
+
+// ❌ Fout: = in plaats van ===
+if (leeftijd = 18) {
+  console.log("Dit werkt altijd!"); // Altijd true!
+}
+
+// ✅ Correct: === voor vergelijken
+if (leeftijd === 18) {
+  console.log("Dit werkt alleen als leeftijd 18 is");
+}
+      </div>
+      
+      <div class="error-box">
+        <h4>⚠️ Belangrijk: = vs === vs ==</h4>
+        <ul>
+          <li><code>=</code> : Waarde toewijzen (assignment)</li>
+          <li><code>==</code> : Los vergelijken (type conversion)</li>
+          <li><code>===</code> : Strikt vergelijken (type + waarde)</li>
+        </ul>
+        <p><strong>Regel:</strong> Gebruik altijd <code>===</code> tenzij je expliciet type conversion wilt!</p>
+      </div>
+      
+      <h4>Probleem 2: Vergelijking met strings vs numbers</h4>
+      <div class="code-block">
+let inputLeeftijd = "18"; // Van een input veld
+let vereisteLeeftijd = 18;
+
+// ❌ Dit werkt niet altijd
+if (inputLeeftijd === vereisteLeeftijd) {
+  console.log("Toegang!"); // Dit wordt false!
+}
+
+// ✅ Converteer eerst naar number
+if (Number(inputLeeftijd) === vereisteLeeftijd) {
+  console.log("Toegang!"); // Dit wordt true!
+}
+      </div>
+
+      <h3>🎯 Complexe Vergelijkingen</h3>
+      <p>Je kunt meerdere voorwaarden combineren met <code>&&</code> (EN) en <code>||</code> (OF):</p>
+      
+      <div class="code-block">
+let leeftijd = 25;
+let heeftRijbewijs = true;
+let isNuchter = false;
+
+// EN: beide moeten waar zijn
+if (leeftijd >= 18 && heeftRijbewijs) {
+  console.log("Je mag auto rijden (als je nuchter bent)");
+}
+
+// OF: één van beide hoeft waar te zijn
+if (leeftijd < 18 || !isNuchter) {
+  console.log("Je mag niet rijden");
+}
+
+// Combinatie van EN en OF
+if (leeftijd >= 18 && heeftRijbewijs && isNuchter) {
+  console.log("Perfect: Je mag rijden!");
+}
+      </div>
+
+      <h3>🎮 Praktische Oefening: Inlog Systeem</h3>
+      <p>Laten we een compleet inlogsysteem bouwen:</p>
+      
+      <div class="code-block">
+function checkInlog(gebruikersnaam, wachtwoord, leeftijd) {
+  const correcteGebruiker = "admin";
+  const correcteWachtwoord = "password123";
+  const minimumLeeftijd = 18;
+  
+  // Check 1: Gebruikersnaam en wachtwoord
+  if (gebruikersnaam !== correcteGebruiker || wachtwoord !== correcteWachtwoord) {
+    return "Inloggegevens onjuist!";
+  }
+  
+  // Check 2: Leeftijd
+  if (leeftijd < minimumLeeftijd) {
+    return `Je moet minimaal ${minimumLeeftijd} jaar zijn!`;
+  }
+  
+  // Check 3: Speciale rechten voor admin
+  if (gebruikersnaam === correcteGebruiker && leeftijd >= 21) {
+    return "Welkom! Je hebt admin rechten.";
+  }
+  
+  // Standaard succes
+  return "Welkom! Inlog succesvol.";
+}
+
+// Test het systeem
+console.log(checkInlog("admin", "password123", 25)); // Welkom! Je hebt admin rechten.
+console.log(checkInlog("admin", "wrong", 25));     // Inloggegevens onjuist!
+console.log(checkInlog("admin", "password123", 16)); // Je moet minimaal 18 jaar zijn!
+console.log(checkInlog("user", "password123", 25));  // Inloggegevens onjuist!
+      </div>
+
+      <h3>🎲 Switch Statement</h3>
+      <p>Voor veel opties is een <code>switch</code> soms schoner dan veel <code>else if</code> statements:</p>
+      
+      <div class="code-block">
+let dag = "maandag";
+
+// Met else if
+if (dag === "maandag") {
+  console.log("Weekbegin!");
+} else if (dag === "vrijdag") {
+  console.log("Bijna weekend!");
+} else if (dag === "zaterdag" || dag === "zondag") {
+  console.log("Weekend!");
+} else {
+  console.log("Normale werkdag");
+}
+
+// Met switch (schoner)
+switch (dag) {
+  case "maandag":
+    console.log("Weekbegin!");
+    break;
+  case "vrijdag":
+    console.log("Bijna weekend!");
+    break;
+  case "zaterdag":
+  case "zondag":
+    console.log("Weekend!");
+    break;
+  default:
+    console.log("Normale werkdag");
+}
+      </div>
+
+      <h3>🧪 Test Je Kennis</h3>
+      <p>Probeer deze uitdagingen:</p>
+      <ol>
+        <li>Schrijf een functie die checkt of een getal positief, negatief, of nul is</li>
+        <li>Maak een functie die een cijfer omzet naar een beoordeling (A, B, C, D, F)</li>
+        <li>Bouw een simpele calculator met if-statements voor +, -, *, /</li>
+        <li>Schrijf een functie die checkt of een jaar een schrikkeljaar is</li>
+      </ol>
+
+      <h3>💡 Pro Tips voor Conditionals</h3>
+      <ul>
+        <li><strong>Gebruik altijd ===</strong> in plaats van == voor veilige vergelijkingen</li>
+        <li><strong>Vereenvoudig complexe if's</strong> met variabelen</li>
+        <li><strong>Gebruik switch</strong> voor meer dan 3-4 opties</li>
+        <li><strong>Return early</strong> - check eerst voor fouten, dan voor succes</li>
+        <li><strong>Test edge cases</strong> - wat gebeurt bij 0, null, undefined?</li>
+      </ul>
+
+      <h3>🚀 Volgende Stap</h3>
+      <p>Nu je beslissingen kunt maken, leren we hoe we <strong>taken herhalen</strong> met loops!</p>
+    
+        </div>
+
+        <div id="js-loops" class="lesson">
+
+      <h2>Slaapverwekkende taken automatiseren: Loops</h2>
+      <p>Stel dat je 100 keer "Ik zal mijn huiswerk maken" moet opschrijven. In het echt is dat saai en tijdrovend, maar in JavaScript is het één regel code. Dat is de magie van loops!</p>
+      
+      <div class="analogy">
+        <h4>De Hardlooptraining Analogie</h4>
+        <p>Denk aan een <code>for-loop</code> als rondjes rennen op een atletiekbaan:</p>
+        <ul>
+          <li><strong>Beginwaarde (let i = 1):</strong> Je staat bij de startlijn, teller op 1.</li>
+          <li><strong>Conditie (i <= 100):</strong> Je moet stoppen na 100 rondjes.</li>
+          <li><strong>Actie:</strong> Je rent het rondje</li>
+          <li><strong>Volgende:</strong> Rondjeteller gaat met 1 omhoog</li>
+        </ul>
+      </div>
+
+      <h3>🎯 De For-Loop (De Klassieker)</h3>
+      <div class="code-block">
+// Basis for loop
+for (let i = 1; i <= 5; i++) {
+  console.log("Rondje " + i);
+}
+// Output: Rondje 1, Rondje 2, Rondje 3, Rondje 4, Rondje 5
+
+// Aftellen
+for (let i = 10; i >= 0; i--) {
+  console.log("Nog " + i + " seconden...");
+}
+
+// Stappen van 2
+for (let i = 0; i <= 10; i += 2) {
+  console.log("Even getal: " + i);
+}
+      </div>
+
+      <h3>🔄 De While-Loop (Tot er iets verandert)</h3>
+      <p>Gebruik een while loop als je niet weet hoe vaak iets moet herhalen:</p>
+      
+      <div class="code-block">
+// Doorgaan tot de gebruiker stopt
+let doorgaan = true;
+let teller = 0;
+
+while (doorgaan && teller < 10) {
+  console.log("Poging " + (teller + 1));
+  teller++;
+  
+  if (teller === 5) {
+    doorgaan = false;
+  }
+}
+      </div>
+
+      <h3>🔧 Probleem Oplossen: Loop Fouten</h3>
+      
+      <h4>Probleem 1: De Oneindige Loop (Computer Crash!)</h4>
+// }
+
+// ✅ Correct: Zorg dat de conditie verandert
+let i = 0;
+while (i < 10) {
+  console.log(i);
+  i++; // Vergeet dit niet!
+}
+      </div>
+      
+      <div class="error-box">
+        <h4>⚠️ Let op: Infinite Loops</h4>
+        <p>Een infinite loop kan je browser laten crashen! Altijd zorgen dat je loop ergens stopt.</p>
+        <p><strong><span>Redden:</span></strong> <span>Sluit de browser tab en open opnieuw!</span></p>
+      </div>
+
+      <h4>Probleem 2: Off-by-One Fouten</h4>
+      <div class="code-block">
+// ❌ Fout: Een te weinig items
+for (let i = 0; i < 5; i++) {
+  console.log(i); // 0, 1, 2, 3, 4 (5 getallen)
+}
+
+// ❌ Fout: Een te veel items  
+for (let i = 0; i <= 5; i++) {
+  console.log(i); // 0, 1, 2, 3, 4, 5 (6 getallen)
+}
+
+// ✅ Correct: Precies 5 items
+for (let i = 0; i < 5; i++) {
+  console.log(i + 1); // 1, 2, 3, 4, 5
+}
+      </div>
+
+      <h4>Probleem 3: Verkeerde loop type gebruiken</h4>
+      <div class="code-block">
+// ❌ For loop voor onbekende aantal iteraties
+for (let i = 0; !gebruikerIsKlaar; i++) {
+  // Dit is onhandig en onveilig
+}
+
+// ✅ While loop voor onbekende aantal iteraties
+while (!gebruikerIsKlaar) {
+  // Dit is veel logischer
+}
+      </div>
+
+      <h3>🎮 Praktische Oefening: Getal Rader</h3>
+      <p>Laten we een spel bouwen waarbij de computer een getal raadt:</p>
+      
+      <div class="code-block">
+function raadHetGetal(geheimGetal) {
+  let pogingen = 0;
+  let maxPogingen = 10;
+  let geraden = false;
+  
+  // Simuleer verschillende gokken
+  const mogelijkeGokken = [1, 5, 10, 15, 20, 25, 30, 35, 40, 42, 50];
+  
+  console.log("Computer begint met raden...");
+  
+  for (let i = 0; i < mogelijkeGokken.length && pogingen < maxPogingen; i++) {
+    let gok = mogelijkeGokken[i];
+    pogingen++;
+    
+    console.log(`Poging ${pogingen}: Computer raadt ${gok}`);
+    
+    if (gok === geheimGetal) {
+      console.log(`🎉 Geraden in ${pogingen} pogingen!`);
+      geraden = true;
+      break;
+    } else if (gok < geheimGetal) {
+      console.log("Te laag!");
+    } else {
+      console.log("Te hoog!");
+    }
+  }
+  
+  if (!geraden) {
+    console.log(`💀 Niet geraden na ${pogingen} pogingen. Het getal was ${geheimGetal}`);
+  }
+  
+  return geraden;
+}
+
+// Test het spel
+raadHetGetal(35);
+raadHetGetal(3);
+      </div>
+
+      <h3>📊 Array Loops: Werken met Lijsten</h3>
+      <p>Loops zijn perfect voor het verwerken van arrays (lijsten met data):</p>
+      
+      <div class="code-block">
+const studenten = ["Sarah", "Ahmed", "Lisa", "Jan", "Maria"];
+const cijfers = [85, 92, 78, 95, 88];
+
+// For loop met index
+for (let i = 0; i < studenten.length; i++) {
+  console.log(`${studenten[i]} heeft cijfer: ${cijfers[i]}`);
+}
+
+// For...of loop (moderner en schoner)
+for (const student of studenten) {
+  console.log("Student: " + student);
+}
+
+// For...in loop (voor object properties)
+const persoon = {
+  naam: "Jan",
+  leeftijd: 25,
+  stad: "Amsterdam"
+};
+
+for (const eigenschap in persoon) {
+  console.log(`${eigenschap}: ${persoon[eigenschap]}`);
+}
+      </div>
+
+      <h3>🎯 Geneste Loops: Loops in Loops</h3>
+      <p>Soms heb je loops binnen loops nodig, bijvoorbeeld voor een rooster:</p>
+      
+      <div class="code-block">
+const dagen = ["Maandag", "Dinsdag", "Woensdag"];
+const uren = ["9:00", "10:00", "11:00"];
+
+console.log("ROOSTER:");
+for (const dag of dagen) {
+  console.log("\n" + dag + ":");
+  for (const uur of uren) {
+    console.log("  - " + uur + ": Les");
+  }
+}
+      </div>
+
+      <h3>💡 Pro Tips voor Loops</h3>
+      <ul>
+        <li><strong>Kies de juiste loop</strong> - for voor bekend aantal, while voor onbekend</li>
+        <li><strong>Vermijd infinite loops</strong> - altijd zorgen dat de conditie verandert</li>
+        <li><strong>Gebruik for...of</strong> voor arrays - het is moderner en veiliger</li>
+        <li><strong>Break als je klaar bent</strong> - onnodige iteraties vermijden</li>
+        <li><strong>Gebruik continue</strong> om een bepaalde iteratie over te slaan</li>
+      </ul>
+
+      <h3>🚀 Volgende Stap</h3>
+      <p>Nu je taken kunt herhalen, leren we hoe we met <strong>HTML elementen</strong> kunnen werken!</p>
+    
+        </div>
+
+        <div id="js-dom" class="lesson">
+
+      <h2>Praten met je HTML: DOM Manipulatie</h2>
+      <p>Met de <strong>DOM</strong> (Document Object Model) kan JavaScript 'inbreken' in je HTML en dingen veranderen terwijl de gebruiker kijkt. Dit is hoe we websites echt interactief maken!</p>
+      
+      <div class="analogy">
+        <h4>De Boom Analogie</h4>
+        <p>Denk aan je HTML-pagina als een stamboom of een echte boom:</p>
+        <ul>
+          <li><strong>De Wortel (root):</strong> De <code>&lt;html&gt;</code> tag</li>
+          <li><strong>De Takken (nodes):</strong> De <code>&lt;body&gt;</code>, <code>&lt;div&gt;</code>, <code>&lt;h1&gt;</code> tags</li>
+          <li><strong>De Bladeren:</strong> De tekst en afbeeldingen in de tags</li>
+        </ul>
+      </div>
+
+      <h3>🔧 Essentiële DOM Methoden</h3>
+      
+      <h4>1. Elementen Selecteren</h4>
+      <div class="code-block">
+// Selecteer op ID
+const titel = document.getElementById("mijn-titel");
+
+// Selecteer op CSS-stijl (super krachtig!)
+const knop = document.querySelector(".btn-hoofd");
+const alleItems = document.querySelectorAll("li");
+      </div>
+
+      <h4>2. Inhoud en Stijl Aanpassen</h4>
+      <div class="code-block">
+// Tekst veranderen
+titel.innerText = "Welkom op mijn site!";
+
+// HTML toevoegen
+titel.innerHTML = "Welkom bij &lt;em&gt;JS Learn&lt;/em&gt;!";
+
+// Kleur aanpassen via JavaScript
+titel.style.color = "gold";
+titel.style.fontSize = "32px";
+
+// Direct CSS styling (niet aanbevolen)
+titel.style.color = "red";
+titel.style.fontSize = "24px";
+titel.style.backgroundColor = "yellow";
+
+// Attributen veranderen
+titel.setAttribute("data-user", "student123");
+const userId = titel.getAttribute("data-user");
+      </div>
+
+      <h3>🔧 Probleem Oplossen: DOM Fouten</h3>
+      
+      <h4>Probleem 1: Element niet gevonden</h4>
+      <div class="code-block">
+&lt;pre&gt;&lt;code&gt;// ❌ Fout: Element bestaat niet
+const nietBestaandElement = document.getElementById("niet-bestaand");
+nietBestaandElement.innerText = "Test"; // TypeError: Cannot read property 'innerText' of null
+
+// ✅ Oplossing: Altijd checken of element bestaat
+const element = document.getElementById("mijn-element");
+if (element) {
+  element.innerText = "Test";
+} else {
+  console.log("Element niet gevonden!");
+}&lt;/code&gt;&lt;/pre&gt;
+      </div>
+      
+      <h4>Probleem 2: Script te vroeg uitgevoerd</h4>
+      <div class="code-block">
+&lt;pre&gt;&lt;code&gt;&lt;!-- ❌ Fout: Script bovenaan HTML --&gt;
+&lt;script&gt;
+  const titel = document.getElementById("titel"); // null!
+  titel.innerText = "Test"; // Fout!
+&lt;/script&gt;
+&lt;h1 id="titel"&gt;Titel&lt;/h1&gt;
+
+&lt;!-- ✅ Correct: Script onderaan HTML --&gt;
+&lt;h1 id="titel"&gt;Titel&lt;/h1&gt;
+&lt;script&gt;
+  const titel = document.getElementById("titel"); // Werkt!
+  titel.innerText = "Test";
+&lt;/script&gt;
+
+&lt;!-- ✅ Of met DOMContentLoaded --&gt;
+&lt;script&gt;
+  document.addEventListener('DOMContentLoaded', function() {
+    const titel = document.getElementById("titel"); // Werkt altijd!
+    titel.innerText = "Test";
+  });
+&lt;/script&gt;&lt;/code&gt;&lt;/pre&gt;
+      </div>
+
+      <h3>🎮 Praktische Oefening: Interactieve To-Do List</h3>
+      <p>Laten we een complete to-do list bouwen met DOM manipulatie:</p>
+      
+      <div class="code-block">
+function setupTodoList() {
+  const input = document.getElementById("todo-input");
+  const addButton = document.getElementById("add-button");
+  const todoList = document.getElementById("todo-list");
+  
+  let todos = [];
+  
+  // Functie om nieuwe todo toe te voegen
+  function addTodo() {
+    const tekst = input.value.trim();
+    
+    if (tekst === "") {
+      alert("Voer eerst iets in!");
+      return;
+    }
+    
+    // Maak nieuw todo object
+    const todo = {
+      id: Date.now(),
+      tekst: tekst,
+      voltooid: false
+    };
+    
+    todos.push(todo);
+    renderTodos();
+    input.value = ""; // Leeg het input veld
+  }
+  
+  // Functie om todos te tonen
+  function renderTodos() {
+    todoList.innerHTML = ""; // Leeg de lijst
+    
+    todos.forEach(todo => {
+      const li = document.createElement("li");
+      li.className = todo.voltooid ? "voltooid" : "";
+      li.innerHTML = `
+        &lt;span&gt;${todo.tekst}&lt;/span&gt;
+        &lt;button onclick="verwijderTodo(${todo.id})"&gt;❌&lt;/button&gt;
+        &lt;button onclick="toggleTodo(${todo.id})"&gt;${todo.voltooid ? '↩️' : '✅'}&lt;/button&gt;
+      `;
+      todoList.appendChild(li);
+    });
+  }
+  
+  // Functie om todo te verwijderen
+  window.verwijderTodo = function(id) {
+    todos = todos.filter(todo => todo.id !== id);
+    renderTodos();
+  };
+  
+  // Functie om todo status te togglen
+  window.toggleTodo = function(id) {
+    const todo = todos.find(todo => todo.id === id);
+    if (todo) {
+      todo.voltooid = !todo.voltooid;
+      renderTodos();
+    }
+  };
+  
+  // Event listeners
+  addButton.addEventListener("click", addTodo);
+  input.addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+      addTodo();
+    }
+  });
+}
+
+// Start de todo list als de pagina geladen is
+document.addEventListener('DOMContentLoaded', setupTodoList);
+      </div>
+
+      <h3>📊 Elementen Creëren en Verwijderen</h3>
+      <p>Je kunt ook compleet nieuwe elementen creëren:</p>
+      
+      <div class="code-block">
+// Nieuw element creëren
+const nieuweDiv = document.createElement("div");
+nieuweDiv.className = "nieuwe-box";
+nieuweDiv.innerText = "Dit is een nieuw element!";
+
+// Element toevoegen aan de pagina
+document.body.appendChild(nieuweDiv);
+
+// Element invoegen voor een ander element
+const referentieElement = document.getElementById("referentie");
+document.body.insertBefore(nieuweDiv, referentieElement);
+
+// Element verwijderen
+const teVerwijderen = document.getElementById("verwijder-mij");
+if (teVerwijderen) {
+  teVerwijderen.remove();
+}
+      </div>
+
+      <h3>🧪 Test Je Kennis</h3>
+      <p>Probeer deze uitdagingen:</p>
+      <ol>
+        <li>Maak een knop die de achtergrondkleur van de pagina verandert</li>
+        <li>Bouw een simpele teller die omhoog gaat als je klikt</li>
+        <li>Maak een functie die alle tekst op de pagina veranderd</li>
+        <li>Bouw een color picker die de tekstkleur aanpast</li>
+      </ol>
+
+      <h3>💡 Pro Tips voor DOM Manipulatie</h3>
+      <ul>
+        <li><strong>Wacht op DOMContentLoaded</strong> - voer scripts uit als HTML geladen is</li>
+        <li><strong>Gebruik querySelector</strong> - moderner en flexibeler dan getById</li>
+        <li><strong>Vermijd innerHTML</strong> voor user input (veiligheidsrisico!)</li>
+        <li><strong>Gebruik classList</strong> voor CSS classes in plaats van direct styling</li>
+        <li><strong>Cache je elementen</strong> - beweer ze niet steeds opnieuw te vinden</li>
+      </ul>
+
+      <h3>🚀 Volgende Stap</h3>
+      <p>Nu je HTML kunt veranderen, leren we hoe we kunnen <strong>reageren op gebruikersacties</strong> met events!</p>
+      
+      <h4>Keyboard Events</h4>
+      <ul>
+        <li><strong>keydown:</strong> Toets wordt ingedrukt</li>
+        <li><strong>keyup:</strong> Toets wordt losgelaten</li>
+        <li><strong>keypress:</strong> Toets wordt ingedrukt (oud, gebruik keydown)</li>
+      </ul>
+      
+      <h4>Form Events</h4>
+      <ul>
+        <li><strong>submit:</strong> Formulier wordt verzonden</li>
+        <li><strong>change:</strong> Waarde van input verandert</li>
+        <li><strong>focus/blur:</strong> Element krijgt/verliest focus</li>
+        <li><strong>input:</strong> Waarde verandert in real-time</li>
+      </ul>
+      
+      <h4>Window/Page Events</h4>
+      <ul>
+        <li><strong>load:</strong> Pagina is volledig geladen</li>
+        <li><strong>resize:</strong> Browser venster wordt vergroot/verkleind</li>
+        <li><strong>scroll:</strong> Gebruiker scrollt de pagina</li>
+        <li><strong>unload:</strong> Gebruiker verlaat de pagina</li>
+      </ul>
+
+      <h3>Event Listeners Toevoegen</h3>
+      <p>De moderne manier om events te gebruiken is met <code>addEventListener</code>:</p>
+      
+      <div class="code-block">
+// Basis syntax
+element.addEventListener(eventType, callbackFunction);
+
+// Voorbeeld met knop
+const knop = document.querySelector("button");
+
+knop.addEventListener("click", function() {
+  console.log("Knop geklikt!");
+});
+
+// Met arrow function (moderner)
+knop.addEventListener("click", () => {
+  console.log("Knop geklikt met arrow function!");
+});
+
+// Met aparte functie
+function handleKlik() {
+  console.log("Knop geklikt met aparte functie!");
+}
+knop.addEventListener("click", handleKlik);
+      </div>
+
+      <h3>🔧 Probleem Oplossen: Event Fouten</h3>
+      
+      <h4>Probleem 1: Element bestaat niet</h4>
+      <div class="code-block">
+// ❌ Fout: Element niet gevonden
+const knop = document.querySelector(".bestaat-niet");
+knop.addEventListener("click", function() {
+  console.log("Dit werkt nooit!");
+}); // TypeError: Cannot read property 'addEventListener' of null
+
+// ✅ Oplossing: Altijd checken
+const knop = document.querySelector(".mijn-knop");
+if (knop) {
+  knop.addEventListener("click", function() {
+    console.log("Dit werkt altijd!");
+  });
+}
+
+// ✅ Of wacht tot DOM geladen is
+document.addEventListener('DOMContentLoaded', function() {
+  const knop = document.querySelector(".mijn-knop");
+  knop.addEventListener("click", function() {
+    console.log("Dit werkt altijd!");
+  });
+});
+      </div>
+
+      <h4>Probleem 2: Meerdere keren listener toevoegen</h4>
+      <div class="code-block">
+// ❌ Fout: Dubbele listeners
+const knop = document.querySelector("button");
+knop.addEventListener("click", function() {
+  console.log("Eerste listener");
+});
+knop.addEventListener("click", function() {
+  console.log("Tweede listener"); // Beide worden uitgevoerd!
+});
+
+// ✅ Oplossing: Verwijder oude listener eerst
+function handleClick() {
+  console.log("Enkele listener");
+}
+
+// Eerst verwijderen, dan toevoegen
+knop.removeEventListener("click", handleClick);
+knop.addEventListener("click", handleClick);
+      </div>
+
+      <h4>Probleem 3: Event bubbling en capturing</h4>
+      <div class="code-block">
+// HTML:
+// &lt;div id="outer"&gt;
+//   &lt;div id="inner"&gt;Klik mij&lt;/div&gt;
+// &lt;/div&gt;
+
+const outer = document.getElementById("outer");
+const inner = document.getElementById("inner");
+
+// Beide worden uitgevoerd (bubbling)
+inner.addEventListener("click", function() {
+  console.log("Inner geklikt");
+});
+
+outer.addEventListener("click", function() {
+  console.log("Outer geklikt"); // Wordt ook uitgevoerd!
+});
+
+// Stop bubbling met event.stopPropagation()
+inner.addEventListener("click", function(event) {
+  console.log("Alleen inner geklikt");
+  event.stopPropagation(); // Stop bubbling
+});
+      </div>
+
+      <h3>🎮 Praktische Oefening: Interactieve Counter</h3>
+      <p>Laten we een complete counter bouwen met events:</p>
+      
+      <div class="code-block">
+// HTML:
+// &lt;div class="counter"&gt;
+//   &lt;button id="minus"&gt;-&lt;/button&gt;
+//   &lt;span id="count"&gt;0&lt;/span&gt;
+//   &lt;button id="plus"&gt;+&lt;/button&gt;
+//   &lt;button id="reset"&gt;Reset&lt;/button&gt;
+// &lt;/div&gt;
+
+function setupCounter() {
+  let count = 0;
+  const countDisplay = document.getElementById("count");
+  const minusBtn = document.getElementById("minus");
+  const plusBtn = document.getElementById("plus");
+  const resetBtn = document.getElementById("reset");
+  
+  // Update display functie
+  function updateDisplay() {
+    countDisplay.textContent = count;
+    
+    // Voeg styling toe op basis van waarde
+    if (count > 0) {
+      countDisplay.style.color = "green";
+    } else if (count < 0) {
+      countDisplay.style.color = "red";
+    } else {
+      countDisplay.style.color = "black";
+    }
+  }
+  
+  // Event listeners
+  plusBtn.addEventListener("click", function() {
+    count++;
+    updateDisplay();
+    console.log("Count is nu:", count);
+  });
+  
+  minusBtn.addEventListener("click", function() {
+    count--;
+    updateDisplay();
+    console.log("Count is nu:", count);
+  });
+  
+  resetBtn.addEventListener("click", function() {
+    count = 0;
+    updateDisplay();
+    console.log("Count gereset!");
+  });
+  
+  // Keyboard events
+  document.addEventListener("keydown", function(event) {
+    if (event.key === "ArrowUp" || event.key === "+") {
+      count++;
+      updateDisplay();
+    } else if (event.key === "ArrowDown" || event.key === "-") {
+      count--;
+      updateDisplay();
+    } else if (event.key === "0") {
+      count = 0;
+      updateDisplay();
+    }
+  });
+  
+  // Initialiseer display
+  updateDisplay();
+}
+
+// Start de counter als DOM geladen is
+document.addEventListener('DOMContentLoaded', setupCounter);
+      </div>
+
+      <h3>🎯 Advanced Event Concepts</h3>
+      
+      <h4>Event Delegation</h4>
+      <p>In plaats van listeners op elke knop te zetten, zet je één listener op de parent:</p>
+      
+      <div class="code-block">
+// HTML:
+// &lt;ul id="lijst"&gt;
+//   &lt;li data-id="1"&gt;Item 1&lt;/li&gt;
+//   &lt;li data-id="2"&gt;Item 2&lt;/li&gt;
+//   &lt;li data-id="3"&gt;Item 3&lt;/li&gt;
+// &lt;/ul&gt;
+
+const lijst = document.getElementById("lijst");
+
+// Eén listener voor alle li elementen
+lijst.addEventListener("click", function(event) {
+  // Check of er op een li geklikt is
+  if (event.target.tagName === "LI") {
+    const id = event.target.getAttribute("data-id");
+    console.log("Geklikt op item:", id);
+  }
+});
+      </div>
+
+      <h4>Custom Events</h4>
+      <p>Je kunt je eigen events creëren:</p>
+      
+      <div class="code-block">
+// Creëer een custom event
+const customEvent = new CustomEvent('dataUpdated', {
+  detail: { message: 'Data is bijgewerkt!' }
+});
+
+// Luister naar het custom event
+document.addEventListener('dataUpdated', function(event) {
+  console.log(event.detail.message);
+});
+
+// Trigger het custom event
+document.dispatchEvent(customEvent);
+      </div>
+
+      <h3>🧪 Test Je Kennis</h3>
+      <p>Probeer deze uitdagingen:</p>
+      <ol>
+        <li>Bouw een kleuren-wisselaar die de achtergrond verandert bij klik</li>
+        <li>Maak een toetsenbord-navigatie voor je pagina</li>
+        <li>Implementeer event delegation voor een lijst met items</li>
+        <li>Bouw een formulier dat real-time valideert</li>
+        <li>Maak een drag-and-drop interface</li>
+      </ol>
+
+      <h3>💡 Pro Tips voor Events</h3>
+      <ul>
+        <li><strong>Gebruik console.log</strong> om events te debuggen</li>
+        <li><strong>Wacht op DOMContentLoaded</strong> voor DOM manipulatie</li>
+        <li><strong>Gebruik event delegation</strong> voor veel elementen</li>
+        <li><strong>Verwijder listeners</strong> als je ze niet meer nodig hebt</li>
+        <li><strong>Gebruik preventDefault()</strong> om default gedrag te stoppen</li>
+      </ul>
+
+      <h3>🚀 Volgende Stap</h3>
+      <p>Nu je events beheerst, leren we hoe we met <strong>arrays</strong> lijsten met data kunnen beheren!</p>
+    
+        </div>
+
+        <div id="js-arrays" class="lesson">
+
+      <h2>Boodschappenlijstjes in code: Complete Arrays</h2>
+      <p>Soms heb je niet één variabele nodig, maar een hele lijst. Bijvoorbeeld een lijst met namen van je vrienden, producten in een webshop, of scores in een game. Hiervoor gebruiken we een <strong>Array</strong> - een geordende verzameling van data.</p>
+      
+      <div class="analogy">
+        <h4>De Boekenplank Analogie</h4>
+        <p>Een array is als een boekenplank:</p>
+        <ul>
+          <li><strong>Array:</strong> De hele boekenplank</li>
+          <li><strong>Index:</strong> De positie van elk boek (beginnend bij 0)</li>
+          <li><strong>Elementen:</strong> De individuele boeken</li>
+          <li><strong>Length:</strong> Het totale aantal boeken</li>
+        </ul>
+      </div>
+
+      <h3>📚 Arrays Creëren en Gebruiken</h3>
+      
+      <div class="code-block">
+// Arrays maken
+const legeArray = [];                    // Lege array
+const getallen = [1, 2, 3, 4, 5];          // Array met getallen
+const namen = ["Jan", "Anisa", "Klaas"];    // Array met strings
+const gemixed = ["Jan", 25, true, null];     // Array met verschillende types
+const genesteArray = [[1, 2], [3, 4]];     // Array in een array
+
+// Array properties
+console.log(namen[0]);                    // "Jan" (eerste element)
+console.log(namen[namen.length - 1]);    // "Klaas" (laatste element)
+      </div>
+
+      <h3>🔧 Essentiële Array Methods</h3>
+      
+      <h4>Elementen Toevoegen</h4>
+      <div class="code-block">
+const boodschappen = ["melk", "brood"];
+
+// Aan het einde toevoegen
+boodschappen.push("eieren");          // ["melk", "brood", "eieren"]
+boodschappen.push("kaas", "boter");    // ["melk", "brood", "eieren", "kaas", "boter"]
+
+// Aan het begin toevoegen
+boodschappen.unshift("fruit");          // ["fruit", "melk", "brood", "eieren", "kaas", "boter"]
+
+boodschappen.splice(2, 0, "yoghurt");   // Voegt "yoghurt" in op index 2
+      </div>
+
+      <h4>Elementen Verwijderen</h4>
+      <div class="code-block">
+const taken = ["wassen", "koken", "eten", "afwassen"];
+
+// Laatste element verwijderen
+const laatsteTaak = taken.pop();          // "afwassen"
+// taken is nu: ["wassen", "koken", "eten"]
+
+// Eerste element verwijderen
+const eersteTaak = taken.shift();        // "wassen"
+// taken is nu: ["koken", "eten"]
+
+// Specifiek element verwijderen
+taken.splice(1, 1);                    // Verwijder 1 element vanaf index 1
+// taken is nu: ["koken"]
+      </div>
+
+      <h4>Arrays Doorzoeken</h4>
+      <div class="code-block">
+const studenten = ["Sarah", "Ahmed", "Lisa", "Jan"];
+
+// Zoeken naar element
+const index = studenten.indexOf("Lisa"); // 2
+const gevonden = index !== -1;             // true
+
+// Check of element bestaat (moderner)
+const heeftLisa = studenten.includes("Lisa"); // true
+const heeftPeter = studenten.includes("Peter"); // false
+
+// Eerste element vinden dat aan conditie voldoet
+const eersteMetA = studenten.find(naam => naam.startsWith("A")); // "Ahmed"
+      </div>
+
+      <h4>Arrays Transformeren</h4>
+      <div class="code-block">
+const getallen = [1, 2, 3, 4, 5];
+
+// Map: elk element transformeren
+const verdubbeld = getallen.map(getal => getal * 2); // [2, 4, 6, 8, 10]
+const namenMetHoofdletter = studenten.map(naam => naam.toUpperCase());
+
+// Filter: elementen selecteren
+const evenGetallen = getallen.filter(getal => getal % 2 === 0); // [2, 4]
+const langeNamen = studenten.filter(naam => naam.length > 4); // ["Sarah", "Ahmed"]
+
+// Reduce: array naar enkele waarde
+const som = getallen.reduce((totaal, getal) => totaal + getal, 0); // 15
+const product = getallen.reduce((totaal, getal) => totaal * getal, 1); // 120
+      </div>
+
+      <h3>🔧 Probleem Oplossen: Array Fouten</h3>
+      
+      <h4>Probleem 1: Undefined bij niet-bestaande index</h4>
+      <div class="code-block">
+const kleuren = ["rood", "groen", "blauw"];
+
+// ❌ Fout: Proberen toegang tot niet-bestaande index
+console.log(kleuren[5]); // undefined
+
+// ❌ Fout: Methods op undefined aanroepen
+console.log(kleuren[5].toUpperCase()); // TypeError
+
+// ✅ Oplossing: Check of property bestaat
+if (kleuren[5]) {
+  console.log(kleuren[5].toUpperCase());
+}
+
+// ✅ Of gebruik optional chaining
+console.log(kleuren[5]?.toUpperCase()); // undefined (geen fout!)
+
+// ✅ Of gebruik de in operator
+if ("5" in kleuren) {
+  console.log(kleuren[5]);
+}
+      </div>
+
+      <h4>Probleem 2: Array modificatie tijdens iteratie</h4>
+      <div class="code-block">
+const takenLijst = ["taak1", "taak2", "taak3"];
+
+// ❌ Fout: Array wijzigen tijdens forEach
+takenLijst.forEach((taak, index) => {
+  if (taak === "taak2") {
+    takenLijst.splice(index, 1); // Dit veroorzaakt problemen!
+  }
+});
+
+// ✅ Oplossing: Gebruik filter om nieuwe array te maken
+const nieuweTaken = takenLijst.filter(taak => taak !== "taak2");
+
+// ✅ Of gebruik for-lus van achter naar voren
+for (let i = takenLijst.length - 1; i >= 0; i--) {
+  if (takenLijst[i] === "taak2") {
+    takenLijst.splice(i, 1);
+  }
+}
+      </div>
+
+      <h4>Probleem 3: Verwarring tussen push en assignment</h4>
+      <div class="code-block">
+let lijst = [1, 2, 3];
+
+// ❌ Fout: Array vervangen in plaats van toevoegen
+lijst = [4, 5, 6]; // Dit vervangt de hele array!
+
+// ❌ Fout: Proberen element toe te voegen met =
+lijst[3] = 4; // Dit werkt maar is niet de juiste manier
+
+// ✅ Correct: Gebruik push om elementen toe te voegen
+lijst.push(4, 5, 6);
+
+// ✅ Of gebruik spread operator om arrays te combineren
+lijst = [...lijst, 4, 5, 6];
+      </div>
+
+      <h3>🎮 Praktische Oefening: Todo Manager</h3>
+      <p>Laten we een complete todo manager bouwen met arrays:</p>
+      
+      <div class="code-block">
+class TodoManager {
+  constructor() {
+    this.todos = [];
+    this.volgendeId = 1;
+  }
+  
+  // Todo toevoegen
+  toevoegen(titel, beschrijving = "") {
+    const todo = {
+      id: this.volgendeId++,
+      titel,
+      beschrijving,
+      voltooid: false,
+      aangemaakt: new Date(),
+      voltooidOp: null
+    };
+    
+    this.todos.push(todo);
+    return todo;
+  }
+  
+  // Todo voltooien
+  voltooien(id) {
+    const todo = this.todos.find(t => t.id === id);
+    if (todo) {
+      todo.voltooid = true;
+      todo.voltooidOp = new Date();
+      return true;
+    }
+    return false;
+  }
+  
+  // Todo verwijderen
+  verwijderen(id) {
+    const index = this.todos.findIndex(t => t.id === id);
+    if (index !== -1) {
+      this.todos.splice(index, 1);
+      return true;
+    }
+    return false;
+  }
+  
+  // Alle todos ophalen
+  alleTodos() {
+    return [...this.todos]; // Kopie om externe modificatie te voorkomen
+  }
+  
+  // Voltooide todos ophalen
+  voltooideTodos() {
+    return this.todos.filter(t => t.voltooid);
+  }
+  
+  // Actieve todos ophalen
+  actieveTodos() {
+    return this.todos.filter(t => !t.voltooid);
+  }
+  
+  // Zoeken
+  zoeken(zoekTerm) {
+    const term = zoekTerm.toLowerCase();
+    return this.todos.filter(todo => 
+      todo.titel.toLowerCase().includes(term) ||
+      todo.beschrijving.toLowerCase().includes(term)
+    );
+  }
+  
+  // Statistieken
+  statistieken() {
+    const totaal = this.todos.length;
+    const voltooid = this.voltooideTodos().length;
+    const actief = this.actieveTodos().length;
+    
+    return {
+      totaal,
+      voltooid,
+      actief,
+      percentage: totaal > 0 ? Math.round((voltooid / totaal) * 100) : 0
+    };
+  }
+}
+
+// Gebruik de TodoManager
+const manager = new TodoManager();
+
+manager.toevoegen("Boodschappen doen", "Melk, brood, eieren kopen");
+manager.toevoegen("Studeren");
+manager.toevoegen("Sporten", "Naar de sportschool gaan");
+
+manager.voltooien(1);
+
+console.log("Alle todos:", manager.alleTodos());
+console.log("Statistieken:", manager.statistieken());
+console.log("Zoeken:", manager.zoeken("sport"));
+      </div>
+
+      <h3>🎯 Advanced Array Concepts</h3>
+      
+      <h4>Array Destructuring</h4>
+      <div class="code-block">
+const persoon = ["Jan", 25, "Amsterdam", true];
+
+// Traditioneel
+const naam = persoon[0];
+const leeftijd = persoon[1];
+const stad = persoon[2];
+const isStudent = persoon[3];
+
+// Met destructuring
+const [naamDest, leeftijdDest, stadDest, isStudentDest] = persoon;
+const [eerste, tweede, ...rest] = persoon;
+console.log(rest); // ["Amsterdam", true]
+      </div>
+
+      <h4>Spread en Rest Operators</h4>
+      <div class="code-block">
+// Spread operator: arrays combineren
+const arr1 = [1, 2, 3];
+const arr2 = [4, 5, 6];
+const gecombineerd = [...arr1, ...arr2]; // [1, 2, 3, 4, 5, 6]
+
+// Rest operator: rest van elementen verzamelen
+const [eerste, ...rest] = [1, 2, 3, 4, 5];
+console.log(eerste); // 1
+console.log(rest); // [2, 3, 4, 5]
+
+// In functies
+function som(...getallen) {
+  return getallen.reduce((totaal, getal) => totaal + getal, 0);
+}
+console.log(som(1, 2, 3, 4, 5)); // 15
+      </div>
+
+      <h3>🧪 Test Je Kennis</h3>
+      <p>Probeer deze uitdagingen:</p>
+      <ol>
+        <li>Bouw een functie die dubbele waarden uit een array verwijdert</li>
+        <li>Maak een array sorteerfunctie die op verschillende criteria kan sorteren</li>
+        <li>Implementeer een array "chunk" functie die grote arrays opbreekt</li>
+        <li>Bouw een array "flatten" functie voor geneste arrays</li>
+        <li>Maak een array intersection functie</li>
+      </ol>
+
+      <h3>💡 Pro Tips voor Arrays</h3>
+      <ul>
+        <li><strong>Gebruik const</strong> voor arrays die je niet vervangt</li>
+        <li><strong>Gebruik map/filter/reduce</strong> in plaats van loops</li>
+        <li><strong>Vermijd mutatie</strong> tijdens iteratie</li>
+        <li><strong>Gebruik includes()</strong> in plaats van indexOf() !== -1</li>
+        <li><strong>Gebruik spread operator</strong> voor array copying</li>
+      </ul>
+
+      <h3>🚀 Volgende Stap</h3>
+      <p>Nu je arrays beheerst, leren we hoe we met <strong>objects</strong> complexe datastructuren kunnen bouwen!</p>
+    
+        </div>
+
+        <div id="js-objects" class="lesson">
+
+      <h2>Echte objecten nabootsen: Complete Objects</h2>
+      <p>Een Array is handig voor een simpele lijst, maar wat als je meer details wilt opslaan? Bijvoorbeeld een auto met een merk, kleur, bouwjaar en kilometerstand? Dan gebruik je een <strong>Object</strong> - een verzameling van eigenschappen (properties) en methoden (functions).</p>
+      
+      <div class="analogy">
+        <h4>De Paspoort Analogie</h4>
+        <p>Een object is als een paspoort:</p>
+        <ul>
+          <li><strong>Object:</strong> Het hele paspoort</li>
+          <li><strong>Properties:</strong> Naam, geboortedatum, nationaliteit</li>
+          <li><strong>Methods:</strong> Handtekening zetten, foto vernieuwen</li>
+          <li><strong>Nested objects:</strong> Adres binnen het paspoort</li>
+        </ul>
+      </div>
+
+      <h3>📚 Objecten Creëren en Gebruiken</h3>
+      
+      <div class="code-block">
+// Object literal syntax
+const auto = {
+  merk: "Toyota",
+  model: "Corolla",
+  bouwjaar: 2020,
+  kleur: "blauw",
+  kilometerstand: 45000,
+  isElektrisch: false
+};
+
+// Properties benaderen
+console.log(auto.merk);           // "Toyota"
+console.log(auto["model"]);      // "Corolla"
+console.log(auto.kilometerstand); // 45000
+
+// Properties aanpassen
+auto.kilometerstand = 46000;
+auto.kleur = "rood";
+
+// Properties toevoegen
+auto.brandstof = "benzine";
+auto.hasAirco = true;
+
+// Properties verwijderen
+delete auto.isElektrisch;
+      </div>
+
+      <h3>🔧 Object Methods</h3>
+      <p>Objects kunnen ook functies bevatten (methods):</p>
+      
+      <div class="code-block">
+const telefoon = {
+  merk: "iPhone",
+  model: "15 Pro",
+  batterijPercentage: 85,
+  
+  // Method om te bellen
+  bel(nummer) {
+    console.log(`Bellen naar ${nummer}...`);
+    this.batterijPercentage -= 2;
+    return `Aan het bellen met ${this.merk} ${this.model}`;
+  },
+  
+  // Method om batterij te checken
+  checkBatterij() {
+    if (this.batterijPercentage < 20) {
+      return "Batterij is bijna leeg!";
+    } else if (this.batterijPercentage < 50) {
+      return "Batterij is halfvol.";
+    } else {
+      return "Batterij is goed.";
+    }
+  },
+  
+  // Method om op te laden
+  opladen(minuten) {
+    this.batterijPercentage = Math.min(100, this.batterijPercentage + minuten);
+    return `Batterij is nu ${this.batterijPercentage}%`;
+  }
+};
+
+// Methods gebruiken
+console.log(telefoon.bel("06-12345678"));
+console.log(telefoon.checkBatterij());
+console.log(telefoon.opladen(30));
+      </div>
+
+      <h3>🔧 Probleem Oplossen: Object Fouten</h3>
+      
+      <h4>Probleem 1: Undefined properties</h4>
+      <div class="code-block">
+const persoon = {
+  naam: "Jan",
+  leeftijd: 25
+};
+
+// ❌ Fout: Proberen toegang tot niet-bestaande property
+console.log(persoon.stad); // undefined
+
+// ❌ Fout: Methods op undefined aanroepen
+console.log(persoon.stad.toUpperCase()); // TypeError
+
+// ✅ Oplossing: Check of property bestaat
+if (persoon.stad) {
+  console.log(persoon.stad.toUpperCase());
+}
+
+// ✅ Of gebruik optional chaining
+console.log(persoon.stad?.toUpperCase()); // undefined (geen fout!)
+
+// ✅ Of gebruik de in operator
+if ("stad" in persoon) {
+  console.log(persoon.stad);
+}
+      </div>
+
+      <h4>Probleem 2: 'this' context verliezen</h4>
+      <div class="code-block">
+const rekenmachine = {
+  getal: 10,
+  
+  // ❌ Fout: 'this' werkt niet correct met arrow functions
+  verdubbel: () => {
+    return this.getal * 2; // this is undefined!
+  },
+  
+  // ✅ Correct: Gebruik normale function
+  verdubbelCorrect: function() {
+    return this.getal * 2; // this verwijst naar rekenmachine
+  },
+  
+  // ✅ Of gebruik shorthand syntax
+  verdubbelShorthand() {
+    return this.getal * 2;
+  }
+};
+
+console.log(rekenmachine.verdubbelCorrect()); // 20
+console.log(rekenmachine.verdubbelShorthand()); // 20
+      </div>
+
+      <h4>Probleem 3: Object referenties</h4>
+      <div class="code-block">
+const auto1 = { merk: "Toyota", model: "Corolla" };
+const auto2 = auto1; // Geen kopie, maar referentie!
+
+// ❌ Fout: auto2 verandert ook auto1
+auto2.model = "Camry";
+console.log(auto1.model); // "Camry" (verrassend!)
+
+// ✅ Oplossing: Echte kopie maken
+const auto3 = { ...auto1 }; // Spread operator
+const auto4 = Object.assign({}, auto1); // Object.assign
+const auto5 = JSON.parse(JSON.stringify(auto1)); // Deep copy
+
+auto3.model = "Prius";
+console.log(auto1.model); // "Camry" (onveranderd)
+console.log(auto3.model); // "Prius"
+      </div>
+
+      <h3>🎮 Praktische Oefening: Studenten Systeem</h3>
+      <p>Laten we een compleet studenten beheersysteem bouwen met objects:</p>
+      
+      <div class="code-block">
+class Student {
+  constructor(voornaam, achternaam, studentNummer) {
+    this.voornaam = voornaam;
+    this.achternaam = achternaam;
+    this.studentNummer = studentNummer;
+    this.cijfers = [];
+    this.aanwezigheid = {};
+    this.isActief = true;
+  }
+  
+  // Volledige naam
+  get volledigeNaam() {
+    return `${this.voornaam} ${this.achternaam}`;
+  }
+  
+  // Cijfer toevoegen
+  voegCijferToe(vak, cijfer) {
+    if (cijfer < 1 || cijfer > 10) {
+      throw new Error("Cijfer moet tussen 1 en 10 zijn");
+    }
+    
+    this.cijfers.push({
+      vak,
+      cijfer,
+      datum: new Date(),
+      gewicht: this.getVakGewicht(vak)
+    });
+    
+    return `Cijfer ${cijfer} toegevoegd voor ${vak}`;
+  }
+  
+  // Gemiddelde berekenen
+  get gemiddelde() {
+    if (this.cijfers.length === 0) {
+      return 0;
+    }
+    
+    const totaalGewicht = this.cijfers.reduce((sum, c) => sum + c.gewicht, 0);
+    const gewogenSom = this.cijfers.reduce((sum, c) => sum + (c.cijfer * c.gewicht), 0);
+    
+    return Math.round((gewogenSom / totaalGewicht) * 10) / 10;
+  }
+  
+  // Status ophalen
+  get status() {
+    const gem = this.gemiddelde;
+    if (gem >= 7) return "Goed";
+    if (gem >= 5.5) return "Voldoende";
+    return "Onvoldoende";
+  }
+  
+  // Aanwezigheid registreren
+  registreerAanwezigheid(datum, aanwezig) {
+    this.aanwezigheid[datum] = aanwezig;
+  }
+  
+  // Aanwezigheidspercentage
+  get aanwezigheidsPercentage() {
+    const totaal = Object.keys(this.aanwezigheid).length;
+    if (totaal === 0) return 0;
+    
+    const aanwezig = Object.values(this.aanwezigheid).filter(a => a).length;
+    return Math.round((aanwezig / totaal) * 100);
+  }
+  
+  // Rapport genereren
+  genereerRapport() {
+    return {
+      student: this.volledigeNaam,
+      studentNummer: this.studentNummer,
+      gemiddelde: this.gemiddelde,
+      status: this.status,
+      aantalCijfers: this.cijfers.length,
+      aanwezigheid: this.aanwezigheidsPercentage(),
+      cijfers: this.cijfers.map(c => ({ vak: c.vak, cijfer: c.cijfer })),
+      isActief: this.isActief
+    };
+  }
+  
+  // Private helper method
+  getVakGewicht(vak) {
+    const gewichten = {
+      "Wiskunde": 3,
+      "Nederlands": 2,
+      "Engels": 2,
+      "Geschiedenis": 1,
+      default: 1
+    };
+    return gewichten[vak] || gewichten.default;
+  }
+}
+
+// Gebruik de Student class
+const student1 = new Student("Sarah", "Jansen", "2024001");
+const student2 = new Student("Ahmed", "Mohamed", "2024002");
+
+// Cijfers toevoegen
+student1.voegCijferToe("Wiskunde", 8.5);
+student1.voegCijferToe("Nederlands", 7.0);
+student1.voegCijferToe("Engels", 9.0);
+
+// Aanwezigheid registreren
+const datums = ["2024-01-15", "2024-01-16", "2024-01-17"];
+datums.forEach(datum => {
+  student1.registreerAanwezigheid(datum, true);
+});
+
+// Rapporten genereren
+console.log(student1.genereerRapport());
+console.log(student2.genereerRapport());
+      </div>
+
+      <h3>🎯 Advanced Object Concepts</h3>
+      
+      <h4>Object Destructuring</h4>
+      <div class="code-block">
+const persoon = {
+  naam: "Jan",
+  leeftijd: 25,
+  stad: "Amsterdam",
+  isStudent: true,
+  hobbies: ["lezen", "sporten"]
+};
+
+// Traditioneel
+const naam = persoon.naam;
+const leeftijd = persoon.leeftijd;
+const stad = persoon.stad;
+
+// Met destructuring
+const { naam, leeftijd, stad, isStudent } = persoon;
+
+// Met default values
+const { naam: naam2, leeftijd: leeftijd2, land = "Nederland" } = persoon;
+
+// Rest operator
+const { naam: naam3, ...rest } = persoon;
+console.log(rest); // {leeftijd: 25, stad: "Amsterdam", isStudent: true, hobbies: ["lezen", "sporten"]}
+      </div>
+
+      <h4>Computed Properties</h4>
+      <div class="code-block">
+const dynamischeKey = "leeftijd";
+const persoon2 = {
+  naam: "Anisa",
+  [dynamischeKey]: 22, // Computed property
+  ["heeft" + "Rijbewijs"]: true
+};
+
+console.log(persoon2.leeftijd); // 22
+console.log(persoon2.heeftRijbewijs); // true
+      </div>
+
+      <h4>Object Methods</h4>
+      <div class="code-block">
+const obj1 = { a: 1, b: 2 };
+const obj2 = { b: 3, c: 4 };
+
+// Object keys
+console.log(Object.keys(obj1)); // ["a", "b"]
+
+// Object values
+console.log(Object.values(obj1)); // [1, 2]
+
+// Object entries
+console.log(Object.entries(obj1)); // [["a", 1], ["b", 2]]
+
+// Objects samenvoegen
+const merged = Object.assign({}, obj1, obj2); // {a: 1, b: 3, c: 4}
+const merged2 = { ...obj1, ...obj2 }; // {a: 1, b: 3, c: 4}
+
+// Properties vergelijken
+console.log(Object.is(obj1.a, obj2.b)); // false
+
+// Object freeze (niet meer aanpasbaar)
+const bevroren = Object.freeze({ a: 1, b: 2 });
+bevroren.a = 3; // Wordt genegeerd in strict mode
+      </div>
+
+      <h3>🧪 Test Je Kennis</h3>
+      <p>Probeer deze uitdagingen:</p>
+      <ol>
+        <li>Bouw een object validator die required properties checkt</li>
+        <li>Maak een object deep merge functie</li>
+        <li>Implementeer een object path getter functie</li>
+        <li>Bouw een object transformer met mapping rules</li>
+        <li>Maak een object compare functie die nested objects vergelijkt</li>
+      </ol>
+
+      <h3>💡 Pro Tips voor Objects</h3>
+      <ul>
+        <li><strong>Gebruik const</strong> voor object referenties</li>
+        <li><strong>Gebruik shorthand syntax</strong> voor methoden</li>
+        <li><strong>Wees voorzichtig met 'this'</strong> in arrow functions</li>
+        <li><strong>Gebruik spread operator</strong> voor object copying</li>
+        <li><strong>Gebruik Object methods</strong> voor object manipulatie</li>
+      </ul>
+
+      <h3>🚀 Volgende Stap</h3>
+      <p>Nu je objects beheerst, heb je alle basis JavaScript concepts geleerd! Tijd voor <strong>projecten en oefeningen</strong>!</p>
+    
+        </div>
+
+        <div id="js-async" class="lesson">
+
+      <h2>Wachten op het internet</h2>
+      <p>Soms moet JavaScript data ophalen van een andere website. Omdat dat even kan duren, willen we niet dat de hele website 'bevriest' tijdens het wachten. Daarom werken we <strong>Asynchroon</strong>.</p>
+      
+      <h3>Fetch: Data ophalen</h3>
+      <p>Met de <code>fetch()</code> functie trekken we data van een server, bijvoorbeeld de huidige weersverwachting of een lijst met films.</p>
+
+      <div class="code-block">
+async function haalDataOp() {
+  const response = await fetch("https://api.voorbeeld.nl/data");
+  const data = await response.json();
+  console.log(data);
+}
+      </div>
+
+      <div class="tip">
+        <p>Bedenk dat <code>await</code> betekent: "Wacht hier heel even tot de data binnen is voordat je verder gaat naar de volgende regel."</p>
+      </div>
+    
+        </div>
+
+        <div id="js-es6" class="lesson">
+
+      <h2>Korter en Krachtiger</h2>
+      <p>JavaScript ontwikkelt zich elk jaar. Moderne programmeurs gebruiken vaak <strong>Arrow Functions</strong> omdat ze korter zijn om op te schrijven.</p>
+      
+      <div class="code-block">
+// De oude manier
+function telOp(a, b) {
+  return a + b;
+}
+
+// De moderne manier (Arrow Function)
+const telOpModern = (a, b) => a + b;
+      </div>
+
+      <p>Het ziet er in het begin misschien vreemd uit, maar als je het eenmaal gewend bent, wil je nooit meer terug!</p>
+    
+        </div>
+
+        <div id="js-template-literals" class="lesson">
+
+      <h2>Teksten combineren met gemak</h2>
+      <p>Vroeger plakten we teksten aan elkaar met plusjes (<code>+</code>). Dat werd snel een rommeltje. Nu gebruiken we <strong>backticks</strong> (<code>`</code>).</p>
+      
+      <div class="code-block">
+const naam = "Ayoub";
+const stad = "Groningen";
+
+// Oude manier:
+console.log("Hallo, mijn naam is " + naam + " en ik woon in " + stad);
+
+// Moderne manier:
+console.log(`Hallo, mijn naam is ${naam} en ik woon in ${stad}`);
+      </div>
+
+      <div class="tip">
+        <p>Met backticks kun je ook heel makkelijk teksten over meerdere regels verdelen zonder dat de code breekt!</p>
+      </div>
+    
+        </div>
+
+        <div id="js-destructuring" class="lesson">
+
+      <h2>Snel data uitpakken</h2>
+      <p>Stel je voor dat je een groot cadeaupakket krijgt met daarin een koekje en een appel. In plaats van het pakket op de tafel te zetten en telkens te zeggen "het pakket.koekje", pak je ze direct uit en leg je ze op tafel.</p>
+      
+      <div class="code-block">
+const student = { naam: "Sara", leeftijd: 20, stad: "Utrecht" };
+
+// Zonder destructuring:
+const naam = student.naam;
+const leeftijd = student.leeftijd;
+
+// Met destructuring (véél sneller):
+const { naam, leeftijd } = student;
+
+console.log(naam); // Sara
+      </div>
+    
+        </div>
+
+        <div id="js-map-filter" class="lesson">
+
+      <h2>Lijsten bewerken als een Pro</h2>
+      <p>Als je een lijst met data hebt, wil je die vaak veranderen of filteren. Vergeet de <code>for-loop</code> even, <code>map</code> en <code>filter</code> zijn veel moderner.</p>
+      
+      <h3>1. Filter: "Wie mag er blijven?"</h3>
+      <div class="code-block">
+const cijfers = [4, 8, 3, 9, 5];
+const voldoende = cijfers.filter(cijfer => cijfer >= 5.5);
+// Resultaat: [8, 9]
+      </div>
+
+      <h3>2. Map: "Iedereen een aanpassing"</h3>
+      <div class="code-block">
+const prijzen = [10, 20, 30];
+const prijzenMetBtw = prijzen.map(prijs => prijs * 1.21);
+// Resultaat: [12.1, 24.2, 36.3]
+      </div>
+    
+        </div>
+
+        <div id="js-localstorage" class="lesson">
+
+      <h2>Dingen onthouden na een refresh</h2>
+      <p>Normaal gesproken vergeet JavaScript alles zodra je de pagina ververst. Met <strong>LocalStorage</strong> kun je kleine beetjes informatie opslaan op de computer van de gebruiker.</p>
+      
+      <div class="code-block">
+// Opslaan
+localStorage.setItem("gebruikersnaam", "Marouane");
+
+// Ophalen
+const naam = localStorage.getItem("gebruikersnaam");
+
+// Verwijderen
+localStorage.removeItem("gebruikersnaam");
+      </div>
+
+      <div class="important">
+        <p><strong>Let op:</strong> LocalStorage kan alleen tekst (strings) opslaan. Wil je een object of array opslaan? Gebruik dan <code>JSON.stringify()</code> bij het opslaan en <code>JSON.parse()</code> bij het ophalen!</p>
+      </div>
+    
+        </div>
+
+        <div id="js-timers" class="lesson">
+
+      <h2>Tijdreizen in je code</h2>
+      <p>Soms wil je dat er iets gebeurt na een paar seconden, of dat iets elke minuut herhaald wordt.</p>
+      
+      <h3>setTimeout (Eén keer wachten)</h3>
+      <div class="code-block">
+setTimeout(() => {
+  console.log("3 seconden zijn voorbij!");
+}, 3000); // Tijd is in milliseconden (3000 = 3 sec)
+      </div>
+
+      <h3>setInterval (Blijven herhalen)</h3>
+      <div class="code-block">
+setInterval(() => {
+  console.log("Tik...");
+}, 1000); 
+      </div>
+    
+        </div>
+
+        <div id="js-try-catch" class="lesson">
+
+      <h2>Voorkomen dat je site crasht</h2>
+      <p>Fouten gebeuren. Misschien is het internet traag, of typt een gebruiker iets geks in. Met <code>try...catch</code> vang je die fouten op voordat de hele website stopt met werken.</p>
+      
+      <div class="code-block">
+try {
+  // Probeer deze code uit
+  const resultaat = 10 / nietBestaandeVariabele;
+} catch (error) {
+  // Oeps, er ging iets mis! Doe dit in plaats van crashen:
+  console.log("Er is een foutje gebeurd: " + error.message);
+} finally {
+  console.log("Ik draai altijd, of het nu goed ging of niet.");
+}
+      </div>
+    
+        </div>
+
+        <div id="js-debug-console" class="lesson">
+
+      <h2>De speurneus uithangen</h2>
+      <p>Programmeren is voor 20% schrijven en voor 80% fouten zoeken (debuggen). De browser console is je beste vriend.</p>
+      
+      <h3>Handige Console Trucs:</h3>
+      <ul>
+        <li><code>console.log()</code>: De klassieker.</li>
+        <li><code>console.table()</code>: Toont een lijst met objecten in een mooie tabel.</li>
+        <li><code>console.error()</code>: Maakt je bericht rood en opvallend.</li>
+        <li><code>console.warn()</code>: Maakt je bericht geel.</li>
+      </ul>
+
+      <div class="tip">
+        <p>Druk op <strong>F12</strong> in Chrome om je console te openen. Doe dit ELKE keer als je code schrijft om te zien wat er gebeurt!</p>
+      </div>
+    
+        </div>
+
+        <div id="js-scopes" class="lesson">
+
+      <h2>Wie kan wat zien?</h2>
+      <p>Scope is een sjiek woord voor de plek in je code waar een variabele "levend" of "zichtbaar" is. Dit is cruciaal om fouten te voorkomen.</p>
+      
+      <h3>Global vs. Local</h3>
+      <ul>
+        <li><strong>Global Scope:</strong> Een variabele die buiten elke functie staat. Iedereen kan erbij.</li>
+        <li><strong>Local Scope (of Block Scope):</strong> Een variabele die binnen een functie of <code>{}</code> staat. Deze bestaat ALLEEN daar binnen.</li>
+      </ul>
+
+      <div class="code-block">
+let globaal = "Ik ben overal!";
+
+function test() {
+  let lokaal = "Ik zit gevangen in deze functie";
+  console.log(globaal); // Dit werkt
+}
+
+console.log(lokaal); // ERROR! De buitenwereld kent 'lokaal' niet.
+      </div>
+    
+        </div>
+
+        <div id="js-math-methods" class="lesson">
+
+      <h2>De Math Tool-kit</h2>
+      <p>JavaScript heeft een ingebouwde 'gereedschapskist' voor wiskunde, genaamd <code>Math</code>.</p>
+      
+      <h3>Handige Math functies:</h3>
+      <ul>
+        <li><code>Math.random()</code>: Geeft een willekeurig getal tussen 0 en 1.</li>
+        <li><code>Math.floor()</code>: Rondt een getal ALTIJD naar beneden af.</li>
+        <li><code>Math.ceil()</code>: Rondt een getal ALTIJD naar boven af.</li>
+        <li><code>Math.round()</code>: Rondt af naar het dichtstbijzijnde getal.</li>
+      </ul>
+
+      <div class="code-block">
+// Willekeurig getal tussen 1 en 10
+let geluksgetal = Math.floor(Math.random() * 10) + 1;
+console.log("Je geluksgetal is: " + geluksgetal);
+      </div>
+    
+        </div>
+
+        <div id="js-string-methods" class="lesson">
+
+      <h2>Tekst knippen en plakken</h2>
+      <p>Vaak moet je tekst aanpassen. Bijvoorbeeld een gebruikersnaam altijd met een hoofdletter laten beginnen.</p>
+      
+      <div class="code-block">
+let tekst = " javascript is leuk ";
+
+console.log(tekst.trim()); // Verwijdert spaties aan het begin en eind
+console.log(tekst.toUpperCase()); // ALLES IN HOOFDLETTERS
+console.log(tekst.includes("leuk")); // true (checkt of een woord erin staat)
+      </div>
+    
+        </div>
+
+        <div id="js-modules" class="lesson">
+
+      <h2>Modules: Code Organiseren</h2>
+      <p>Naarmate je programma's groter worden, wil je code over meerdere bestanden verdelen. Dit kan met <strong>ES6 Modules</strong> - de moderne manier om JavaScript code te organiseren.</p>
+      
+      <div class="analogy">
+        <h4>De Boekenkast Analogie</h4>
+        <p>Modules zijn als boeken in een boekenkast:</p>
+        <ul>
+          <li><strong>Export:</strong> Een boek uit de kast pakken</li>
+          <li><strong>Import:</strong> Een specifiek hoofdstuk lezen</li>
+          <li><strong>Default export:</strong> Het hoofdboek van de kast</li>
+          <li><strong>Named exports:</strong> Specifieke hoofdstukken</li>
+        </ul>
+      </div>
+
+      <h3>🔧 Export en Import</h3>
+      
+      <div class="code-block">
+// math.js - Exporteer functies
+export const PI = 3.14159;
+
+export function add(a, b) {
+  return a + b;
+}
+
+export function multiply(a, b) {
+  return a * b;
+}
+
+// Default export
+export default function calculator(a, b) {
+  return {
+    sum: add(a, b),
+    product: multiply(a, b)
+  };
+}
+      </div>
+
+      <div class="code-block">
+// main.js - Importeer functies
+import calculator, { PI, add, multiply } from './math.js';
+
+// Gebruik de geïmporteerde functies
+console.log('PI:', PI);
+console.log('2 + 3:', add(2, 3));
+console.log('4 * 5:', multiply(4, 5));
+
+const result = calculator(10, 5);
+console.log('Calculator result:', result);
+      </div>
+
+      <h3>🎯 Verschillende Import Manieren</h3>
+      
+      <div class="code-block">
+// 1. Default import
+import calculator from './math.js';
+
+// 2. Named imports
+import { add, multiply } from './math.js';
+
+// 3. Alles importeren
+import * as math from './math.js';
+console.log(math.add(2, 3));
+
+// 4. Import met alias
+import { add as optellen, multiply as vermenigvuldigen } from './math.js';
+
+// 5. Combinatie van default en named
+import calculator, { PI } from './math.js';
+      </div>
+
+      <h3>🔧 Probleem Oplossen: Module Fouten</h3>
+      
+      <h4>Probleem 1: Module niet gevonden</h4>
+      <div class="code-block">
+// ❌ Fout: Verkeerd pad
+import { func } from './utils.js'; // Bestand bestaat niet
+
+// ❌ Fout: Vergeet .js extensie in browser
+import { func } from './utils'; // Kan in Node.js, maar niet in browser
+
+// ✅ Correct: Juist pad en extensie
+import { func } from './utils.js';
+
+// ✅ Of gebruik volledig pad
+import { func } from '/js/utils.js';
+      </div>
+
+      <h4>Probleem 2: Import/Export mismatch</h4>
+      <div class="code-block">
+// utils.js
+export function helper() { ... }
+
+// main.js
+// ❌ Fout: Verkeerde naam
+import { help } from './utils.js'; // 'help' bestaat niet
+
+// ✅ Correct: Juiste naam
+import { helper } from './utils.js';
+
+// ✅ Of gebruik alias als je andere naam wilt
+import { helper as help } from './utils.js';
+      </div>
+
+      <h3>🎮 Praktische Oefening: Module System</h3>
+      
+      <div class="code-block">
+// user.js - Gebruiker management
+export class User {
+  constructor(name, email) {
+    this.name = name;
+    this.email = email;
+    this.id = Date.now();
+  }
+  
+  getInfo() {
+    return `${this.name} (${this.email})`;
+  }
+}
+
+export function validateEmail(email) {
+  const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return regex.test(email);
+}
+
+// database.js - Database simulatie
+const users = [];
+
+export function addUser(user) {
+  users.push(user);
+  return user;
+}
+
+export function getUser(id) {
+  return users.find(user => user.id === id);
+}
+
+export function getAllUsers() {
+  return [...users];
+}
+
+export function deleteUser(id) {
+  const index = users.findIndex(user => user.id === id);
+  if (index !== -1) {
+    return users.splice(index, 1)[0];
+  }
+  return null;
+}
+
+// app.js - Hoofdbestand
+import { User, validateEmail } from './user.js';
+import { addUser, getAllUsers, deleteUser } from './database.js';
+
+// Maak nieuwe gebruikers
+const user1 = new User('Jan Jansen', 'jan@example.com');
+const user2 = new User('Anisa Ahmed', 'anisa@example.com');
+
+// Valideer en voeg toe
+if (validateEmail(user1.email)) {
+  addUser(user1);
+}
+
+if (validateEmail(user2.email)) {
+  addUser(user2);
+}
+
+// Toon alle gebruikers
+console.log('Alle gebruikers:', getAllUsers());
+
+// Verwijder gebruiker
+deleteUser(user1.id);
+console.log('Na verwijdering:', getAllUsers());
+      </div>
+
+      <h3>💡 Pro Tips voor Modules</h3>
+      <ul>
+        <li><strong>Gebruik default exports</strong> voor de belangrijkste functie</li>
+        <li><strong>Gebruik named exports</strong> voor hulpfuncties</li>
+        <li><strong>Houd modules klein</strong> - één verantwoordelijkheid per module</li>
+        <li><strong>Gebruik duidelijke namen</strong> voor imports en exports</li>
+        <li><strong>Vermijd circular dependencies</strong> - modules die elkaar importeren</li>
+      </ul>
+
+      <h3>🚀 Volgende Stap</h3>
+      <p>Nu je modules begrijpt, leren we over <strong>Spread & Rest Operators</strong>!</p>
+    
+        </div>
+
+        <div id="js-spread-rest" class="lesson">
+
+      <h2>Spread & Rest: Flexibel Werken met Data</h2>
+      <p>Soms wil je data uitbreiden of juist samenvoegen. De <strong>spread</strong> (... ) en <strong>rest</strong> (... ) operators geven je superkrachten om met arrays en objects te werken!</p>
+      
+      <div class="analogy">
+        <h4>De Lijm en Schaar Analogie</h4>
+        <p>Think van spread en rest als:</p>
+        <ul>
+          <li><strong>Spread (...)</strong> = Lijm - plak dingen aan elkaar</li>
+          <li><strong>Rest (...)</strong> = Schaar - knip dingen uit elkaar</li>
+        </ul>
+      </div>
+
+      <h3>🔧 Spread Operator: Uitbreiden</h3>
+      
+      <div class="code-block">
+// Arrays samenvoegen
+const arr1 = [1, 2, 3];
+const arr2 = [4, 5, 6];
+const combined = [...arr1, ...arr2]; // [1, 2, 3, 4, 5, 6]
+
+// Array kopiëren en uitbreiden
+const original = [1, 2, 3];
+const copy = [...original, 4, 5]; // [1, 2, 3, 4, 5]
+
+// Objects samenvoegen
+const obj1 = { a: 1, b: 2 };
+const obj2 = { c: 3, d: 4 };
+const merged = { ...obj1, ...obj2 }; // {a: 1, b: 2, c: 3, d: 4}
+
+// Object eigenschappen overschrijven
+const baseObj = { name: 'Jan', age: 25 };
+const updated = { ...baseObj, age: 26 }; // {name: 'Jan', age: 26}
+      </div>
+
+      <h3>🔧 Rest Operator: Samenvatten</h3>
+      
+      <div class="code-block">
+// Functie parameters
+function sum(...numbers) {
+  return numbers.reduce((total, num) => total + num, 0);
+}
+console.log(sum(1, 2, 3, 4, 5)); // 15
+
+// Array destructuring met rest
+const [first, second, ...rest] = [1, 2, 3, 4, 5];
+console.log(first);  // 1
+console.log(second); // 2
+console.log(rest);   // [3, 4, 5]
+
+// Object destructuring met rest
+const { name, ...details } = {
+  name: 'Jan',
+  age: 25,
+  city: 'Amsterdam',
+  country: 'Nederland'
+};
+console.log(name);    // 'Jan'
+console.log(details); // {age: 25, city: 'Amsterdam', country: 'Nederland'}
+      </div>
+
+      <h3>🔧 Probleem Oplossen: Spread/Rest Fouten</h3>
+      
+      <h4>Probleem 1: Spread op undefined</h4>
+      <div class="code-block">
+const data = undefined;
+
+// ❌ Fout: Kan niet spreaden op undefined
+const result = [...data]; // TypeError
+
+// ✅ Oplossing: Check of array bestaat
+const result = data ? [...data] : [];
+
+// ✅ Of gebruik fallback
+const result2 = [...(data || [])];
+      </div>
+
+      <h4>Probleem 2: Rest parameter laatste moeten zijn</h4>
+      <div class="code-block">
+// ❌ Fout: Rest parameter moet laatste zijn
+function example(first, ...rest, last) { // SyntaxError
+  // ...
+}
+
+// ✅ Correct: Rest parameter als laatste
+function example(first, middle, ...rest) {
+  console.log('First:', first);
+  console.log('Middle:', middle);
+  console.log('Rest:', rest);
+}
+      </div>
+
+      <h3>🎮 Praktische Oefening: Data Manipulator</h3>
+      
+      <div class="code-block">
+class DataManipulator {
+  // Arrays combineren en filteren
+  static combineAndFilter(arrays, filterFn) {
+    const combined = [...arrays.flat()]; // Spread nested arrays
+    return combined.filter(filterFn);
+  }
+  
+  // Object updaten met nieuwe properties
+  static updateObject(original, updates) {
+    return { ...original, ...updates };
+  }
+  
+  // Functie met variable aantal parameters
+  static calculateAverage(...numbers) {
+    if (numbers.length === 0) return 0;
+    const sum = numbers.reduce((total, num) => total + num, 0);
+    return sum / numbers.length;
+  }
+  
+  // Array splitsen in chunks
+  static chunkArray(array, size) {
+    const chunks = [];
+    for (let i = 0; i < array.length; i += size) {
+      chunks.push([...array.slice(i, i + size)]);
+    }
+    return chunks;
+  }
+  
+  // Object properties filteren
+  static filterObject(obj, allowedKeys) {
+    return Object.keys(obj)
+      .filter(key => allowedKeys.includes(key))
+      .reduce((result, key) => {
+        result[key] = obj[key];
+        return result;
+      }, {});
+  }
+}
+
+// Gebruik de DataManipulator
+const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const evenNumbers = DataManipulator.combineAndFilter(
+  [numbers, [11, 12, 13]], 
+  num => num % 2 === 0
+);
+console.log('Even numbers:', evenNumbers);
+
+const user = { name: 'Jan', age: 25, city: 'Amsterdam' };
+const updatedUser = DataManipulator.updateObject(user, { age: 26, country: 'Nederland' });
+console.log('Updated user:', updatedUser);
+
+const average = DataManipulator.calculateAverage(1, 2, 3, 4, 5);
+console.log('Average:', average);
+
+const chunks = DataManipulator.chunkArray([1, 2, 3, 4, 5, 6, 7, 8, 9], 3);
+console.log('Chunks:', chunks);
+
+const filtered = DataManipulator.filterObject(user, ['name', 'city']);
+console.log('Filtered object:', filtered);
+      </div>
+
+      <h3>💡 Pro Tips voor Spread/Rest</h3>
+      <ul>
+        <li><strong>Gebruik spread</strong> voor immutable updates</li>
+        <li><strong>Gebruik rest</strong> voor flexible functie parameters</li>
+        <li><strong>Vermijd mutatie</strong> - maak kopieën met spread</li>
+        <li><strong>Combineer met destructuring</strong> voor krachtige code</li>
+        <li><strong>Wees voorzichtig</strong> met grote arrays (performance)</li>
+      </ul>
+
+      <h3>🚀 Volgende Stap</h3>
+      <p>Nu je spread/rest beheerst, leren we over <strong>Classes & Objecten</strong>!</p>
+    
+        </div>
+
+        <div id="js-classes" class="lesson">
+
+      <h2>Classes: Blauwdrukken voor Objecten</h2>
+      <p>Als je veel vergelijkbare objects maakt, wil je niet elke keer dezelfde code herhalen. <strong>Classes</strong> zijn blauwdrukken waarmee je consistent objects kunt creëren met methods en properties.</p>
+      
+      <div class="analogy">
+        <h4>De Koekjesvorm Analogie</h4>
+        <p>Een class is als een koekjesvorm:</p>
+        <ul>
+          <li><strong>Class:</strong> De koekjesvorm (blauwdruk)</li>
+          <li><strong>Object:</strong> Het koekje (instantie)</li>
+          <li><strong>Constructor:</strong> Het deeg in de vorm doen</li>
+          <li><strong>Methods:</strong> Versieringen toevoegen</li>
+        </ul>
+      </div>
+
+      <h3>🏗️ Basis Class Syntax</h3>
+      
+      <div class="code-block">
+class Auto {
+  // Constructor wordt aangeroepen bij new Auto()
+  constructor(merk, model, bouwjaar) {
+    this.merk = merk;
+    this.model = model;
+    this.bouwjaar = bouwjaar;
+    this.kilometerstand = 0;
+  }
+  
+  // Method
+  rijden(kilometers) {
+    this.kilometerstand += kilometers;
+    console.log(`${this.merk} ${this.model} heeft ${kilometers}km gereden.`);
+  }
+  
+  // Getter method
+  get informatie() {
+    return `${this.merk} ${this.model} (${this.bouwjaar}) - ${this.kilometerstand}km`;
+  }
+  
+  // Static method
+  static vergelijk(auto1, auto2) {
+    return auto1.bouwjaar - auto2.bouwjaar;
+  }
+}
+
+// Objects maken (instanties)
+const auto1 = new Auto('Toyota', 'Corolla', 2020);
+const auto2 = new Auto('Honda', 'Civic', 2019);
+
+// Methods gebruiken
+auto1.rijden(100);
+console.log(auto1.informatie);
+
+// Static method gebruiken
+console.log(Auto.vergelijk(auto1, auto2));
+      </div>
+
+      <h3>🎯 Inheritance: Classes Uitbreiden</h3>
+      
+      <div class="code-block">
+class Voertuig {
+  constructor(merk, bouwjaar) {
+    this.merk = merk;
+    this.bouwjaar = bouwjaar;
+  }
+  
+  start() {
+    console.log(`${this.merk} start...`);
+  }
+}
+
+class Auto extends Voertuig {
+  constructor(merk, bouwjaar, brandstof) {
+    // Roep parent constructor aan
+    super(merk, bouwjaar);
+    this.brandstof = brandstof;
+  }
+  
+  start() {
+    // Roep parent method aan
+    super.start();
+    console.log(`Auto start op ${this.brandstof}`);
+  }
+  
+  tanken(liters) {
+    console.log(`Tanken: ${liters} liter ${this.brandstof}`);
+  }
+}
+
+const mijnAuto = new Auto('Toyota', 2020, 'benzine');
+mijnAuto.start(); // Beide methods worden aangeroepen
+mijnAuto.tanken(40);
+      </div>
+
+      <h3>🔧 Probleem Oplossen: Class Fouten</h3>
+      
+      <h4>Probleem 1: 'this' in methods</h4>
+      <div class="code-block">
+class Timer {
+  constructor() {
+    this.seconds = 0;
+  }
+  
+  // ❌ Fout: 'this' werkt niet in arrow function
+  start = () => {
+    setTimeout(() => {
+      this.seconds++; // this is undefined!
+    }, 1000);
+  }
+  
+  // ✅ Correct: Gebruik normale function
+  startCorrect() {
+    setTimeout(() => {
+      this.seconds++; // this verwijst naar timer object
+    }, 1000);
+  }
+  
+  // ✅ Of bind this expliciet
+  startBound() {
+    setTimeout(function() {
+      this.seconds++;
+    }.bind(this), 1000);
+  }
+}
+      </div>
+
+      <h4>Probleem 2: Super() vergeten</h4>
+      <div class="code-block">
+class Dier {
+  constructor(naam) {
+    this.naam = naam;
+  }
+}
+
+class Hond extends Dier {
+  constructor(naam, ras) {
+    // ❌ Fout: super() vergeten
+    this.ras = ras; // ReferenceError: Must call super constructor
+  }
+  
+  // ✅ Correct: Roem super() eerst aan
+  constructorCorrect(naam, ras) {
+    super(naam); // Moet als eerste!
+    this.ras = ras;
+  }
+}
+      </div>
+
+      <h3>🎮 Praktische Oefening: Game Character Class</h3>
+      
+      <div class="code-block">
+class GameCharacter {
+  constructor(name, health, attack) {
+    this.name = name;
+    this.health = health;
+    this.maxHealth = health;
+    this.attack = attack;
+    this.level = 1;
+    this.experience = 0;
+    this.inventory = [];
+  }
+  
+  // Health management
+  takeDamage(damage) {
+    this.health = Math.max(0, this.health - damage);
+    if (this.health === 0) {
+      console.log(`${this.name} is verslagen!`);
+      return false;
+    }
+    console.log(`${this.name} heeft ${damage} damage gekregen. Health: ${this.health}/${this.maxHealth}`);
+    return true;
+  }
+  
+  heal(amount) {
+    this.health = Math.min(this.maxHealth, this.health + amount);
+    console.log(`${this.name} is ${amount} genezen. Health: ${this.health}/${this.maxHealth}`);
+  }
+  
+  // Combat
+  attackEnemy(enemy) {
+    const damage = this.attack + Math.floor(Math.random() * 10);
+    console.log(`${this.name} valt ${enemy.name} aan voor ${damage} damage!`);
+    
+    if (enemy.takeDamage(damage)) {
+      this.gainExperience(25);
+    }
+  }
+  
+  // Experience system
+  gainExperience(exp) {
+    this.experience += exp;
+    console.log(`${this.name} krijgt ${exp} experience!`);
+    
+    // Level up check
+    const expNeeded = this.level * 100;
+    if (this.experience >= expNeeded) {
+      this.levelUp();
+    }
+  }
+  
+  levelUp() {
+    this.level++;
+    this.maxHealth += 10;
+    this.health = this.maxHealth;
+    this.attack += 5;
+    this.experience = 0;
+    
+    console.log(`🎉 ${this.name} is level ${this.level} geworden!`);
+    console.log(`Health: ${this.maxHealth}, Attack: ${this.attack}`);
+  }
+  
+  // Inventory management
+  addItem(item) {
+    this.inventory.push(item);
+    console.log(`${this.name} kreeg ${item}!`);
+  }
+  
+  useItem(item) {
+    const index = this.inventory.indexOf(item);
+    if (index !== -1) {
+      this.inventory.splice(index, 1);
+      
+      if (item === 'Health Potion') {
+        this.heal(30);
+      } else if (item === 'Strength Boost') {
+        this.attack += 10;
+        console.log(`${this.name} attack +10!`);
+      }
+    } else {
+      console.log(`${this.name} heeft geen ${item}!`);
+    }
+  }
+  
+  // Status display
+  getStatus() {
+    return {
+      name: this.name,
+      level: this.level,
+      health: `${this.health}/${this.maxHealth}`,
+      attack: this.attack,
+      experience: this.experience,
+      inventory: this.inventory.length > 0 ? this.inventory : 'Geen items'
+    };
+  }
+}
+
+// Gebruik de GameCharacter class
+const hero = new GameCharacter('Held', 100, 20);
+const monster = new GameCharacter('Monster', 80, 15);
+
+// Geef hero items
+hero.addItem('Health Potion');
+hero.addItem('Strength Boost');
+
+// Simuleer gevecht
+console.log('=== GEVECHT START ===');
+hero.attackEnemy(monster);
+monster.attackEnemy(hero);
+
+// Gebruik items
+hero.useItem('Health Potion');
+hero.useItem('Strength Boost');
+
+// Toon status
+console.log('\n=== STATUS ===');
+console.log('Hero:', hero.getStatus());
+console.log('Monster:', monster.getStatus());
+      </div>
+
+      <h3>💡 Pro Tips voor Classes</h3>
+      <ul>
+        <li><strong>Gebruik camelCase</strong> voor class namen</li>
+        <li><strong>Maak methods klein</strong> - één taak per method</li>
+        <li><strong>Gebruik getters/setters</strong> voor property validation</li>
+        <li><strong>Gebruik inheritance</strong> voor code hergebruik</li>
+        <li><strong>Wees voorzichtig met 'this'</strong> in callbacks</li>
+      </ul>
+
+      <h3>🚀 Volgende Stap</h3>
+      <p>Nu je classes beheerst, tijd voor <strong>Mini Projecten</strong>!</p>
+    
+        </div>
+
+        <div id="js-projects" class="lesson">
+
+      <h2>Mini Projecten: Alles Samenvoegen</h2>
+      <p>Tijd om alles wat je hebt geleerd te combineren! Deze mini-projecten gebruiken alle JavaScript concepts die je hebt beheerst.</p>
+      
+      <div class="analogy">
+        <h4>De Keuken Analogy</h4>
+        <p>Projecten zijn als een complete maaltijd koken:</p>
+        <ul>
+          <li><strong>Ingredients:</strong> Variables, data types, arrays, objects</li>
+          <li><strong>Technieken:</strong> Functions, loops, conditionals</li>
+          <li><strong>Recept:</strong> Class structure en planning</li>
+          <li><strong>Presentatie:</strong> DOM manipulatie en events</li>
+        </ul>
+      </div>
+
+      <h3>🎮 Project 1: Interactive Todo App</h3>
+      <p>Een complete todo applicatie met alle features!</p>
+      
+      <div class="code-block">
+class TodoApp {
+  constructor() {
+    this.todos = [];
+    this.filter = 'all'; // all, active, voltooid
+    this.nextId = 1;
+    this.init();
+  }
+  
+  init() {
+    this.setupEventListeners();
+    this.loadFromStorage();
+    this.render();
+  }
+  
+  setupEventListeners() {
+    // Form submit
+    document.getElementById('todo-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      this.addTodo();
+    });
+    
+    // Filter buttons
+    document.getElementById('filter-all').addEventListener('click', () => this.setFilter('all'));
+    document.getElementById('filter-active').addEventListener('click', () => this.setFilter('active'));
+    document.getElementById('filter-completed').addEventListener('click', () => this.setFilter('completed'));
+    
+    // Clear completed
+    document.getElementById('clear-completed').addEventListener('click', () => this.clearCompleted());
+  }
+  
+  addTodo() {
+    const input = document.getElementById('todo-input');
+    const text = input.value.trim();
+    
+    if (!text) {
+      alert('Voer een taak in!');
+      return;
+    }
+    
+    const todo = {
+      id: this.nextId++,
+      tekst: tekst,
+      voltooid: false,
+      createdAt: new Date().toISOString(),
+      voltooidAt: null
+    };
+    
+    this.todos.push(todo);
+    input.value = '';
+    this.saveToStorage();
+    this.render();
+  }
+  
+  toggleTodo(id) {
+    const todo = this.todos.find(t => t.id === id);
+    if (todo) {
+      todo.voltooid = !todo.voltooid;
+      todo.voltooidAt = todo.voltooid ? new Date().toISOString() : null;
+      this.saveToStorage();
+      this.render();
+    }
+  }
+  
+  deleteTodo(id) {
+    this.todos = this.todos.filter(t => t.id !== id);
+    this.saveToStorage();
+    this.render();
+  }
+  
+  setFilter(filter) {
+    this.filter = filter;
+    this.render();
+  }
+  
+  clearCompleted() {
+    this.todos = this.todos.filter(t => !t.voltooid);
+    this.saveToStorage();
+    this.render();
+  }
+  
+  getFilteredTodos() {
+    switch(this.filter) {
+      case 'active':
+        return this.todos.filter(t => !t.voltooid);
+      case 'completed':
+        return this.todos.filter(t => t.voltooid);
+      default:
+        return this.todos;
+    }
+  }
+  
+  render() {
+    const todoList = document.getElementById('todo-list');
+    const filteredTodos = this.getFilteredTodos();
+    
+    todoList.innerHTML = '';
+    
+    filteredTodos.forEach(todo => {
+      const li = document.createElement('li');
+      li.className = todo.voltooid ? 'voltooid' : '';
+      li.innerHTML = `
+        &lt;input type="checkbox" ${todo.voltooid ? 'checked' : ''} 
+               onchange="todoApp.toggleTodo(${todo.id})"&gt;
+        &lt;span class="todo-text"&gt;${todo.tekst}&lt;/span&gt;
+        &lt;button class="delete-btn" onclick="todoApp.deleteTodo(${todo.id})"&gt;×&lt;/button&gt;
+      `;
+      todoList.appendChild(li);
+    });
+    
+    this.updateStats();
+  }
+  
+  updateStats() {
+    const total = this.todos.length;
+    const voltooid = this.todos.filter(t => t.voltooid).length;
+    const active = total - voltooid;
+    
+    document.getElementById('total-count').textContent = total;
+    document.getElementById('active-count').textContent = active;
+    document.getElementById('completed-count').textContent = voltooid;
+    
+    // Update filter buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.id === `filter-${this.filter}`);
+    });
+  }
+  
+  saveToStorage() {
+    localStorage.setItem('todos', JSON.stringify(this.todos));
+  }
+  
+  loadFromStorage() {
+    const stored = localStorage.getItem('todos');
+    if (stored) {
+      this.todos = JSON.parse(stored);
+      this.nextId = Math.max(...this.todos.map(t => t.id), 0) + 1;
+    }
+  }
+}
+
+// Start de app
+todoApp = new TodoApp();
+      </div>
+
+      <h3>🎮 Project 2: Weather App</h3>
+      <p>Een weer applicatie die data ophaalt van een API!</p>
+      
+      <div class="code-block">
+class WeatherApp {
+  constructor() {
+    this.apiKey = 'YOUR_API_KEY'; // Vervang met echte API key
+    this.currentCity = 'Amsterdam';
+    this.init();
+  }
+  
+  init() {
+    this.setupEventListeners();
+    this.loadWeather(this.currentCity);
+  }
+  
+  setupEventListeners() {
+    // Zoek formulier
+    document.getElementById('search-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('city-input');
+      const city = input.value.trim();
+      
+      if (city) {
+        this.currentCity = city;
+        this.loadWeather(city);
+        input.value = '';
+      }
+    });
+    
+    // Locatie button
+    document.getElementById('location-btn').addEventListener('click', () => {
+      this.getCurrentLocation();
+    });
+  }
+  
+  async loadWeather(city) {
+    try {
+      this.showLoading(true);
+      
+      // Simuleer API call (in echte app gebruik echte API)
+      const weatherData = await this.simulateApiCall(city);
+      
+      this.displayWeather(weatherData);
+      this.saveToHistory(city);
+      
+    } catch (error) {
+      this.showError('Weer data kon niet worden geladen');
+    } finally {
+      this.showLoading(false);
+    }
+  }
+  
+  async simulateApiCall(city) {
+    // Simuleer network delay
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    
+    // Simuleer weer data
+    const weatherConditions = ['zonnig', 'bewolkt', 'regenachtig', 'windig'];
+    const randomCondition = weatherConditions[Math.floor(Math.random() * weatherConditions.length)];
+    
+    return {
+      city: city,
+      temperature: Math.floor(Math.random() * 30) + 5,
+      condition: randomCondition,
+      humidity: Math.floor(Math.random() * 40) + 40,
+      windSpeed: Math.floor(Math.random() * 20) + 5,
+      icon: this.getWeatherIcon(randomCondition)
+    };
+  }
+  
+  getWeatherIcon(condition) {
+    const icons = {
+      'zonnig': '☀️',
+      'bewolkt': '☁️',
+      'regenachtig': '🌧️',
+      'windig': '💨'
+    };
+    return icons[condition] || '🌤️';
+  }
+  
+  displayWeather(data) {
+    document.getElementById('city-name').textContent = data.city;
+    document.getElementById('temperature').textContent = `${data.temperature}°C`;
+    document.getElementById('condition').textContent = data.condition;
+    document.getElementById('humidity').textContent = `Vochtigheid: ${data.humidity}%`;
+    document.getElementById('wind').textContent = `Wind: ${data.windSpeed} km/h`;
+    document.getElementById('weather-icon').textContent = data.icon;
+    
+    // Update background based on weather
+    this.updateBackground(data.condition);
+  }
+  
+  updateBackground(condition) {
+    const body = document.body;
+    const backgrounds = {
+      'zonnig': 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+      'bewolkt': 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+      'regenachtig': 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+      'windig': 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
+    };
+    
+    body.style.background = backgrounds[condition] || backgrounds['bewolkt'];
+  }
+  
+  getCurrentLocation() {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          // In echte app: reverse geocoding om stad te krijgen
+          this.loadWeather('Current Location');
+        },
+        (error) => {
+          this.showError('Locatie kon niet worden bepaald');
+        }
+      );
+    } else {
+      this.showError('Geolocation niet ondersteund');
+    }
+  }
+  
+  showLoading(show) {
+    const loader = document.getElementById('loader');
+    loader.style.display = show ? 'block' : 'none';
+  }
+  
+  showError(message) {
+    const errorDiv = document.getElementById('error');
+    errorDiv.textContent = message;
+    errorDiv.style.display = 'block';
+    
+    setTimeout(() => {
+      errorDiv.style.display = 'none';
+    }, 5000);
+  }
+  
+  saveToHistory(city) {
+    let history = JSON.parse(localStorage.getItem('weatherHistory') || '[]');
+    
+    // Remove if already exists
+    history = history.filter(c => c !== city);
+    
+    // Add to beginning
+    history.unshift(city);
+    
+    // Keep only last 5
+    history = history.slice(0, 5);
+    
+    localStorage.setItem('weatherHistory', JSON.stringify(history));
+    this.updateHistoryDropdown();
+  }
+  
+  updateHistoryDropdown() {
+    const history = JSON.parse(localStorage.getItem('weatherHistory') || '[]');
+    const dropdown = document.getElementById('history-dropdown');
+    
+    dropdown.innerHTML = history.map(city => 
+      `<option value="${city}">${city}</option>`
+    ).join('');
+  }
+}
+
+// Start de weather app
+weatherApp = new WeatherApp();
+      </div>
+
+      <h3>🎮 Project 3: Quiz Game</h3>
+      <p>Een interactieve quiz app met score tracking!</p>
+      
+      <div class="code-block">
+class QuizGame {
+  constructor() {
+    this.questions = [
+      {
+        question: 'Wat is de hoofdstad van Nederland?',
+        options: ['Amsterdam', 'Rotterdam', 'Den Haag', 'Utrecht'],
+        correct: 0
+      },
+      {
+        question: 'Hoeveel continenten zijn er?',
+        options: ['5', '6', '7', '8'],
+        correct: 2
+      },
+      {
+        question: 'Wat is 2 + 2 * 2?',
+        options: ['6', '8', '4', '10'],
+        correct: 0
+      }
+    ];
+    
+    this.currentQuestion = 0;
+    this.score = 0;
+    this.answers = [];
+    this.timeLeft = 30;
+    this.timer = null;
+    this.gameActive = false;
+    
+    this.init();
+  }
+  
+  init() {
+    this.setupEventListeners();
+    this.displayStartScreen();
+  }
+  
+  setupEventListeners() {
+    document.getElementById('start-btn').addEventListener('click', () =&gt; this.startGame());
+    document.getElementById('restart-btn').addEventListener('click', () =&gt; this.restartGame());
+  }
+  
+  startGame() {
+    this.gameActive = true;
+    this.currentQuestion = 0;
+    this.score = 0;
+    this.answers = [];
+    this.timeLeft = 30;
+    
+    // Shuffle questions
+    this.questions = this.sortArray(this.questions);
+    
+    this.displayQuestion();
+    this.startTimer();
+    this.hideStartScreen();
+  }
+  
+  displayQuestion() {
+    if (this.currentQuestion &gt;= this.questions.length) {
+      this.endGame();
+      return;
+    }
+    
+    const question = this.questions[this.currentQuestion];
+    
+    document.getElementById('question-text').textContent = question.question;
+    document.getElementById('question-number').textContent = `Vraag ${this.currentQuestion + 1}/${this.questions.length}`;
+    
+    const optionsContainer = document.getElementById('options-container');
+    optionsContainer.innerHTML = '';
+    
+    // Shuffle options
+    const shuffledOptions = this.sortArray(question.options.map((option, index) =&gt; ({
+      text: option,
+      originalIndex: index
+    })));
+    
+    shuffledOptions.forEach((option, index) =&gt; {
+      const button = document.createElement('button');
+      button.className = 'option-btn';
+      button.textContent = option.text;
+      button.onclick = () =&gt; this.selectAnswer(option.originalIndex);
+      optionsContainer.appendChild(button);
+    });
+  }
+  
+  selectAnswer(selectedIndex) {
+    if (!this.gameActive) return;
+    
+    const question = this.questions[this.currentQuestion];
+    const isCorrect = selectedIndex === question.correct;
+    
+    this.answers.push({
+      question: question.question,
+      selected: selectedIndex,
+      correct: question.correct,
+      isCorrect: isCorrect
+    });
+    
+    if (isCorrect) {
+      this.score++;
+      this.showFeedback(true);
+    } else {
+      this.showFeedback(false);
+    }
+    
+    // Update score display
+    document.getElementById('score').textContent = `Score: ${this.score}`;
+    
+    // Next question after delay
+    setTimeout(() =&gt; {
+      this.currentQuestion++;
+      this.displayQuestion();
+    }, 1500);
+  }
+  
+  showFeedback(isCorrect) {
+    const feedback = document.getElementById('feedback');
+    feedback.textContent = isCorrect ? '✅ Correct!' : '❌ Fout!';
+    feedback.className = isCorrect ? 'feedback correct' : 'feedback incorrect';
+    feedback.style.display = 'block';
+    
+    setTimeout(() =&gt; {
+      feedback.style.display = 'none';
+    }, 1000);
+  }
+  
+  startTimer() {
+    this.timer = setInterval(() =&gt; {
+      this.timeLeft--;
+      document.getElementById('timer').textContent = `Tijd: ${this.timeLeft}s`;
+      
+      if (this.timeLeft &lt;= 0) {
+        this.endGame();
+      }
+    }, 1000);
+  }
+  
+  endGame() {
+    this.gameActive = false;
+    clearInterval(this.timer);
+    
+    const percentage = Math.round((this.score / this.questions.length) * 100);
+    
+    document.getElementById('final-score').textContent = `${this.score}/${this.questions.length}`;
+    document.getElementById('percentage').textContent = `${percentage}%`;
+    document.getElementById('time-used').textContent = `${30 - this.timeLeft} seconden`;
+    
+    this.displayResults();
+    this.showEndScreen();
+    
+    // Save high score
+    this.saveHighScore(this.score);
+  }
+  
+  displayResults() {
+    const resultsContainer = document.getElementById('results-details');
+    resultsContainer.innerHTML = '';
+    
+    this.answers.forEach((answer, index) =&gt; {
+      const div = document.createElement('div');
+      div.className = answer.isCorrect ? 'result-item correct' : 'result-item incorrect';
+      div.innerHTML = `
+        &lt;span class="result-question"&gt;${index + 1}. ${answer.question}&lt;/span&gt;
+        &lt;span class="result-answer"&gt;
+          Jouw antwoord: ${answer.options[answer.selected]} 
+          ${!answer.isCorrect ? `(Correct: ${answer.options[answer.correct]})` : ''}
+        &lt;/span&gt;
+      `;
+      resultsContainer.appendChild(div);
+    });
+  }
+  
+  saveHighScore(score) {
+    const highScores = JSON.parse(localStorage.getItem('quizHighScores') || '[]');
+    
+    highScores.push({
+      score: score,
+      date: new Date().toISOString(),
+      percentage: Math.round((score / this.questions.length) * 100)
+    });
+    
+    // Keep only top 10
+    highScores.sort((a, b) =&gt; b.score - a.score);
+    highScores.splice(10);
+    
+    localStorage.setItem('quizHighScores', JSON.stringify(highScores));
+    this.displayHighScores();
+  }
+  
+  displayHighScores() {
+    const highScores = JSON.parse(localStorage.getItem('quizHighScores') || '[]');
+    const container = document.getElementById('high-scores');
+    
+    container.innerHTML = highScores.map((score, index) =&gt; 
+      `&lt;div class="high-score-item"&gt;
+        &lt;span class="rank"&gt;#${index + 1}&lt;/span&gt;
+        &lt;span class="score"&gt;${score.score}/${this.questions.length}&lt;/span&gt;
+        &lt;span class="percentage"&gt;${score.percentage}%&lt;/span&gt;
+        &lt;span class="date"&gt;${new Date(score.date).toLocaleDateString()}&lt;/span&gt;
+      </div>`
+    ).join('');
+  }
+  
+  restartGame() {
+    this.displayStartScreen();
+  }
+  
+  hideStartScreen() {
+    document.getElementById('start-screen').style.display = 'none';
+    document.getElementById('game-screen').style.display = 'block';
+  }
+  
+  showEndScreen() {
+    document.getElementById('game-screen').style.display = 'none';
+    document.getElementById('end-screen').style.display = 'block';
+  }
+  
+  displayStartScreen() {
+    document.getElementById('start-screen').style.display = 'block';
+    document.getElementById('game-screen').style.display = 'none';
+    document.getElementById('end-screen').style.display = 'none';
+    this.displayHighScores();
+  }
+  
+  sortArray(array) {
+    return [...array].sort(() => Math.random() - 0.5);
+  }
+}
+
+// Start de quiz game
+quizGame = new QuizGame();
+      </div>
+
+      <h3>🎯 Project Tips</h3>
+      <ul>
+        <li><strong>Begin klein</strong> - start met basis functionaliteit</li>
+        <li><strong>Test vaak</strong> - test elke feature voordat je verder gaat</li>
+        <li><strong>Gebruik classes</strong> - organiseer je code logisch</li>
+        <li><strong>Error handling</strong> - verwacht dat dingen mis kunnen gaan</li>
+        <li><strong>User feedback</strong> - geef duidelijke feedback aan gebruikers</li>
+      </ul>
+
+      <h3>🚀 Volgende Stap</h3>
+      <p>Nu je projecten kunt bouwen, tijd voor <strong>Best Practices</strong>!</p>
+    
+        </div>
+
+        <div id="js-best-practices" class="lesson">
+
+      <h2>Best Practices: Schrijf Beter Code</h2>
+      <p>Nu je JavaScript kunt schrijven, is het tijd om te leren hoe je <strong>goede</strong> code schrijft. Goede code is niet alleen werkend, maar ook leesbaar, onderhoudbaar en efficiënt.</p>
+      
+      <div class="analogy">
+        <h4>De Schoonmaker Analogie</h4>
+        <p>Goede code is als een schoon huis:</p>
+        <ul>
+          <li><strong>Opgeruimd:</strong> Geen overbodige spullen (code)</li>
+          <li><strong>Georganiseerd:</strong> Alles heeft een vaste plek (structure)</li>
+          <li><strong>Logisch:</strong> Je vindt snel wat je zoekt (readability)</li>
+          <li><strong>Onderhouden:</strong> Makkelijk schoon te houden (maintainable)</li>
+        </ul>
+      </div>
+
+      <h3>🎯 Code Stijl en Formatting</h3>
+      
+      <div class="code-block">
+// ❌ Slecht: Onleesbaar en inconsistent
+let x=5;let y=10;if(x<y){console.log('x is kleiner');}
+function a(b){return b*2;}
+
+// ✅ Goed: Leesbaar en consistent
+const smallerNumber = 5;
+const largerNumber = 10;
+
+if (smallerNumber < largerNumber) {
+  console.log('Kleiner getal is kleiner dan groter getal');
+}
+
+function multiplyByTwo(number) {
+  return number * 2;
+}
+      </div>
+
+      <h3>📝 Naming Conventions</h3>
+      
+      <div class="code-block">
+// ❌ Slecht: Onduidelijke namen
+let d = new Date();
+let arr = [1, 2, 3];
+function f(x) { return x * 2; }
+
+// ✅ Goed: Beschrijvende namen
+let currentDate = new Date();
+let userAges = [25, 30, 35];
+function calculateDouble(number) { return number * 2; }
+
+// Constants: UPPER_SNAKE_CASE
+const API_BASE_URL = 'https://api.example.com';
+const MAX_RETRY_ATTEMPTS = 3;
+
+// Classes: PascalCase
+class UserManager {
+  constructor() {
+    this.activeUsers = [];
+  }
+}
+
+// Functions/Variables: camelCase
+const getUserById = (userId) => { /* ... */ };
+let isUserLoggedIn = false;
+      </div>
+
+      <h3>🔧 Functions Best Practices</h3>
+      
+      <div class="code-block">
+// ❌ Slecht: Te veel verantwoordelijkheden
+function processUserData(userData) {
+  // Valideer data
+  if (!userData.name || !userData.email) {
+    throw new Error('Missing required fields');
+  }
+  
+  // Sla op in database
+  database.save(userData);
+  
+  // Stuur email
+  emailService.sendWelcomeEmail(userData.email);
+  
+  // Update UI
+  ui.showSuccessMessage('User created successfully');
+  
+  // Log voor analytics
+  analytics.track('user_created', userData);
+}
+
+// ✅ Goed: Eén verantwoordelijkheid per functie
+function validateUserData(userData) {
+  if (!userData.name || !userData.email) {
+    throw new Error('Missing required fields');
+  }
+  return true;
+}
+
+function saveUser(userData) {
+  validateUserData(userData);
+  return database.save(userData);
+}
+
+function sendWelcomeEmail(email) {
+  return emailService.sendWelcomeEmail(email);
+}
+
+function handleUserCreation(userData) {
+  try {
+    const user = saveUser(userData);
+    await sendWelcomeEmail(user.email);
+    ui.showSuccessMessage('User created successfully');
+    analytics.track('user_created', user);
+  } catch (error) {
+    ui.showErrorMessage(error.message);
+  }
+}
+      </div>
+
+      <h3>🛡️ Error Handling</h3>
+      
+      <div class="code-block">
+// ❌ Slecht: Geen error handling
+function getUserData(userId) {
+  const user = database.findUser(userId);
+  return user.profile; // Kan crashen als user null is
+}
+
+// ✅ Goed: Proper error handling
+async function getUserData(userId) {
+  try {
+    const user = await database.findUser(userId);
+    
+    if (!user) {
+      throw new Error('User not found');
+    }
+    
+    if (!user.profile) {
+      throw new Error('User profile not found');
+    }
+    
+    return user.profile;
+    
+  } catch (error) {
+    console.error('Error getting user data:', error);
+    
+    // Propageer error met context
+    throw new Error(`Failed to get user data for user ${userId}: ${error.message}`);
+  }
+}
+
+// ✅ Better: Met fallback
+async function getUserDataSafe(userId) {
+  try {
+    return await getUserData(userId);
+  } catch (error) {
+    console.error('Using fallback user data:', error);
+    return getDefaultUserData();
+  }
+}
+      </div>
+
+      <h3>📊 Performance Best Practices</h3>
+      
+      <div class="code-block">
+// ❌ Slecht: Inefficiënt - DOM manipulatie in loop
+function updateList(items) {
+  const list = document.getElementById('list');
+  
+  items.forEach(item => {
+    const li = document.createElement('li');
+    li.textContent = item;
+    list.appendChild(li); // Triggert reflow elke keer!
+  });
+}
+
+// ✅ Goed: Efficiënt - Minimal DOM manipulatie
+function updateList(items) {
+  const list = document.getElementById('list');
+  
+  // Create fragment
+  const fragment = document.createDocumentFragment();
+  
+  items.forEach(item => {
+    const li = document.createElement('li');
+    li.textContent = item;
+    fragment.appendChild(li);
+  });
+  
+  // Single DOM operation
+  list.appendChild(fragment);
+}
+
+// ❌ Slecht: Memory leak - event listeners niet opgeruimd
+function setupButtons() {
+  const buttons = document.querySelectorAll('.btn');
+  
+  buttons.forEach(button => {
+    button.addEventListener('click', handleClick);
+  });
+  // Event listeners blijven bestaan!
+}
+
+// ✅ Goed: Cleanup event listeners
+function setupButtons() {
+  const buttons = document.querySelectorAll('.btn');
+  const handlers = [];
+  
+  buttons.forEach((button, index) => {
+    const handler = (e) => handleClick(e, index);
+    button.addEventListener('click', handler);
+    handlers.push({ element: button, handler });
+  });
+  
+  // Return cleanup function
+  return () => {
+    handlers.forEach(({ element, handler }) => {
+      element.removeEventListener('click', handler);
+    });
+  };
+}
+
+// Usage
+const cleanup = setupButtons();
+// Later, when needed:
+cleanup();
+      </div>
+
+      <h3>🔧 Modern JavaScript Best Practices</h3>
+      
+      <div class="code-block">
+// ❌ Ouderwets: var en callbacks
+var result = [];
+for (var i = 0; i < 10; i++) {
+  setTimeout(function() {
+    result.push(i);
+  }, 100);
+}
+
+// ✅ Modern: let/const en promises/async-await
+const createDelayedArray = async () => {
+  const result = [];
+  
+  for (let i = 0; i < 10; i++) {
+    await new Promise(resolve => setTimeout(resolve, 100));
+    result.push(i);
+  }
+  
+  return result;
+};
+
+// ❌ Ouderwets: Prototype manipulation
+function Animal(name) {
+  this.name = name;
+}
+Animal.prototype.speak = function() {
+  return `${this.name} makes a sound`;
+};
+
+// ✅ Modern: Classes
+class Animal {
+  constructor(name) {
+    this.name = name;
+  }
+  
+  speak() {
+    return `${this.name} makes a sound`;
+  }
+}
+
+// ❌ Ouderwets: String concatenation
+const message = 'Hello, ' + name + '! You have ' + count + ' messages.';
+
+// ✅ Modern: Template literals
+const message = `Hello, ${name}! You have ${count} messages.`;
+
+// ❌ Ouderwets: Multiple variables
+const firstName = person.firstName;
+const lastName = person.lastName;
+const age = person.age;
+
+// ✅ Modern: Destructuring
+const { firstName, lastName, age } = person;
+      </div>
+
+      <h3>🧪 Code Review Checklist</h3>
+      <div class="checklist">
+        <h4>✅ Code Quality Checklist:</h4>
+        <ul>
+          <li><strong>Readability:</strong> Is de code makkelijk te begrijpen?</li>
+          <li><strong>Naming:</strong> Zijn variabelen en functies goed benoemd?</li>
+          <li><strong>Functions:</strong> Heeft elke functie één duidelijk doel?</li>
+          <li><strong>Error Handling:</strong> Zijn errors goed afgehandeld?</li>
+          <li><strong>Performance:</strong> Is de code efficiënt?</li>
+          <li><strong>Security:</strong> Zijn er geen veiligheidsrisico's?</li>
+          <li><strong>Testing:</strong> Is de code testbaar?</li>
+          <li><strong>Documentation:</strong> Is complexe code gedocumenteerd?</li>
+          <li><strong>Consistency:</strong> Is de stijl consistent met de rest van de codebase?</li>
+        </ul>
+      </div>
+
+      <h3>📚 Learning Resources</h3>
+      <ul>
+        <li><strong>Airbnb JavaScript Style Guide</strong> - Industry standard</li>
+        <li><strong>JavaScript.info</strong> - Moderne JavaScript tutorials</li>
+        <li><strong>Mozilla Developer Network</strong> - Officiële documentatie</li>
+        <li><strong>Clean Code</strong> - Book door Robert C. Martin</li>
+        <li><strong>You Don't Know JS</strong> - Book series door Kyle Simpson</li>
+      </ul>
+
+      <h3>🚀 Volgende Stap</h3>
+      <p>Nu je best practices begrijpt, tijd voor je <strong>Volgende Stappen</strong> als developer!</p>
+    
+        </div>
+
+        <div id="js-next-steps" class="lesson">
+
+      <h2>Volgende Stappen: Jouw Developer Journey</h2>
+      <p>Gefeliciteerd! Je hebt nu een solide basis in JavaScript. Maar dit is pas het begin van je developer journey. Laten we kijken naar wat je nu kunt doen om verder te groeien.</p>
+      
+      <div class="analogy">
+        <h4>De Bergbeklimming Analogy</h4>
+        <p>JavaScript leren is als een berg beklimmen:</p>
+        <ul>
+          <li><strong>Base Camp (0-30%):</strong> Basis syntax en concepts</li>
+          <li><strong>Mid Camp (30-70%):</strong> DOM, events, async programming</li>
+          <li><strong>High Camp (70-90%):</strong> Advanced concepts en frameworks</li>
+          <li><strong>Summit (90-100%):</strong> Expertise en specialisatie</li>
+        </ul>
+      </div>
+
+      <h3>🎯 Waar je nu staat</h3>
+      
+      <div class="progress-overview">
+        <h4>✅ Je hebt beheerst:</h4>
+        <ul>
+          <li><strong>JavaScript Fundamentals:</strong> Variables, data types, operators</li>
+          <li><strong>Control Flow:</strong> Functions, conditionals, loops</li>
+          <li><strong>Data Structures:</strong> Arrays, objects, destructuring</li>
+          <li><strong>DOM Manipulation:</strong> Elementen selecteren en aanpassen</li>
+          <li><strong>Events:</strong> User interactions afhandelen</li>
+          <li><strong>Modern JS:</strong> ES6+ features, classes, modules</li>
+          <li><strong>Project Building:</strong> Complete applicaties maken</li>
+          <li><strong>Best Practices:</strong> Schrijven van onderhoudbare code</li>
+        </ul>
+      </div>
+
+      <h3>🚀 Immediate Next Steps</h3>
+      
+      <h4>1. Oefenen, Oefenen, Oefenen</h4>
+      <div class="code-block">
+// Bouw kleine projecten om alles te oefenen:
+const projectIdeas = [
+  'Weather app met API',
+  'Todo list met local storage',
+  'Calculator met history',
+  'Quiz game met score tracking',
+  'Portfolio website',
+  'Blog met comments',
+  'Recipe app',
+  'Expense tracker'
+];
+
+// Kies er één en bouw het van A tot Z!
+      </div>
+
+      <h4>2. Leer een Framework</h4>
+      <div class="code-block">
+// Populaire JavaScript frameworks:
+const frameworks = {
+  frontend: [
+    'React - Facebook\'s library',
+    'Vue.js - Progressief framework',
+    'Angular - Google\'s framework',
+    'Svelte - Compiler-based framework'
+  ],
+  backend: [
+    'Node.js - JavaScript op de server',
+    'Express.js - Web framework voor Node.js',
+    'Next.js - React framework',
+    'Nuxt.js - Vue framework'
+  ],
+  mobile: [
+    'React Native - Mobile apps met React',
+    'Ionic - Hybrid mobile apps',
+    'Flutter - Google\'s mobile framework'
+  ]
+};
+      </div>
+
+      <h4>3. Backend Development</h4>
+      <div class="code-block">
+// Node.js geeft je superkrachten:
+const nodeSkills = [
+  'Server-side JavaScript',
+  'API development (REST/GraphQL)',
+  'Database integration (MongoDB, PostgreSQL)',
+  'Authentication & Authorization',
+  'File uploads en storage',
+  'Real-time applicaties (WebSockets)',
+  'Microservices architecture'
+];
+      </div>
+
+      <h3>📚 Recommended Learning Path</h3>
+      
+      <div class="learning-path">
+        <h4>🥉 Beginner (0-3 maanden)</h4>
+        <ol>
+          <li><strong>Practice:</strong> Bouw 10+ kleine projecten</li>
+          <li><strong>Learn:</strong> Git & GitHub versie controle</li>
+          <li><strong>Master:</strong> CSS en responsive design</li>
+          <li><strong>Explore:</strong> Browser DevTools</li>
+        </ol>
+        
+        <h4>🥈 Intermediate (3-6 maanden)</h4>
+        <ol>
+          <li><strong>Learn:</strong> Een framework (React/Vue/Angular)</li>
+          <li><strong>Master:</strong> API integration</li>
+          <li><strong>Build:</strong> Full-stack applicatie</li>
+          <li><strong>Learn:</strong> Testing (Jest, Cypress)</li>
+        </ol>
+        
+        <h4>🥇 Advanced (6-12 maanden)</h4>
+        <ol>
+          <li><strong>Master:</strong> Node.js en backend development</li>
+          <li><strong>Learn:</strong> Databases en data modeling</li>
+          <li><strong>Build:</strong> Production-ready applicatie</li>
+          <li><strong>Learn:</strong> DevOps en deployment</li>
+        </ol>
+        
+        <h4>🏆 Expert (1+ jaar)</h4>
+        <ol>
+          <li><strong>Specialize:</strong> Kies een specialisatie</li>
+          <li><strong>Contribute:</strong> Open source projecten</li>
+          <li><strong>Mentor:</strong> Help andere developers</li>
+          <li><strong>Stay Updated:</strong> Volg tech trends</li>
+        </ol>
+      </div>
+
+      <h3>🛠️ Tools en Technologies om te leren</h3>
+      
+      <div class="tools-grid">
+        <h4>Essential Tools:</h4>
+        <ul>
+          <li><strong>VS Code:</strong> Editor met extensies</li>
+          <li><strong>Git:</strong> Versie controle</li>
+          <li><strong>GitHub:</strong> Code hosting en collaboration</li>
+          <li><strong>npm/yarn:</strong> Package management</li>
+          <li><strong>Chrome DevTools:</strong> Debugging en profiling</li>
+        </ul>
+        
+        <h4>Advanced Tools:</h4>
+        <ul>
+          <li><strong>Webpack/Vite:</strong> Build tools</li>
+          <li><strong>Docker:</strong> Containerization</li>
+          <li><strong>AWS/Azure/GCP:</strong> Cloud platforms</li>
+          <li><strong>CI/CD:</strong> Continuous Integration/Deployment</li>
+          <li><strong>TypeScript:</strong> Type-safe JavaScript</li>
+        </ul>
+      </div>
+
+      <h3>🎯 Career Paths</h3>
+      
+      <div class="career-paths">
+        <h4>Frontend Developer</h4>
+        <ul>
+          <li>UI/UX implementatie</li>
+          <li>React/Vue/Angular expertise</li>
+          <li>Performance optimization</li>
+          <li>Accessibility (WCAG)</li>
+          <li>CSS expertise</li>
+        </ul>
+        
+        <h4>Full-Stack Developer</h4>
+        <ul>
+          <li>Frontend + Backend</li>
+          <li>Database design</li>
+          <li>API development</li>
+          <li>System architecture</li>
+          <li>DevOps basics</li>
+        </ul>
+        
+        <h4>Backend Developer</h4>
+        <ul>
+          <li>Node.js/Python/Java</li>
+          <li>Database management</li>
+          <li>API design</li>
+          <li>Security</li>
+          <li>Scalability</li>
+        </ul>
+        
+        <h4>Mobile Developer</h4>
+        <ul>
+          <li>React Native/Flutter</li>
+          <li>Mobile-first design</li>
+          <li>App deployment</li>
+          <li>Performance optimization</li>
+          <li>Platform-specific features</li>
+        </ul>
+      </div>
+
+      <h3>📖 Recommended Resources</h3>
+      
+      <div class="resources">
+        <h4>📚 Books:</h4>
+        <ul>
+          <li><strong>Eloquent JavaScript</strong> - Marijn Haverbeke</li>
+          <li><strong>JavaScript: The Good Parts</strong> - Douglas Crockford</li>
+          <li><strong>You Don't Know JS</strong> - Kyle Simpson</li>
+          <li><strong>Clean Code</strong> - Robert C. Martin</li>
+        </ul>
+        
+        <h4>🌐 Online Courses:</h4>
+        <ul>
+          <li><strong>freeCodeCamp</strong> - Gratis, project-based</li>
+          <li><strong>The Odin Project</strong> - Full-stack curriculum</li>
+          <li><strong>Coursera</strong> - Academic courses</li>
+          <li><strong>Udemy</strong> - Practical courses</li>
+        </ul>
+        
+        <h4>🎥 YouTube Channels:</h4>
+        <ul>
+          <li><strong>Traversy Media</strong> - Project-based tutorials</li>
+          <li><strong>Web Dev Simplified</strong> - Quick tutorials</li>
+          <li><strong>Fireship</strong> - Modern web development</li>
+          <li><strong>JavaScript Mastery</strong> - Advanced concepts</li>
+        </ul>
+      </div>
+
+      <h3>🎉 Je bent klaar voor het volgende level!</h3>
+      <div class="congratulations">
+        <p>Je hebt nu een solide basis in JavaScript. Dit is een enorme prestatie! Onthoud dat leren programmeren een reis is, geen bestemming. Blijf oefenen, bouw projecten, en wees niet bang om fouten te maken.</p>
+        
+        <p><strong>Remember:</strong> Every expert was once a beginner. Every professional was once an amateur. Every master was once a disaster. Keep going!</p>
+        
+        <h4>🚀 Your Developer Journey Starts Now!</h4>
+      </div>
+
+      <h3>💡 Final Tips</h3>
+      <ul>
+        <li><strong>Build every day</strong> - Code gewoontes zijn belangrijk</li>
+        <li><strong>Read other people's code</strong> - GitHub is goud waard</li>
+        <li><strong>Join communities</strong> - Stack Overflow, Discord, Reddit</li>
+        <li><strong>Stay curious</strong> - Technologie verandert altijd</li>
+        <li><strong>Help others</strong> - Teaching is the best way to learn</li>
+      </ul>
+
+      <h3>🎯 The End... Or The Beginning?</h3>
+      <p>Dit is het einde van deze JavaScript tutorial, maar het begin van jouw developer journey. De wereld heeft jouw vaardigheden nodig. Ga bouwen, creëren, en maak een impact!</p>
+      
+      <div class="final-message">
+        <h2>🎓 Gefeliciteerd, JavaScript Developer!</h2>
+        <p>Je hebt het gehaald! Je hebt een complete JavaScript basis opgebouwd van 0% tot 100%. Nu is het tijd om de wereld te veranderen, één regel code per keer.</p>
+        
+        <p><strong>Happy Coding! 🚀</strong></p>
+      </div>
+    
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>JS Learn</h4>
+          <p>The premium platform for modern web development. From zero to hero with interactive tutorials and real-world projects.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="html-tutorial.html"><span data-i18n="nav.html">HTML Course</span></a></li>
+            <li><a href="css-tutorial.html"><span data-i18n="nav.css">CSS Course</span></a></li>
+            <li><a href="js-tutorials.html"><span data-i18n="nav.js">JS Masterclass</span></a></li>
+            <li><a href="projects.html"><span data-i18n="nav.projects">Projects</span></a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="#">Github</a></li>
+            <li><a href="#">Discord Community</a></li>
+            <li><a href="#">Twitter/X</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 JS Learn Company. Built with HTML, CSS & JavaScript.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  
+  
+  <!-- i18next Translation -->
+  
+  
+  
+
+  <!-- i18next Translation -->
+  <script src="https://unpkg.com/i18next@21.6.10/dist/umd/i18next.min.js"></script>
+  <script src="js/i18n-init.js"></script>
+  <button id="lang-toggle" class="theme-toggle" style="margin-right: 10px;" onclick="toggleLanguage()">NL</button>
+</body>
+</html>

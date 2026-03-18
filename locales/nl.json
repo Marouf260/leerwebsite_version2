@@ -1,0 +1,47 @@
+{
+    "nav": {
+        "home": "Home",
+        "html": "HTML",
+        "css": "CSS",
+        "js": "JS",
+        "react": "React",
+        "node": "Node",
+        "more": "Meer",
+        "json_apis": "JSON/APIs",
+        "git_github": "Git & GitHub",
+        "typescript": "TypeScript",
+        "nextjs": "Next.js",
+        "databases": "Databases",
+        "web_security": "Web Security",
+        "deployment": "Deployment",
+        "performance": "Performance",
+        "testing": "Testing",
+        "realtime": "Real-time",
+        "ai_web_dev": "AI Web Dev",
+        "advanced_js": "Advanced JS",
+        "projects": "Projecten",
+        "challenges": "Challenges",
+        "interview": "Interview"
+    },
+    "hero": {
+        "title": "Word een Web Development Expert",
+        "subtitle": "Leer van 0% naar 100% met onze complete, professionele tutorials. HTML, CSS, JavaScript, React, Node.js en meer.",
+        "btn_start_html": "Start met HTML",
+        "btn_try_js": "Probeer JavaScript"
+    },
+    "sections": {
+        "learning_paths": "Leerpaden",
+        "learning_paths_desc": "Gestructureerde cursussen om je van beginner naar professional te brengen.",
+        "featured_tutorials": "Belangrijke Tutorials",
+        "featured_tutorials_desc": "Diepgaande duiken in de belangrijkste webtechnologieën.",
+        "portfolio_projects": "Portfolio Projecten",
+        "portfolio_projects_desc": "Bouw echte applicaties om te laten zien aan werkgevers."
+    },
+    "footer": {
+        "brand_desc": "Het premium platform voor moderne webontwikkeling.",
+        "quick_links": "Snelle Links",
+        "resources": "Bronnen",
+        "newsletter": "Nieuwsbrief",
+        "newsletter_desc": "Ontvang de nieuwste tutorials en tips in je inbox."
+    }
+}

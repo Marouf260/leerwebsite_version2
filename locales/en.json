@@ -1,0 +1,47 @@
+{
+    "nav": {
+        "home": "Home",
+        "html": "HTML",
+        "css": "CSS",
+        "js": "JS",
+        "react": "React",
+        "node": "Node",
+        "more": "More",
+        "json_apis": "JSON/APIs",
+        "git_github": "Git & GitHub",
+        "typescript": "TypeScript",
+        "nextjs": "Next.js",
+        "databases": "Databases",
+        "web_security": "Web Security",
+        "deployment": "Deployment",
+        "performance": "Performance",
+        "testing": "Testing",
+        "realtime": "Real-time",
+        "ai_web_dev": "AI Web Dev",
+        "advanced_js": "Advanced JS",
+        "projects": "Projects",
+        "challenges": "Challenges",
+        "interview": "Interview"
+    },
+    "hero": {
+        "title": "Become a Web Development Expert",
+        "subtitle": "Learn from 0% to 100% with our complete, professional tutorials. HTML, CSS, JavaScript, React, Node.js and more.",
+        "btn_start_html": "Start with HTML",
+        "btn_try_js": "Try JavaScript"
+    },
+    "sections": {
+        "learning_paths": "Learning Paths",
+        "learning_paths_desc": "Structured courses to take you from beginner to professional.",
+        "featured_tutorials": "Featured Tutorials",
+        "featured_tutorials_desc": "Deep dives into the most important web technologies.",
+        "portfolio_projects": "Portfolio Projects",
+        "portfolio_projects_desc": "Build real applications to show off to employers."
+    },
+    "footer": {
+        "brand_desc": "The premium platform for modern web development.",
+        "quick_links": "Quick Links",
+        "resources": "Resources",
+        "newsletter": "Newsletter",
+        "newsletter_desc": "Get the latest tutorials and tips delivered to your inbox."
+    }
+}

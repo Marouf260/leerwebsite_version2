@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interview Preparation - JS Learn</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+  
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo"><span data-i18n="nav.home">JS Learn</span></a>
+      <button class="mobile-menu-toggle">☰</button>
+      <ul class="nav-menu">
+        <li><a href="index.html"><span data-i18n="nav.home">Home</span></a></li>
+        <li><a href="html-tutorial.html"><span data-i18n="nav.html">HTML</span></a></li>
+        <li><a href="css-tutorial.html"><span data-i18n="nav.css">CSS</span></a></li>
+        <li><a href="js-tutorials.html"><span data-i18n="nav.js">JS</span></a></li>
+        <li><a href="react-tutorials.html"><span data-i18n="nav.react">React</span></a></li>
+        <li><a href="nodejs-tutorials.html"><span data-i18n="nav.node">Node</span></a></li>
+        <li class="dropdown">
+          <a href="#"><span data-i18n="nav.more">Meer</span> ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="apis-json.html">JSON/APIs</a></li>
+            <li><a href="git-tutorial.html">Git & GitHub</a></li>
+            <li><a href="typescript-tutorial.html">TypeScript</a></li>
+            <li><a href="nextjs-tutorial.html">Next.js</a></li>
+            <li><a href="databases.html">Databases</a></li>
+            <li><a href="web-security.html">Web Security</a></li>
+            <li><a href="deployment.html">Deployment</a></li>
+            <li><a href="performance.html">Performance</a></li>
+            <li><a href="testing.html">Testing</a></li>
+            <li><a href="realtime-apps.html">Real-time</a></li>
+            <li><a href="ai-web-dev.html">AI Web Dev</a></li>
+            <li><a href="advanced-concepts.html">Advanced JS</a></li>
+          </ul>
+        </li>
+        <li><a href="projects.html"><span data-i18n="nav.projects">Projects</span></a></li>
+        <li><a href="challenges.html"><span data-i18n="nav.challenges">Challenges</span></a></li>
+        <li><a href="interview.html" class="active"><span data-i18n="nav.interview">Interview</span></a></li>
+      </ul>
+      <button class="theme-toggle" aria-label="Toggle theme">🌗</button>
+    </div>
+  </nav>
+
+
+  <div class="main-layout">
+    <aside class="sidebar">
+      <h3>Interview Prep</h3>
+      <div class="sidebar-section">
+        <h4>Sectie 1: Basis Vragen</h4>
+        <ul>
+          <li><a href="#basic-qa">De Meest Gestelde Vragen</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>Sectie 2: Geavanceerd</h4>
+        <ul>
+          <li><a href="#advanced-qa">Diepgaande Concepten</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>Sectie 3: Carrière & Portfolio</h4>
+        <ul>
+          <li><a href="#career-tips">Krijg die baan!</a></li>
+        </ul>
+      </div>
+
+    </aside>
+
+    <main class="main-content">
+      <div class="container">
+        <h1>Bereid je voor op je Carrière</h1>
+        <p>Klaar voor je eerste baan als Junior Developer? Wij helpen je de lastigste vragen en opdrachten die je tijdens een sollicitatiegesprek kunt krijgen door te komen.</p>
+
+        <div id="basic-qa" class="lesson">
+
+      <h2>Essentiële Interview Vragen (Complete Guide)</h2>
+      <p>Deze vragen worden in bijna elk JavaScript interview gesteld. Zorg dat je ze beheerst en begrijpt, niet alleen uit je hoofd kent!</p>
+      
+      <div class="analogy">
+        <h4>De Driving Test Analogie</h4>
+        <p>Net zoals je voor je rijbewijs moet bewijzen dat je de verkeersregels kent én kunt toepassen, moet je tijdens een interview bewijzen dat je JavaScript concepten kent én begrijpt wanneer en hoe je ze gebruikt.</p>
+      </div>
+
+      <h3>🎯 Wat ga je leren?</h3>
+      <div class="checklist">
+        <h4>Key Interview Topics:</h4>
+        <ul>
+          <li><strong>Type Coercion:</strong> Hoe JavaScript types omzet</li>
+          <li><strong>Scope & Hoisting:</strong> Waar variabelen beschikbaar zijn</li>
+          <li><strong>Closures:</strong> Functies die data onthouden</li>
+          <li><strong>Async Programming:</strong> Promises, async/await, event loop</li>
+          <li><strong>this Keyword:</strong> Context in functies</li>
+          <li><strong>Prototypes:</strong> JavaScript's inheritance systeem</li>
+        </ul>
+      </div>
+
+      <h3>🔧 Vraag 1: == vs === (Equality Comparison)</h3>
+      <p><strong>Vraag:</strong> Wat is het verschil tussen <code>==</code> en <code>===</code>? Wanneer gebruik je welke?</p>
+      
+      <h4>Uitgebreid Antwoord:</h4>
+      <div class="code-block">
+// == (Loose Equality) - Type coercion vindt plaats
+console.log(5 == "5");      // true - string wordt naar number omgezet
+console.log(0 == false);    // true - boolean wordt naar number omgezet
+console.log(null == undefined); // true - beide worden als "empty" beschouwd
+console.log([] == "");      // true - array wordt naar string omgezet
+
+// === (Strict Equality) - Geen type coercion
+console.log(5 === "5");     // false - verschillende types
+console.log(0 === false);   // false - verschillende types
+console.log(null === undefined); // false - verschillende types
+console.log([] === "");     // false - verschillende types
+
+// Object vergelijking (reference equality)
+const obj1 = { name: "Jan" };
+const obj2 = { name: "Jan" };
+const obj3 = obj1;
+
+console.log(obj1 == obj2);   // false - verschillende references
+console.log(obj1 === obj2);  // false - verschillende references
+console.log(obj1 === obj3);  // true - zelfde reference
+      </div>
+
+      <h4>Best Practice:</h4>
+      <div class="tip">
+        <p><strong>Gebruik ALTIJD ===</strong> behalve in deze specifieke gevallen:</p>
+        <ul>
+          <li>Wanneer je expliciet wilt checken of iets null OF undefined is: <code>value == null</code></li>
+          <li>Bij het werken met legacy code waar je zeker van moet zijn</li>
+          <li>In sommige algoritme challenges waar type coercion handig is</li>
+        </ul>
+      </div>
+
+      <h3>🔧 Vraag 2: Hoisting & Temporal Dead Zone</h3>
+      <p><strong>Vraag:</strong> Wat is hoisting en hoe werkt het?</p>
+      
+      <h4>Uitgebreid Antwoord:</h4>
+      <div class="code-block">
+// HOISTING gedrag per declaratie type:
+
+// 1. var - Gedeclareerd en geïnitialiseerd met undefined
+console.log(varVariable); // undefined (geen error!)
+var varVariable = "ik besta";
+
+// 2. let/const - Gedeclareerd maar NIET geïnitialiseerd
+console.log(letVariable); // ReferenceError: Cannot access before initialization
+let letVariable = "ik besta ook";
+
+// 3. function declaraties - Volledig gehoist
+sayHello(); // Werkt! "Hallo!"
+function sayHello() {
+  console.log("Hallo!");
+}
+
+// 4. function expressions - Alleen variabele wordt gehoist
+sayGoodbye(); // TypeError: sayGoodbye is not a function
+var sayGoodbye = function() {
+  console.log("Doei!");
+};
+
+// TEMPORAL DEAD ZONE (TDZ)
+// De periode tussen entering scope en variabele declaratie
+{
+  // TDZ start hier
+  console.log(value); // ReferenceError
+  // TDZ eindigt hier
+  let value = 42;
+}
+      </div>
+
+      <h4>Memory Model:</h4>
+      <div class="code-block">
+// Hoe JavaScript dit intern behandelt:
+
+// Fase 1: Creation Phase (hoisting)
+// var x = undefined;
+// let y = <uninitialized>;
+// function greet wordt volledig geplaatst
+
+// Fase 2: Execution Phase
+var x = 5;
+let y = 10;
+function greet() { return "hi"; }
+      </div>
+
+      <h3>🔧 Vraag 3: Closure</h3>
+      <p><strong>Vraag:</strong> Wat is een closure en geef een praktisch voorbeeld?</p>
+      
+      <h4>Uitgebreid Antwoord:</h4>
+      <div class="code-block">
+// DEFINITIE: Een closure is een functie die toegang heeft tot 
+// variabelen uit zijn outer (enclosing) scope, zelfs nadat 
+// die outer function is teruggekeerd.
+
+// PRACTICAL EXAMPLE 1: Private Counter
+function createCounter() {
+  let count = 0; // "Private" variabele
+  
+  return {
+    increment: function() {
+      return ++count;
+    },
+    decrement: function() {
+      return --count;
+    },
+    getCount: function() {
+      return count;
+    }
+  };
+}
+
+const counter = createCounter();
+console.log(counter.getCount());  // 0
+console.log(counter.increment()); // 1
+console.log(counter.increment()); // 2
+console.log(counter.count);       // undefined - echt private!
+
+// PRACTICAL EXAMPLE 2: Function Factory
+function createMultiplier(factor) {
+  return function(number) {
+    return number * factor; // Onthoudt 'factor' via closure
+  };
+}
+
+const double = createMultiplier(2);
+const triple = createMultiplier(3);
+
+console.log(double(5));  // 10
+console.log(triple(5));  // 15
+
+// PRACTICAL EXAMPLE 3: Event Handlers met Data
+function setupButtons() {
+  for (let i = 1; i <= 3; i++) {
+    const button = document.createElement('button');
+    button.textContent = `Button ${i}`;
+    
+    // Closure onthoudt de juiste 'i' voor elke button
+    button.addEventListener('click', function() {
+      console.log(`Button ${i} clicked!`);
+    });
+    
+    document.body.appendChild(button);
+  }
+}
+      </div>
+
+      <h4>Common Closure Mistake:</h4>
+      <div class="warning">
+        <h4>Let op met var in loops!</h4>
+        <div class="code-block">
+// FOUT: Alle buttons loggen "Button 4 clicked!"
+for (var i = 1; i <= 3; i++) {
+  setTimeout(() => {
+    console.log(`Button ${i} clicked!`); // i is 4 voor alle timeouts
+  }, 100);
+}
+
+// OPLOSSING 1: Gebruik let (block-scoped)
+for (let i = 1; i <= 3; i++) {
+  setTimeout(() => {
+    console.log(`Button ${i} clicked!`); // i is correct voor elke iteration
+  }, 100);
+}
+
+// OPLOSSING 2: IIFE (Immediately Invoked Function Expression)
+for (var i = 1; i <= 3; i++) {
+  (function(capturedI) {
+    setTimeout(() => {
+      console.log(`Button ${capturedI} clicked!`);
+    }, 100);
+  })(i);
+}
+        </div>
+      </div>
+
+      <h3>💡 Interview Tips</h3>
+      <ul>
+        <li><strong>Geef context:</strong> Leg niet alleen WAT, maar ook WAAROM en WANNEER je het gebruikt</li>
+        <li><strong>Gebruik analogieën:</strong> Vergelijk abstracte concepten met dagelijkse dingen</li>
+        <li><strong>Toon begrip:</strong> Leg uit wat er intern gebeurt (memory, execution context)</li>
+        <li><strong>Geef voorbeelden:</strong> Echte use cases waar je het in productie zou gebruiken</li>
+        <li><strong>Benoem edge cases:</strong> Toon dat je de valkuilen kent</li>
+      </ul>
+
+      <h3>🧪 Extra Oefenvragen</h3>
+      <p>Oefen deze vragen met een vriend of gebruik de "rubber duck" methode:</p>
+      <ol>
+        <li>Leg uit hoe de Event Loop werkt en waarom JavaScript single-threaded is</li>
+        <li>Wat is het verschil tussen null en undefined? Wanneer gebruik je welke?</li>
+        <li>Hoe werkt 'this' in arrow functions vs regular functions?</li>
+        <li>Wat is een Promise en hoe los je callback hell op?</li>
+        <li>Leg uit hoe prototypal inheritance werkt in JavaScript</li>
+        <li>Wat zijn de verschillen tussen call, apply en bind?</li>
+        <li>Hoe werkt de Spread operator en wanneer gebruik je die?</li>
+        <li>Wat is destructuring en hoe maakt het je code beter?</li>
+      </ol>
+    
+        </div>
+
+        <div id="advanced-qa" class="lesson">
+
+      <h2>3. Hoe werkt de Event Loop?</h2>
+      <p>JavaScript is single-threaded (kan maar één ding tegelijk). De Event Loop zorgt ervoor dat asynchrone taken (zoals fetch) in een wachtrij komen en pas worden uitgevoerd als de hoofdstack leeg is.</p>
+
+      <div class="analogy">
+        <h4>De Tol-poort Analogie</h4>
+        <p>Denk aan een tol-poort waar maar één auto tegelijk doorheen kan. De Event Loop is de beveiliger die auto's uit de parkeergarage (de wachtrij) pas doorlaat als de weg weer vrij is.</p>
+      </div>
+
+      <h2>4. Wat is de 'this' keyword?</h2>
+      <p><code>this</code> verwijst naar het object dat de functie op dat moment "bezit". De waarde van <code>this</code> kan veranderen afhankelijk van hoe een functie wordt aangeroepen.</p>
+    
+        </div>
+
+        <div id="career-tips" class="lesson">
+
+      <h2>Hoe word je aangenomen?</h2>
+      <p>Kennis van JavaScript is niet genoeg. Bedrijven zoeken collega's die problemen op kunnen lossen en netjes kunnen werken.</p>
+      
+      <h3>Tips voor je Portfolio:</h3>
+      <ul>
+        <li>Zorg dat je code op GitHub staat.</li>
+        <li>Schrijf een goede README voor elk project.</li>
+        <li>Laat zien dat je kunt testen (bijv. met Jest of Cypress).</li>
+        <li>Wees eerlijk over wat je nog niet weet, maar laat zien hoe je het leert.</li>
+      </ul>
+
+      <div class="important">
+        <p><strong>Gouden Tip:</strong> Oefen je "Soft Skills". Een goede developer die fijn is om mee te werken is goud waard voor een team.</p>
+      </div>
+    
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>JS Learn</h4>
+          <p>The premium platform for modern web development.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  
+  
+  <!-- i18next Translation -->
+  
+  
+  
+
+  <!-- i18next Translation -->
+  <script src="https://unpkg.com/i18next@21.6.10/dist/umd/i18next.min.js"></script>
+  <script src="js/i18n-init.js"></script>
+  <button id="lang-toggle" class="theme-toggle" style="margin-right: 10px;" onclick="toggleLanguage()">NL</button>
+</body>
+</html>

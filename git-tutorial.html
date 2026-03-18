@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Git & GitHub Tutorial - JS Learn</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+  
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo"><span data-i18n="nav.home">JS Learn</span></a>
+      <button class="mobile-menu-toggle">☰</button>
+      <ul class="nav-menu">
+        <li><a href="index.html"><span data-i18n="nav.home">Home</span></a></li>
+        <li><a href="html-tutorial.html"><span data-i18n="nav.html">HTML</span></a></li>
+        <li><a href="css-tutorial.html"><span data-i18n="nav.css">CSS</span></a></li>
+        <li><a href="js-tutorials.html"><span data-i18n="nav.js">JS</span></a></li>
+        <li><a href="react-tutorials.html"><span data-i18n="nav.react">React</span></a></li>
+        <li><a href="nodejs-tutorials.html"><span data-i18n="nav.node">Node</span></a></li>
+        <li class="dropdown">
+          <a href="#" class="active"><span data-i18n="nav.more">Meer</span> ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="apis-json.html">JSON/APIs</a></li>
+            <li><a href="git-tutorial.html">Git & GitHub</a></li>
+            <li><a href="typescript-tutorial.html">TypeScript</a></li>
+            <li><a href="nextjs-tutorial.html">Next.js</a></li>
+            <li><a href="databases.html">Databases</a></li>
+            <li><a href="web-security.html">Web Security</a></li>
+            <li><a href="deployment.html">Deployment</a></li>
+            <li><a href="performance.html">Performance</a></li>
+            <li><a href="testing.html">Testing</a></li>
+            <li><a href="realtime-apps.html">Real-time</a></li>
+            <li><a href="ai-web-dev.html">AI Web Dev</a></li>
+            <li><a href="advanced-concepts.html">Advanced JS</a></li>
+          </ul>
+        </li>
+        <li><a href="projects.html"><span data-i18n="nav.projects">Projects</span></a></li>
+        <li><a href="challenges.html"><span data-i18n="nav.challenges">Challenges</span></a></li>
+        <li><a href="interview.html"><span data-i18n="nav.interview">Interview</span></a></li>
+      </ul>
+      <button class="theme-toggle" aria-label="Toggle theme">🌗</button>
+    </div>
+  </nav>
+
+
+  <div class="main-layout">
+    <aside class="sidebar">
+      <h3>Git & Version Control</h3>
+      <div class="sidebar-section">
+        <h4>1. Introductie</h4>
+        <ul>
+          <li><a href="#git-intro">Wat is Git & GitHub?</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>2. Installatie & Config</h4>
+        <ul>
+          <li><a href="#git-install-config">Installatie & Globale Instellingen</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>3. Repository Management</h4>
+        <ul>
+          <li><a href="#git-repo-mgmt">Repositories: Je Project Starten</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>4. Commits & Status</h4>
+        <ul>
+          <li><a href="#git-commits-expanded">De Commit Workflow: Staging & Committing</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>5. Branches & Merging</h4>
+        <ul>
+          <li><a href="#git-branches-merges">Branches: Parallelle Universums</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>6. Remote & GitHub</h4>
+        <ul>
+          <li><a href="#git-remote-github">Remote Repositories: De Wereld Rond</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>7. Geavanceerde Commando's</h4>
+        <ul>
+          <li><a href="#git-advanced-cmds">Git voor Experts: Reset, Rebase & Stash</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>8. GitHub Samenwerking</h4>
+        <ul>
+          <li><a href="#git-collab-expanded">Pull Requests & Project Management</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>9. Best Practices</h4>
+        <ul>
+          <li><a href="#git-best-practices">De Ongetekende Regels van Git</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>10. Projecten & Oefeningen</h4>
+        <ul>
+          <li><a href="#git-projects-exercises">Praktijk: Aan de slag!</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>11. Extra Tips & Tools</h4>
+        <ul>
+          <li><a href="#git-extra-tips">GUI Tools & Recovery</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>12. De Ultieme Cheat Sheet</h4>
+        <ul>
+          <li><a href="#git-cheat-sheet">Git Commando Overzicht</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>11. Customization</h4>
+        <ul>
+          <li><a href="#git-aliases">Git Aliases: Sneller Werken</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>7. Geavanceerde Commando's</h4>
+        <ul>
+          <li><a href="#git-log-deepdive">Git Log Masterclass</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>11. Customization</h4>
+        <ul>
+          <li><a href="#git-hooks-intro">Git Hooks: Automatisering</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>9. Best Practices</h4>
+        <ul>
+          <li><a href="#git-workflow-debate">Git Flow vs. GitHub Flow</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>7. Geavanceerde Commando's</h4>
+        <ul>
+          <li><a href="#git-rebase-interactive">Interactive Rebase: De Stofzuiger</a></li>
+          <li><a href="#git-bisect-hunting">Git Bisect: De Bug Hunter</a></li>
+          <li><a href="#git-worktree">Git Worktree: Multitasken Pro</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>11. Customization</h4>
+        <ul>
+          <li><a href="#git-lfs-large-files">Git LFS: Grote Bestanden</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>12. De Ultieme Cheat Sheet</h4>
+        <ul>
+          <li><a href="#git-maintenance">Onderhoud & Opschonen</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>10. Projecten & Oefeningen</h4>
+        <ul>
+          <li><a href="#git-final-exercises">Examen Project: Het Team Scenario</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>7. Geavanceerde Commando's</h4>
+        <ul>
+          <li><a href="#git-internals-objects">Git Internals: Wat gebeurt er onder de motorkap?</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>13. Veelgestelde Vragen (FAQ)</h4>
+        <ul>
+          <li><a href="#git-faq-massive">Git & GitHub FAQ</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>10. Projecten & Oefeningen</h4>
+        <ul>
+          <li><a href="#git-project-team-v2">Project 2: Werken in een Open Source Team</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>12. De Ultieme Cheat Sheet</h4>
+        <ul>
+          <li><a href="#git-final-summary">Gefeliciteerd: Je bent een Git Master!</a></li>
+        </ul>
+      </div>
+
+    </aside>
+
+    <main class="main-content">
+      <div class="container">
+        <h1>Git & GitHub Masterclass (Complete Beginners Editie)</h1>
+        <p>Leer hoe je professioneel code beheert, samenwerkt en projecten versieert. Van 0% kennis naar 100% Git meesterschap!</p>
+        
+        <div class="progress-indicator">
+          <h3>🎯 Leerdoelen voor deze module:</h3>
+          <ul>
+            <li>✅ Git fundamentals en workflow begrijpen</li>
+            <li>✅ Code versieren met commits en branches</li>
+            <li>✅ Samenwerken met GitHub en pull requests</li>
+            <li>✅ Conflicts oplossen en geavanceerde technieken</li>
+            <li>✅ Professionele development workflow</li>
+            <li>✅ Open source bijdragen leveren</li>
+          </ul>
+        </div>
+
+        <div id="git-intro" class="lesson">
+
+      <h2>De basis van versiebeheer</h2>
+      <p>Welkom bij de ultieme Git masterclass. Als programmeur schrijf je niet alleen code; je beheert een evolutie. <strong>Git</strong> is de tool die deze evolutie mogelijk maakt.</p>
+      
+      <div class="analogy">
+        <h4>De Architecten Analogie</h4>
+        <p>Stel je voor dat je een huis bouwt. Zonder Git zou je elke dag een kopie van je hele bouwplaats moeten maken om te voorkomen dat een fout alles verpest. Met Git maak je simpelweg een 'foto' van de huidige staat. Als de tweede verdieping instort, kun je met één druk op de knop terug naar de foto van gisteren.</p>
+      </div>
+
+      <h3>Git vs. GitHub: Het verschil</h3>
+      <table>
+        <tr>
+          <th>Kenmerk</th>
+          <th>Git (De Tool)</th>
+          <th>GitHub (Het Platform)</th>
+        </tr>
+        <tr>
+          <td>Wat is het?</td>
+          <td>Software die lokaal op je computer draait.</td>
+          <td>Een website waar je Git-projecten online opslaat.</td>
+        </tr>
+        <tr>
+          <td>Functie</td>
+          <td>Houdt versies bij van je bestanden.</td>
+          <td>Maakt samenwerking en online back-ups mogelijk.</td>
+        </tr>
+        <tr>
+          <td>Internet</td>
+          <td>Niet nodig om te werken.</td>
+          <td>Noodzakelijk om code te delen.</td>
+        </tr>
+      </table>
+
+      <h3>De 4 grootste voordelen</h3>
+      <ul>
+        <li><strong>Veiligheid:</strong> Nooit meer bang zijn om iets definitief te verwijderen.</li>
+        <li><strong>Samenwerking:</strong> Met 100 man aan dezelfde code werken zonder chaos.</li>
+        <li><strong>Experimenteren:</strong> Probeer nieuwe dingen zonder de 'main' code te raken.</li>
+        <li><strong>Portfolio:</strong> GitHub is je digitale CV voor werkgevers.</li>
+      </ul>
+
+      <div class="exercise">
+        <h4>Oefening 1</h4>
+        <p>Bedenk een scenario in je eigen projecten waar je graag een 'terugspoelknop' had gehad. Hoehad Git je daar kunnen helpen?</p>
+      </div>
+    
+        </div>
+
+        <div id="git-install-config" class="lesson">
+
+      <h2>Git gebruiksklaar maken</h2>
+      <p>Voordat we diep in de commando's duiken, moet Git weten wie je bent. Elke verandering die je maakt, krijgt namelijk jouw 'handtekening'.</p>
+      
+      <h3>Stap 1: Installatie</h3>
+      <p>Download Git voor jouw systeem:</p>
+      <ul>
+        <li><strong>Windows:</strong> Download de installer van <a href="https://git-scm.com/">git-scm.com</a>. Kies voor de 'Git Bash' optie.</li>
+        <li><strong>Mac:</strong> Gebruik <code>brew install git</code> of installeer Xcode Command Line Tools.</li>
+        <li><strong>Linux:</strong> Gebruik <code>sudo apt install git-all</code>.</li>
+      </ul>
+
+      <h3>Stap 2: Configuratie</h3>
+      <p>Open je terminal en stel je identiteit in. Dit doe je maar één keer per computer.</p>
+      <div class="code-block">
+# Stel je naam in
+git config --global user.name "Jouw Voornaam Achternaam"
+
+# Stel je email in (gebruik je GitHub email!)
+git config --global user.email "student@voorbeeld.nl"
+
+# Controleer of het gelukt is
+git config --list
+      </div>
+
+      <div class="important">
+        <p><strong>Let op:</strong> Gebruik exact hetzelfde emailadres als waarmee je je GitHub account aanmaakt. Alleen dan herkent GitHub dat de commits echt van jou zijn.</p>
+      </div>
+
+      <h3>Basis Testen</h3>
+      <p>Wil je weten of alles werkt? Typ dit:</p>
+      <div class="code-block">
+git --version
+# Output moet iets zijn als: git version 2.4x.x
+      </div>
+    
+        </div>
+
+        <div id="git-repo-mgmt" class="lesson">
+
+      <h2>Init vs. Clone</h2>
+      <p>Er zijn twee manieren om aan een Git-project te beginnen: je start vanaf nul, of je kopieert een bestaand project.</p>
+      
+      <h3>1. git init (Nieuw project)</h3>
+      <p>Gebruik dit als je lokaal een nieuwe map hebt gemaakt en deze wilt beveiligen met Git.</p>
+      <div class="code-block">
+mkdir mijn-webproject
+cd mijn-webproject
+git init
+      </div>
+      <p>Git maakt nu de verborgen <code>.git</code> map aan. Dit is het 'brein' van je repository.</p>
+
+      <h3>2. git clone (Bestaand project)</h3>
+      <p>Gebruik dit om een project van GitHub naar je eigen computer te halen.</p>
+      <div class="code-block">
+git clone https://github.com/gebruikersnaam/project-naam.git
+      </div>
+
+      <h3>Het belang van .gitignore</h3>
+      <p>Niet alles hoort in Git thuis. Wachtwoorden, logbestanden of zware <code>node_modules</code> mappen wil je negeren.</p>
+      <p>Maak een bestand genaamd <code>.gitignore</code> en zet daarin wat moet worden overgeslagen:</p>
+      <div class="code-block">
+# Negeren van node_modules
+node_modules/
+
+# Negeren van geheime bestanden
+.env
+secret.txt
+      </div>
+
+      <div class="tip">
+        <p><strong>Pro-tip:</strong> Een goede Repo structuur begint met een <code>README.md</code> bestand waarin je uitlegt wat je project doet.</p>
+      </div>
+    
+        </div>
+
+        <div id="git-commits-expanded" class="lesson">
+
+      <h2>Het 'Save' proces in detail</h2>
+      <p>In Git sla je niet direct op. Je doorloopt een proces dat we 'The Three Trees' noemen: <strong>Working Directory</strong>, <strong>Staging Area</strong>, en <strong>Repository</strong>.</p>
+      
+      <h3>De workflow stap voor stap:</h3>
+      <ol>
+        <li><strong>git status:</strong> Kijk welke bestanden zijn veranderd.</li>
+        <li><strong>git add:</strong> Zet bestanden in de 'Staging Area' (de wachtkamer voor de save).</li>
+        <li><strong>git commit:</strong> Leg de verandering definitief vast in de geschiedenis.</li>
+      </ol>
+
+      <div class="code-block">
+# Stap 1: Wat is de status?
+git status
+
+# Stap 2: Voeg bestanden toe
+git add index.html          # Één bestand
+git add style.css script.js # Meerdere bestanden
+git add .                  # ALLES wat veranderd is
+
+# Stap 3: Vastleggen
+git commit -m "feat: navbar toegevoegd met responsive menu"
+      </div>
+
+      <h3>Commit Message Formats</h3>
+      <p>Professionals gebruiken vaak een standaard formaat. Dit maakt de geschiedenis leesbaar:</p>
+      <ul>
+        <li><code>feat:</code> voor nieuwe functies.</li>
+        <li><code>fix:</code> voor het oplossen van bugs.</li>
+        <li><code>docs:</code> voor aanpassingen in de documentatie.</li>
+        <li><code>style:</code> voor styling (CSS/uiterlijk) zonder logica-verandering.</li>
+      </ul>
+
+      <div class="important">
+        <p><strong>Amend:</strong> Per ongeluk een typfout gemaakt in je commit bericht? Gebruik <code>git commit --amend -m "Nieuw bericht"</code> om je allerlaatste commit te corrigeren.</p>
+      </div>
+    
+        </div>
+
+        <div id="git-branches-merges" class="lesson">
+
+      <h2>Multitasken zonder chaos</h2>
+      <p>Stel je voor: je hebt een werkende website, maar je wilt een nieuwe 'Dark Mode' bouwen. Je wilt niet dat de website kapot gaat terwijl je programmeert. Hiervoor gebruik je <strong>Branches</strong>.</p>
+      
+      <h3>Belangrijke commando's:</h3>
+      <div class="code-block">
+# Een nieuwe branch maken
+git branch dark-mode-feature
+
+# Wisselen naar de nieuwe branch
+git checkout dark-mode-feature
+
+# SNELKOPPLING: Maken en direct wisselen
+git checkout -b login-systeem
+      </div>
+
+      <h3>Merging: Code samenvoegen</h3>
+      <p>Als je klaar bent in je branch, wil je de code terugzetten naar de <code>main</code> branch.</p>
+      <div class="code-block">
+# 1. Ga naar de branch waar de code NAARTOE moet (meestal main)
+git checkout main
+
+# 2. Haal de code uit de andere branch op
+git merge dark-mode-feature
+      </div>
+
+      <div class="importantred">
+        <h4>Hulp bij Merge Conflicten!</h4>
+        <p>Soms veranderen twee mensen hetzelfde regeltje code in verschillende branches. Git weet dan niet welke de juiste is. Je krijgt een 'Merge Conflict'.</p>
+        <p>In je code zie je dan dit:</p>
+        <pre>
+<<<<<<< HEAD
+    color: red; (Jouw versie op main)
+=======
+    color: blue; (De versie uit de branch)
+>>>>>>> dark-mode-feature
+        </pre>
+        <p><strong>Oplossing:</strong> Verwijder de tekens, kies de juiste kleur, sla op en maak een nieuwe commit.</p>
+      </div>
+    
+        </div>
+
+        <div id="git-remote-github" class="lesson">
+
+      <h2>Push, Pull & Fetch</h2>
+      <p>Nu we lokaal alles onder controle hebben, is het tijd om onze code te delen via <strong>GitHub</strong>.</p>
+      
+      <h3>Je lokale code online zetten</h3>
+      <div class="code-block">
+# Stap 1: Vertel je computer waar de server staat
+git remote add origin https://github.com/naam/project.git
+
+# Stap 2: Duw de code omhoog
+git push -u origin main
+      </div>
+
+      <h3>Dagelijks gebruik:</h3>
+      <ul>
+        <li><strong>git push:</strong> Stuur jouw nieuwe commits naar de server.</li>
+        <li><strong>git pull:</strong> Haal de nieuwste code van collega's naar jouw computer en merg het direct.</li>
+        <li><strong>git fetch:</strong> Kijk alleen of er nieuwe dingen zijn op de server, zonder ze direct in je code te zetten.</li>
+      </ul>
+
+      <div class="tip">
+        <p><strong>Force Push:</strong> Gebruik <code>git push --force</code> NOOIT zomaar. Het overschrijft de complete geschiedenis op de server. Doe dit alleen als je 100% zeker weet dat je de enige bent die aan de branch werkt.</p>
+      </div>
+
+      <h3>Fork & Clone Workflow</h3>
+      <p>Wil je bijdragen aan een open-source project? 'Fork' de repository op GitHub (maak een kopie naar jouw account) en 'Clone' die vervolgens naar je eigen computer.</p>
+    
+        </div>
+
+        <div id="git-advanced-cmds" class="lesson">
+
+      <h2>Fouten herstellen en geschiedenis herschrijven</h2>
+      <p>Git heeft krachtige commando's voor als het echt ingewikkeld wordt.</p>
+      
+      <h3>1. git stash (Tijdelijke opslag)</h3>
+      <p>Moet je snel wisselen naar een andere branch maar ben je nog niet klaar met je werk? <strong>Stash</strong> het!</p>
+      <div class="code-block">
+git stash          # Verberg je werk tijdelijk
+# ... doe ander werk ...
+git stash pop      # Haal je werk weer terug
+      </div>
+
+      <h3>2. git reset vs. git revert</h3>
+      <ul>
+        <li><strong>Reset:</strong> Gaat terug in de tijd alsof de laatste commits nooit zijn gebeurd. (Gevaarlijk!)</li>
+        <li><strong>Revert:</strong> Maakt een NIEUWE commit die de veranderingen van een oude commit ongedaan maakt. (Veilig!)</li>
+      </ul>
+
+      <h3>3. git rebase</h3>
+      <p>In plaats van te mergen, kun je jouw commits 'bovenop' de nieuwste commits van main zetten. Dit houdt je geschiedenis een rechte lijn zonder merge-commits.</p>
+
+      <h3>4. Tags & Submodules</h3>
+      <div class="code-block">
+# Maak een release-versie
+git tag -a v1.0 -m "Eerste officiële release"
+git push origin v1.0
+      </div>
+    
+        </div>
+
+        <div id="git-collab-expanded" class="lesson">
+
+      <h2>Werken in teamverband</h2>
+      <p>GitHub is meer dan opslag; het is een samenwerkingsplatform.</p>
+      
+      <h3>Pull Requests (PR)</h3>
+      <p>Een PR is een verzoek om jouw code uit een branch samen te voegen met de hoofdcode. Dit is hét moment voor <strong>Code Reviews</strong>.</p>
+      <ol>
+        <li>Push je branch naar GitHub.</li>
+        <li>Klik op 'Compare & pull request'.</li>
+        <li>Laat collega's reageren en suggesties geven.</li>
+        <li>Na goedkeuring: Merge de PR!</li>
+      </ol>
+
+      <h3>Issues & Projects</h3>
+      <p>Gebruik <strong>Issues</strong> om bugs te melden of nieuwe features te plannen. Met <strong>Project Boards</strong> (Kanban-stijl) kun je bijhouden wie wat doet (To Do, In Progress, Done).</p>
+
+      <h3>GitHub Actions Basics</h3>
+      <p>Dit is automatische code-controle. Elke keer als je pusht, kan GitHub automatisch je tests draaien om te zien of alles nog werkt.</p>
+    
+        </div>
+
+        <div id="git-best-practices" class="lesson">
+
+      <h2>Werk als een Pro</h2>
+      <p>Goede Git-gewoontes onderscheiden de amateurs van de professionals.</p>
+      
+      <ol>
+        <li><strong>Kleine Commits:</strong> Commit vaak en voor kleine onderdelen. Verander niet 20 bestanden in één commit.</li>
+        <li><strong>Schrijf Goede Berichten:</strong> Gebruik de gebiedende wijs: "Add navbar" i.p.v. "Added navbar". Leg uit WAAROM, niet alleen WAT.</li>
+        <li><strong>Pull Vaak:</strong> Haal elke dag de nieuwste code van collega's binnen om grote conflicten te voorkomen.</li>
+        <li><strong>Nooit op Main:</strong> Werk ALTIJD in een branch. Main is heilig en moet altijd een werkende website bevatten.</li>
+      </ol>
+
+      <div class="analogy">
+        <h4>De Keuken Analogie</h4>
+        <p>In een drukke restaurantkeuken maak je ook niet één keer per dag schoon. Je ruimt elke 10 minuten een klein beetje op. Commits zijn je kleine opruimmomenten tijdens het koken (programmeren).</p>
+      </div>
+    
+        </div>
+
+        <div id="git-projects-exercises" class="lesson">
+
+      <h2>Project 1: Persoonlijke Website Flow</h2>
+      <p>Volg deze stappen om je eerste echte website online te zetten:</p>
+      <ol>
+        <li>Maak een map <code>portfolio</code> en zet er een <code>index.html</code> in.</li>
+        <li><code>git init</code>.</li>
+        <li><code>git add .</code> en <code>git commit -m "initial commit"</code>.</li>
+        <li>Maak een repo op GitHub en koppel deze.</li>
+        <li><code>git push origin main</code>.</li>
+        <li>Maak een branch <code>feature-about-me</code>, verander iets, en push deze naar GitHub.</li>
+      </ol>
+
+      <h2>Oefening: Het Conflict Oplossen</h2>
+      <p>Probeer dit zelf:</p>
+      <ul>
+        <li>Maak een bestand <code>test.txt</code> in main met de tekst "Hallo". Commit dit.</li>
+        <li>Maak branch A, verander "Hallo" in "Hoi", commit.</li>
+        <li>Ga terug naar main, verander "Hallo" in "Welkom", commit.</li>
+        <li>Probeer branch A te mergen in main. LACH om het conflict en los het op!</li>
+      </ul>
+    
+        </div>
+
+        <div id="git-extra-tips" class="lesson">
+
+      <h2>Hulpmiddelen voor Git</h2>
+      <p>Hoewel de terminal het krachtigst is, zijn er mooie visuele programma's (GUI's) die helpen:</p>
+      <ul>
+        <li><strong>GitHub Desktop:</strong> Super simpel, perfect voor beginners.</li>
+        <li><strong>GitKraken:</strong> Prachtige visuele weergave van branches.</li>
+        <li><strong>VS Code Git Extensie:</strong> Zit al in je editor gebakken!</li>
+      </ul>
+
+      <h3>Verwijderde bestanden terughalen</h3>
+      <p>Per ongeluk een bestand verwijderd dat al gecommit was?</p>
+      <div class="code-block">
+git checkout HEAD -- bestandnaam.js
+      </div>
+
+      <h3>Statische Hosting met GitHub Pages</h3>
+      <p>Wist je dat GitHub gratis je website kan hosten? Ga naar de 'Settings' van je repo, zoek naar 'Pages' en zet hem aan op de main branch. Je krijgt direct een link als: <code>gebruikersnaam.github.io/project-naam</code>.</p>
+    
+        </div>
+
+        <div id="git-cheat-sheet" class="lesson">
+
+      <h2>Alle commando's op een rij</h2>
+      <p>Print deze pagina uit of sla hem op. Dit zijn de commando's die je dagelijks gaat gebruiken.</p>
+      
+      <table>
+        <tr><th>Commando</th><th>Wat doet het?</th></tr>
+        <tr><td><code>git init</code></td><td>Maak een nieuwe lokale repository.</td></tr>
+        <tr><td><code>git clone [url]</code></td><td>Kopieer een online repo.</td></tr>
+        <tr><td><code>git status</code></td><td>Bekijk veranderde bestanden.</td></tr>
+        <tr><td><code>git add .</code></td><td>Zet alles klaar voor de save.</td></tr>
+        <tr><td><code>git commit -m "bericht"</code></td><td>Sla de versie definitief op.</td></tr>
+        <tr><td><code>git branch</code></td><td>Lijst van alle branches.</td></tr>
+        <tr><td><code>git checkout -b [naam]</code></td><td>Nieuwe branch en wissel direct.</td></tr>
+        <tr><td><code>git merge [naam]</code></td><td>Voeg branch samen met de huidige.</td></tr>
+        <tr><td><code>git push</code></td><td>Stuur code naar GitHub.</td></tr>
+        <tr><td><code>git pull</code></td><td>Haal code van GitHub.</td></tr>
+        <tr><td><code>git log --oneline</code></td><td>Bekijk je geschiedenis in het kort.</td></tr>
+        <tr><td><code>git diff</code></td><td>Bekijk wat er precies veranderd is in de tekst.</td></tr>
+      </table>
+
+      <div class="tip">
+        <p><strong>Wist je dat?</strong> Er zijn wereldwijd meer dan 100 miljoen repositories op GitHub. Je bent nu onderdeel van een gigantische community!</p>
+      </div>
+    
+        </div>
+
+        <div id="git-aliases" class="lesson">
+
+      <h2>Maak je eigen shortcuts</h2>
+      <p>Ben je het zat om steeds <code>git checkout</code> of <code>git commit -m</code> te typen? Met aliases maak je jouw eigen korte commando's.</p>
+      
+      <div class="code-block">
+# Maak 'git co' van checkout
+git config --global alias.co checkout
+
+# Maak 'git br' van branch
+git config --global alias.br branch
+
+# De ultieme alias voor een mooie log:
+git config --global alias.lg "log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit"
+      </div>
+
+      <div class="tip">
+        <p>Gebruik nu <code>git lg</code> en zie hoe prachtig je geschiedenis eruit ziet!</p>
+      </div>
+    
+        </div>
+
+        <div id="git-log-deepdive" class="lesson">
+
+      <h2>De geschiedenis doorzoeken</h2>
+      <p>Soms heb je honderden commits. Hoe vind je die ene verandering?</p>
+      
+      <ul>
+        <li><strong>git log -n 5:</strong> Bekijk alleen de laatste 5 commits.</li>
+        <li><strong>git log --author="Marouan":</strong> Bekijk alleen commits van één persoon.</li>
+        <li><strong>git log --grep="navbar":</strong> Zoek naar commits die 'navbar' in het bericht hebben.</li>
+        <li><strong>git log -p:</strong> Zie ook de daadwerkelijke tekstuele veranderingen (diffs).</li>
+      </ul>
+
+      <div class="code-block">
+# Zie wie wat heeft gedaan per regel in een bestand
+git blame index.html
+      </div>
+    
+        </div>
+
+        <div id="git-hooks-intro" class="lesson">
+
+      <h2>Laat Git voor je werken</h2>
+      <p>Git Hooks zijn scripts die automatisch draaien bij een gebeurtenis (zoals commit of push).</p>
+      
+      <h3>Veelgebruikte hooks:</h3>
+      <ul>
+        <li><strong>pre-commit:</strong> Controleer je code op fouten (linting) voordat de commit wordt opgeslagen.</li>
+        <li><strong>pre-push:</strong> Draai je tests. Als een test faalt, wordt de push gestopt.</li>
+      </ul>
+      <p>Je vindt deze in de map <code>.git/hooks/</code>.</p>
+    
+        </div>
+
+        <div id="git-workflow-debate" class="lesson">
+
+      <h2>Welke workflow kies jij?</h2>
+      <p>Er zijn verschillende manieren om met teams in Git te werken.</p>
+      
+      <h3>1. GitHub Flow (De standaard)</h3>
+      <p>Heel simpel: werk in feature branches, maak een Pull Request, merge naar main, en deploy. Perfect voor kleine tot middelgrote webprojecten.</p>
+
+      <h3>2. Git Flow (De uitgebreide)</h3>
+      <p>Maakt gebruik van <code>develop</code>, <code>release</code>, en <code>hotfix</code> branches. Dit is handig voor grote enterprise software die releases heeft op specifieke datums.</p>
+      
+      <div class="analogy">
+        <h4>De Trein Analogie</h4>
+        <p>GitHub Flow is als een metro: hij rijdt continu. Git Flow is als een intercity: hij stopt alleen op grote stations (releases) en alles moet precies op tijd klaar zijn.</p>
+      </div>
+    
+        </div>
+
+        <div id="git-rebase-interactive" class="lesson">
+
+      <h2>Je geschiedenis oppoetsen</h2>
+      <p>Heb je 5 kleine commits gemaakt met berichten als 'oeps', 'fix', 'nog een fix'? Met <code>git rebase -i</code> kun je ze samenvoegen tot één mooie commit.</p>
+      
+      <div class="code-block">
+# Pak de laatste 3 commits om aan te passen
+git rebase -i HEAD~3
+      </div>
+      <p>Er opent een tekstbestand. Verander het woord 'pick' naar 'squash' bij de commits die je wilt samenvoegen.</p>
+
+      <div class="importantred">
+        <p><strong>Gouden Regel:</strong> Doe dit NOOIT op commits die al gepusht zijn naar een gedeelde server. Je verandert de geschiedenis, wat chaos veroorzaakt voor je collega's.</p>
+      </div>
+    
+        </div>
+
+        <div id="git-bisect-hunting" class="lesson">
+
+      <h2>Vind de schuldige commit</h2>
+      <p>Gisteren werkte alles nog, vandaag is het kapot. Je hebt 50 commits gemaakt. Welke is de boosdoener?</p>
+      <p><strong>git bisect</strong> helpt je door de helft van de commits te elimineren per stap (binair zoeken).</p>
+      
+      <div class="code-block">
+git bisect start
+git bisect bad         # Deze versie is kapot
+git bisect good abc123 # Deze hash was nog goed
+      </div>
+      <p>Git laat je nu versies testen. Typ <code>git bisect good</code> of <code>git bisect bad</code> na elke test tot hij de dader vindt.</p>
+    
+        </div>
+
+        <div id="git-worktree" class="lesson">
+
+      <h2>Twee branches tegelijk openen</h2>
+      <p>Soms moet je een bug op main fixen terwijl je midden in een grote feature zit. In plaats van stashen, kun je met <code>worktree</code> een tweede map maken met een andere branch.</p>
+      
+      <div class="code-block">
+git worktree add ../temp-fix main
+      </div>
+      <p>Je hebt nu twee versies van je project naast elkaar open in VS Code!</p>
+    
+        </div>
+
+        <div id="git-lfs-large-files" class="lesson">
+
+      <h2>Geen trage repos meer</h2>
+      <p>Git is niet goed in het opslaan van grote video's of Photoshop bestanden. <strong>Git LFS (Large File Storage)</strong> lost dit op door alleen een kleine verwijzing in Git te zetten en het echte bestand apart te bewaren.</p>
+      
+      <div class="code-block">
+git lfs track "*.psd"
+git add .gitattributes
+      </div>
+    
+        </div>
+
+        <div id="git-maintenance" class="lesson">
+
+      <h2>Houd je repo gezond</h2>
+      <p>Na verloop van tijd kan een repository zwaar worden. Gebruik deze commando's om alles weer soepel te laten draaien:</p>
+      
+      <ul>
+        <li><strong>git gc:</strong> (Garbage Collect) Ruimt ongebruikte bestanden op.</li>
+        <li><strong>git remote prune origin:</strong> Verwijdert verwijzingen naar branches die op de server al lang weg zijn.</li>
+        <li><strong>git branch --merged:</strong> Zie welke branches je veilig kunt verwijderen omdat ze al zijn samengevoegd.</li>
+      </ul>
+    
+        </div>
+
+        <div id="git-final-exercises" class="lesson">
+
+      <h2>Het Echte Werk</h2>
+      <p>Stel je voor: Je werkt bij een bedrijf genaamd "WebDev Inc".</p>
+      <ol>
+        <li>Start in de <code>main</code> branch.</li>
+        <li>Collega A heeft de <code>style.css</code> aangepast. Doe een <code>git pull</code> om dit binnen te halen.</li>
+        <li>Maak een branch <code>contact-page</code>.</li>
+        <li>Voeg een <code>contact.html</code> toe en commit deze.</li>
+        <li>Collega B heeft ook <code>contact.html</code> aangemaakt op GitHub!</li>
+        <li>Push je werk. Los de 'Rejected' melding op door eerst te pullen, het conflict in <code>contact.html</code> op te lossen, en opnieuw te pushen.</li>
+      </ol>
+      <p><strong>Gelukt?</strong> Dan ben je nu een echte Git-professional!</p>
+    
+        </div>
+
+        <div id="git-internals-objects" class="lesson">
+
+      <h2>Blobs, Trees en Commits</h2>
+      <p>Git is eigenlijk een heel simpel 'content-addressable' opslagsysteem. Elke keer als je iets opslaat, gebeuren er drie dingen:</p>
+      
+      <ul>
+        <li><strong>Blob (Binary Large Object):</strong> Git slaat de inhoud van je bestand op.</li>
+        <li><strong>Tree:</strong> Dit is als een mapje. Het verwijst naar blobs en andere trees. Het houdt de bestandsnamen bij.</li>
+        <li><strong>Commit:</strong> Dit is een snapshot van een Tree, met een bericht, een tijdstip en een verwijzing naar de vorige commit (de parent).</li>
+      </ul>
+
+      <div class="analogy">
+        <h4>De Foto-album Analogie</h4>
+        <p>De blobs zijn de pixels van een foto. De trees zijn de foto zelf (de compositie). De commits zijn de pagina's in het album waar je bij schrijft wanneer de foto is genomen.</p>
+      </div>
+
+      <div class="code-block">
+# Wil je de 'echte' data van Git zien? (Voor gevorderden)
+git cat-file -p [hash]
+      </div>
+    
+        </div>
+
+        <!-- Nieuwe uitgebreide secties toegevoegd -->
+        <div id="git-nederlands" class="lesson">
+          <h2>Git in het Nederlands - Uitgebreide Gids</h2>
+          <p>Voor Nederlandse ontwikkelaars: een complete Nederlandse uitleg van Git concepten en workflows.</p>
+
+          <h3>Wat is Git eigenlijk?</h3>
+          <p>Git is een gedistribueerd versiebeheersysteem. Dit betekent dat iedereen die aan een project werkt, een complete kopie heeft van de gehele geschiedenis. Er is geen centrale server nodig - iedereen heeft alles lokaal staan.</p>
+
+          <h4>Voordelen van Git</h4>
+          <ul>
+            <li><strong>Snelheid:</strong> Bijna alle operaties zijn lokaal</li>
+            <li><strong>Integriteit:</strong> Alles wordt gecontroleerd met SHA-1 hashes</li>
+            <li><strong>Efficiënt:</strong> Slaat alleen verschillen op, niet complete bestanden</li>
+            <li><strong>Gedistribueerd:</strong> Geen centrale server nodig</li>
+            <li><strong>Open Source:</strong> Gratis en door iedereen te gebruiken</li>
+          </ul>
+        </div>
+
+        <div id="git-basis-workflow" class="lesson">
+          <h2>De Basis Git Workflow - Stap voor Stap</h2>
+          
+          <h3>Stap 1: Repository Initialiseren</h3>
+          <div class="code-block">
+# Ga naar je project map
+cd mijn-project-map
+
+# Initialiseer Git repository
+git init
+
+# Controleer status
+git status
+          </div>
+
+          <h3>Stap 2: Bestanden Toevoegen</h3>
+          <div class="code-block">
+# Voeg alle bestanden toe aan staging area
+git add .
+
+# Of specifieke bestanden
+git add index.html styles.css
+
+# Controleer wat er staged is
+git status
+          </div>
+
+          <h3>Stap 3: Commit Maken</h3>
+          <div class="code-block">
+# Commit met bericht
+git commit -m "Eerste commit: basis HTML structuur"
+
+# Of open editor voor langer bericht
+git commit
+          </div>
+
+          <h3>Stap 4: Verbinding met GitHub</h3>
+          <div class="code-block">
+# Voeg remote repository toe
+git remote add origin https://github.com/gebruikersnaam/project-naam.git
+
+# Push naar GitHub
+git push -u origin main
+          </div>
+        </div>
+
+        <div id="git-branching-strategie" class="lesson">
+          <h2>Branching Strategieën - Professioneel Werken</h2>
+
+          <h3>Git Flow - Voor Grote Projecten</h3>
+          <p>Git Flow is een branching model voor grotere projecten met releases.</p>
+          
+          <h4>Permanente Branches</h4>
+          <ul>
+            <li><strong>main/master:</strong> Productie code</li>
+            <li><strong>develop:</strong> Integratie branch voor features</li>
+          </ul>
+
+          <h4>Tijdelijke Branches</h4>
+          <ul>
+            <li><strong>feature/*:</strong> Nieuwe features</li>
+            <li><strong>release/*:</strong> Release preparatie</li>
+            <li><strong>hotfix/*:</strong> Snelle bug fixes</li>
+          </ul>
+
+          <h3>GitHub Flow - Voor Web Projects</h3>
+          <p>Eenvoudiger model, perfect voor webontwikkeling.</p>
+          <ol>
+            <li>Werk altijd op <code>main</code> branch</li>
+            <li>Voor nieuwe features: maak feature branch</li>
+            <li>Push feature branch naar GitHub</li>
+            <li>Maak Pull Request voor review</li>
+            <li>Merge na approval</li>
+          </ol>
+
+          <h3>Praktijk Voorbeeld</h3>
+          <div class="code-block">
+# Nieuwe feature branch maken
+git checkout -b feature/user-login
+
+# Werk aan de feature
+# ... code schrijven ...
+
+# Commit changes
+git add .
+git commit -m "Add user login functionality"
+
+# Push naar GitHub
+git push origin feature/user-login
+
+# Maak Pull Request op GitHub
+# Na review: merge
+          </div>
+        </div>
+
+        <div id="git-conflict-oplossen" class="lesson">
+          <h2>Merge Conflicts Oplossen - Stap voor Stap</h2>
+
+          <h3>Wanneer Optreden Conflicts?</h3>
+          <ul>
+            <li>Twee branches hebben dezelfde regels gewijzigd</li>
+            <li>Een bestand is verwijderd in ene branch maar gewijzigd in andere</li>
+            <li>Bij rebase operaties</li>
+          </ul>
+
+          <h3>Stap 1: Conflict Herkennen</h3>
+          <div class="code-block">
+$ git merge feature-branch
+Auto-merging index.html
+CONFLICT (content): Merge conflict in index.html
+Automatic merge failed; fix conflicts and then commit the result.
+          </div>
+
+          <h3>Stap 2: Conflicterende Bestanden Bekijken</h3>
+          <div class="code-block">
+# Zie welke bestanden conflicten hebben
+git status
+
+# Open het bestand en zoek naar conflict markers
+<<<<<<< HEAD
+// Code van huidige branch
+=======
+// Code van feature-branch
+>>>>>>> feature-branch
+          </div>
+
+          <h3>Stap 3: Conflict Oplossen</h3>
+          <p>Bewerk het bestand en verwijder de conflict markers. Kies welke code je wilt houden of combineer beide versies.</p>
+
+          <h3>Stap 4: Conflict Markeren als Opgelost</h3>
+          <div class="code-block">
+# Add het opgeloste bestand
+git add index.html
+
+# Commit de merge
+git commit -m "Resolve merge conflict in index.html"
+          </div>
+
+          <h3>Tips voor Conflict Preventie</h3>
+          <ul>
+            <li>Commit vaak en in kleine stapjes</li>
+            <li>Communiceer met teamleden over grote wijzigingen</li>
+            <li>Pull regelmatig om achter te blijven</li>
+            <li>Gebruik feature branches voor isolatie</li>
+          </ul>
+        </div>
+
+        <div id="git-github-collaboratie" class="lesson">
+          <h2>Samenwerken op GitHub - Team Workflow</h2>
+
+          <h3>1. Repository Structuur</h3>
+          <ul>
+            <li><strong>README.md:</strong> Project beschrijving en installatie instructies</li>
+            <li><strong>CONTRIBUTING.md:</strong> Richtlijnen voor bijdragers</li>
+            <li><strong>CODE_OF_CONDUCT.md:</strong> Gedragscode</li>
+            <li><strong>.gitignore:</strong> Bestanden die niet getrackt moeten worden</li>
+            <li><strong>LICENSE:</strong> Licentie voor hergebruik</li>
+          </ul>
+
+          <h3>2. Issues Gebruiken</h3>
+          <p>Issues zijn de ruggengraat van project management op GitHub.</p>
+          
+          <h4>Issue Types</h4>
+          <ul>
+            <li><strong>Bug reports:</strong> Problemen melden</li>
+            <li><strong>Feature requests:</strong> Nieuwe wensen</li>
+            <li><strong>Questions:</strong> Vragen stellen</li>
+            <li><strong>Documentation:</strong> Documentatie verbeteringen</li>
+          </ul>
+
+          <h3>3. Pull Request Process</h3>
+          <ol>
+            <li>Fork het project (voor externe bijdragers)</li>
+            <li>Clone je fork lokaal</li>
+            <li>Maak een feature branch</li>
+            <li>Implementeer je changes</li>
+            <li>Test grondig</li>
+            <li>Push naar je fork</li>
+            <li>Maak Pull Request aan</li>
+            <li>Wacht op review</li>
+            <li>Los review comments op</li>
+            <li>Merge gebeurt door maintainer</li>
+          </ol>
+
+          <h3>4. Code Review Checklist</h3>
+          <ul>
+            <li>✅ Code doet wat beschreven staat</li>
+            <li>✅ Tests zijn toegevoegd/bijgewerkt</li>
+            <li>✅ Code style consistent</li>
+            <li>✅ Geen console.logs of debug code</li>
+            <li>✅ Documentatie bijgewerkt indien nodig</li>
+            <li>✅ Performance considerations</li>
+          </ul>
+        </div>
+
+        <div id="git-advanced-commando" class="lesson">
+          <h2>Geavanceerde Git Commando's</h2>
+
+          <h3>Interactive Rebase - Geschiedenis Opschonen</h3>
+          <div class="code-block">
+# Laatste 3 commits interactief rebased
+git rebase -i HEAD~3
+
+# In de editor:
+# pick = behoud commit
+# reword = wijzig bericht
+# edit = wijzig commit
+# squash = voeg samen met vorige
+# fixup = voeg samen zonder bericht
+          </div>
+
+          <h3>Cherry Pick - Selectieve Commits Kopiëren</h3>
+          <div class="code-block">
+# Specifieke commit kopiëren naar huidige branch
+git cherry-pick abc123
+
+# Meerdere commits
+git cherry-pick abc123 def456
+          </div>
+
+          <h3>Reflog - Geschiedenis van Geschiedenis</h3>
+          <div class="code-block">
+# Bekijk alle acties
+git reflog
+
+# Ga terug naar vorige staat
+git reset --hard HEAD@{2}
+          </div>
+
+          <h3>Stash - Werk Tijdelijk Opslaan</h3>
+          <div class="code-block">
+# Wijzigingen stashen
+git stash
+
+# Of met bericht
+git stash save "Werk aan login feature"
+
+# Lijst van stashes
+git stash list
+
+# Stash terugbrengen
+git stash pop
+
+# Specifieke stash toepassen
+git stash apply stash@{1}
+          </div>
+        </div>
+
+        <div id="git-troubleshooting" class="lesson">
+          <h2>Git Problemen Oplossen - Troubleshooting</h2>
+
+          <h3>"fatal: not a git repository"</h3>
+          <div class="code-block">
+# Controleer of je in de juiste map bent
+pwd
+
+# Initialiseer repository indien nodig
+git init
+
+# Of ga naar de juiste map
+cd pad/naar/repository
+          </div>
+
+          <h3>"Changes not staged for commit"</h3>
+          <div class="code-block">
+# Voeg gewijzigde bestanden toe
+git add .
+
+# Of specifieke bestanden
+git add bestand.js
+          </div>
+
+          <h3>"Failed to push some refs"</h3>
+          <div class="code-block">
+# Pull eerst de nieuwste changes
+git pull --rebase origin main
+
+# Los eventuele conflicts op
+# Push daarna
+git push
+          </div>
+
+          <h3>Verloren Commits Terugvinden</h3>
+          <div class="code-block">
+# Bekijk reflog
+git reflog
+
+# Ga terug naar specifieke commit
+git checkout commit-hash
+
+# Maak nieuwe branch vanaf daar
+git checkout -b recovered-branch
+          </div>
+
+          <h3>Grote Bestanden Verwijderen uit Geschiedenis</h3>
+          <div class="code-block">
+# Gebruik BFG Repo Cleaner (externe tool)
+# Of voor recente commits:
+git reset --soft HEAD~1
+git add .
+git commit -m "Remove large files"
+          </div>
+        </div>
+
+        <div id="git-productivity-tips" class="lesson">
+          <h2>Productiviteit Tips voor Git</h2>
+
+          <h3>Git Aliases - Snelkoppelingen</h3>
+          <div class="code-block">
+# Configureer aliases
+git config --global alias.co checkout
+git config --global alias.br branch
+git config --global alias.ci commit
+git config --global alias.st status
+
+# Gebruik aliases
+git co feature-branch  # in plaats van git checkout
+git br                # in plaats van git branch
+          </div>
+
+          <h3>Git Autocorrect</h3>
+          <div class="code-block">
+# Schakel autocorrect in
+git config --global help.autocorrect 1
+
+# Typ 'git statis' en Git corrigeert naar 'status'
+          </div>
+
+          <h3>Git Hooks - Automatisering</h3>
+          <p>Git hooks zijn scripts die automatisch draaien bij bepaalde acties.</p>
+          
+          <h4>Pre-commit Hook Voorbeeld</h4>
+          <div class="code-block">
+#!/bin/sh
+# .git/hooks/pre-commit
+
+# Run tests before commit
+npm test
+
+# Lint code
+npm run lint
+          </div>
+
+          <h3>Git LFS - Large File Storage</h3>
+          <div class="code-block">
+# Installeer Git LFS
+git lfs install
+
+# Track grote bestanden
+git lfs track "*.psd"
+git lfs track "*.mov"
+
+# Normaal committen
+git add .
+git commit -m "Add large design files"
+          </div>
+        </div>
+
+        <div id="git-project-workflow" class="lesson">
+          <h2>Complete Project Workflow</h2>
+
+          <h3>Dagelijkse Workflow</h3>
+          <ol>
+            <li><code>git pull</code> - Haal nieuwste changes</li>
+            <li><code>git checkout -b feature/naam</code> - Nieuwe feature branch</li>
+            <li>Werk aan code, test regelmatig</li>
+            <li><code>git add .</code> - Stage changes</li>
+            <li><code>git commit -m "beschrijvend bericht"</code> - Commit</li>
+            <li><code>git push origin feature/naam</code> - Push naar remote</li>
+            <li>Maak Pull Request op GitHub</li>
+            <li>Wacht op review en merge</li>
+          </ol>
+
+          <h3>Release Workflow</h3>
+          <ol>
+            <li>Test alle features op staging</li>
+            <li>Maak release branch: <code>git checkout -b release/v1.0</code></li>
+            <li>Update versie nummers</li>
+            <li>Merge naar main: <code>git checkout main && git merge release/v1.0</code></li>
+            <li>Tag de release: <code>git tag v1.0</code></li>
+            <li>Push tags: <code>git push --tags</code></li>
+          </ol>
+
+          <h3>Hotfix Workflow</h3>
+          <ol>
+            <li>Maak hotfix branch van main: <code>git checkout -b hotfix/critical-bug</code></li>
+            <li>Fix de bug</li>
+            <li>Test grondig</li>
+            <li>Merge naar main en develop</li>
+            <li>Tag als patch release</li>
+          </ol>
+        </div>
+
+        <div id="git-security" class="lesson">
+          <h2>Git Beveiliging en Best Practices</h2>
+
+          <h3>SSH Keys voor GitHub</h3>
+          <div class="code-block">
+# Genereer SSH key
+ssh-keygen -t ed25519 -C "jouw.email@example.com"
+
+# Start SSH agent
+eval "$(ssh-agent -s)"
+
+# Voeg key toe aan agent
+ssh-add ~/.ssh/id_ed25519
+
+# Kopieer public key naar GitHub
+cat ~/.ssh/id_ed25519.pub
+          </div>
+
+          <h3>Personal Access Tokens</h3>
+          <p>Voor HTTPS authenticatie, gebruik Personal Access Tokens in plaats van wachtwoorden.</p>
+          <ol>
+            <li>Ga naar GitHub Settings > Developer settings > Personal access tokens</li>
+            <li>Genereer nieuwe token met juiste permissions</li>
+            <li>Gebruik token als wachtwoord bij git push</li>
+          </ol>
+
+          <h3>Repository Beveiliging</h3>
+          <ul>
+            <li>Gebruik branch protection rules</li>
+            <li>Require pull request reviews</li>
+            <li>Enable automated security scanning</li>
+            <li>Gebruik Dependabot voor dependency updates</li>
+            <li>Monitor voor exposed secrets</li>
+          </ul>
+
+          <h3>Gevoelige Data Vermijden</h3>
+          <div class="code-block">
+# .gitignore voor gevoelige bestanden
+.env
+config/secrets.json
+*.key
+*.pem
+          </div>
+        </div>
+
+        <div id="git-tools-integratie" class="lesson">
+          <h2>Git Integratie met Development Tools</h2>
+
+          <h3>VS Code Git Integratie</h3>
+          <ul>
+            <li>Source Control panel (Ctrl+Shift+G)</li>
+            <li>Inline diff viewer</li>
+            <li>Commit interface</li>
+            <li>Merge conflict resolver</li>
+            <li>GitLens extensie voor extra features</li>
+          </ul>
+
+          <h3>GitKraken - Professionele GUI</h3>
+          <ul>
+            <li>Visuele branch graphs</li>
+            <li>Interactive rebase</li>
+            <li>Conflict resolution</li>
+            <li>GitHub integratie</li>
+            <li>Gratis voor open source</li>
+          </ul>
+
+          <h3>SourceTree - Atlassian Tool</h3>
+          <ul>
+            <li>Gratis Git GUI</li>
+            <li>Bitbucket integratie</li>
+            <li>Visuele merge tools</li>
+            <li>Advanced branching</li>
+          </ul>
+
+          <h3>GitHub Desktop</h3>
+          <ul>
+            <li>Eenvoudig voor beginners</li>
+            <li>Direct GitHub integratie</li>
+            <li>Drag & drop interface</li>
+            <li>Visual commit creation</li>
+          </ul>
+        </div>
+
+        <div id="git-onderhoud" class="lesson">
+          <h2>Repository Onderhoud en Opschoning</h2>
+
+          <h3>Repository Opschonen</h3>
+          <div class="code-block">
+# Verwijder niet-getrackte bestanden
+git clean -fd
+
+# Aggressive cleanup
+git clean -xfd
+
+# Verwijder oude branches
+git branch -d feature/old-feature
+
+# Verwijder remote tracking branches
+git remote prune origin
+          </div>
+
+          <h3>Geschiedenis Comprimeren</h3>
+          <div class="code-block">
+# Interactive rebase om kleine commits samen te voegen
+git rebase -i --root
+
+# Of gebruik git replace voor complexe geschiedenis wijzigingen
+          </div>
+
+          <h3>Repository Grootte Controleren</h3>
+          <div class="code-block">
+# Bekijk repository grootte
+du -sh .git
+
+# Bekijk grootste objecten
+git rev-list --objects --all | git cat-file --batch-check='%(objecttype) %(objectname) %(objectsize) %(rest)' | sed -n 's/^blob //p' | sort -k2nr | head -10
+          </div>
+
+          <h3>Repository Archiveren</h3>
+          <div class="code-block">
+# Maak backup
+git bundle create backup.bundle --all
+
+# Restore van backup
+git clone backup.bundle restored-repo
+          </div>
+        </div>
+
+        <div id="git-faq" class="lesson">
+          <h2>Veelgestelde Vragen over Git</h2>
+
+          <h3>Hoe verwijder ik een bestand uit Git maar niet van schijf?</h3>
+          <div class="code-block">
+git rm --cached bestand.txt
+          </div>
+
+          <h3>Hoe verander ik het bericht van mijn laatste commit?</h3>
+          <div class="code-block">
+git commit --amend -m "Nieuw bericht"
+          </div>
+
+          <h3>Hoe zie ik welke bestanden gewijzigd zijn tussen twee commits?</h3>
+          <div class="code-block">
+git diff commit1..commit2 --name-only
+          </div>
+
+          <h3>Hoe maak ik een commit ongedaan zonder de bestanden te verliezen?</h3>
+          <div class="code-block">
+git reset --soft HEAD~1
+          </div>
+
+          <h3>Hoe force push ik naar een branch?</h3>
+          <div class="code-block">
+git push --force-with-lease origin branch-naam
+          </div>
+
+          <h3>Hoe merge ik zonder fast-forward?</h3>
+          <div class="code-block">
+git merge --no-ff branch-naam
+          </div>
+
+          <h3>Hoe zie ik alle contributors van een repository?</h3>
+          <div class="code-block">
+git shortlog -sn --no-merges
+          </div>
+
+          <h3>Hoe verwijder ik een remote branch?</h3>
+          <div class="code-block">
+git push origin --delete branch-naam
+          </div>
+        </div>
+
+        <div id="git-resources" class="lesson">
+          <h2>Git Leermiddelen en Resources</h2>
+
+          <h3>Online Tutorials</h3>
+          <ul>
+            <li><a href="https://git-scm.com/book" target="_blank">Pro Git Book</a> - Complete gratis handleiding</li>
+            <li><a href="https://learngitbranching.js.org/" target="_blank">Learn Git Branching</a> - Interactieve visualisatie</li>
+            <li><a href="https://ohshitgit.com/" target="_blank">Oh Shit, Git!?</a> - Probleemoplossing</li>
+            <li><a href="https://gitimmersion.com/" target="_blank">Git Immersion</a> - Praktische oefeningen</li>
+          </ul>
+
+          <h3>Video Cursussen</h3>
+          <ul>
+            <li><a href="https://www.youtube.com/playlist?list=PLRqwX-V7Uu6ZF9C0YMKuns9sLDzK6zoi" target="_blank">The Coding Train - Git/GitHub</a></li>
+            <li><a href="https://www.youtube.com/c/TraversyMedia" target="_blank">Traversy Media Git Tutorials</a></li>
+            <li><a href="https://www.youtube.com/c/Freecodecamp" target="_blank">freeCodeCamp Git/GitHub</a></li>
+          </ul>
+
+          <h3>Cheat Sheets</h3>
+          <ul>
+            <li><a href="https://education.github.com/git-cheat-sheet-education.pdf" target="_blank">GitHub Git Cheat Sheet</a></li>
+            <li><a href="https://ndpsoftware.com/git-cheatsheet.html" target="_blank">Visual Git Cheat Sheet</a></li>
+            <li><a href="https://git-tower.com/blog/git-cheat-sheet/" target="_blank">Tower Git Cheat Sheet</a></li>
+          </ul>
+
+          <h3>Community en Support</h3>
+          <ul>
+            <li><a href="https://stackoverflow.com/questions/tagged/git" target="_blank">Stack Overflow - Git vragen</a></li>
+            <li><a href="https://discord.gg/git" target="_blank">Git Discord Community</a></li>
+            <li><a href="https://github.community/" target="_blank">GitHub Community Forum</a></li>
+          </ul>
+        </div>
+
+        <div class="exercise">
+          <h4>Eindopdracht: Complete Git Workflow</h4>
+          <p>Pas alles wat je geleerd hebt toe in een praktijkproject.</p>
+          
+          <h5>Stappen:</h5>
+          <ol>
+            <li>Maak een nieuw project op GitHub</li>
+            <li>Clone het lokaal</li>
+            <li>Maak een develop branch</li>
+            <li>Maak feature branches voor verschillende onderdelen</li>
+            <li>Implementeer features met commits</li>
+            <li>Maak pull requests</li>
+            <li>Review en merge</li>
+            <li>Maak een release</li>
+          </ol>
+
+          <h5>Extra Uitdagingen:</h5>
+          <ul>
+            <li>Stel Git hooks in voor automatische testing</li>
+            <li>Configureer CI/CD met GitHub Actions</li>
+            <li>Gebruik Git LFS voor grote bestanden</li>
+            <li>Stel branch protection rules in</li>
+            <li>Maak een CONTRIBUTING.md bestand</li>
+          </ul>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+
+  
+  
+  <!-- i18next Translation -->
+  
+  
+  
+
+  <!-- i18next Translation -->
+  <script src="https://unpkg.com/i18next@21.6.10/dist/umd/i18next.min.js"></script>
+  <script src="js/i18n-init.js"></script>
+  <button id="lang-toggle" class="theme-toggle" style="margin-right: 10px;" onclick="toggleLanguage()">NL</button>
+</body>
+</html>
+
+        <div id="git-faq-massive" class="lesson">
+
+      <h2>Antwoorden op jouw vragen</h2>
+      
+      <div class="faq-item">
+        <h4>1. Wat is het verschil tussen git add . en git add -A?</h4>
+        <p>In moderne Git versies (sinds 2.0) doen ze vrijwel hetzelfde: ze voegen alle nieuwe, aangepaste en verwijderde bestanden toe aan de staging area.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>2. Help! Ik ben mijn commit bericht vergeten. Hoe zie ik wat ik heb gedaan?</h4>
+        <p>Gebruik <code>git log --oneline</code> voor een snel overzicht, of <code>git diff HEAD~1</code> om het verschil met de vorige versie te zien.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>3. Kan ik een commit ongedaan maken die ik al gepusht heb?</h4>
+        <p>Ja, met <code>git revert [commit-hash]</code>. Dit maakt een nieuwe commit die de fout herstelt. Dit is veel veiliger dan <code>reset</code> omdat je de geschiedenis van anderen niet kapot maakt.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>4. Waarom is mijn .gitignore bestand niet werkzaam?</h4>
+        <p>Als een bestand AL gecommit is voordat je het in .gitignore zette, blijft Git het volgen. Je moet het eerst 'untracken' met: <code>git rm --cached bestandnaam</code>.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>5. Wat is een 'Detached HEAD'?</h4>
+        <p>Dit klinkt eng, maar het betekent alleen dat je naar een specifieke commit kijkt zonder dat je op een branch zit. Wissel terug naar een branch met <code>git checkout main</code>.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>6. Hoe voeg ik een lege map toe aan Git?</h4>
+        <p>Git volgt geen mappen, alleen bestanden. Maak een leeg bestandje genaamd <code>.gitkeep</code> in de map om hem toch zichtbaar te maken in Git.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>7. Wat is het verschil tussen Rebase en Merge?</h4>
+        <p>Merge voegt twee geschiedenissen samen met een extra 'merge commit'. Rebase verplaatst jouw commits naar de kop van de main branch, waardoor je een rechte lijn krijgt in je geschiedenis.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>8. Hoe kan ik een branch hernoemen?</h4>
+        <p>Gebruik <code>git branch -m nieuwe-naam</code> terwijl je op de branch zit.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>9. Wat is SSH vs HTTPS op GitHub?</h4>
+        <p>HTTPS vraagt vaak om je wachtwoord of een token. SSH gebruikt een beveiligde sleutel op je computer zodat je nooit meer hoeft in te loggen. SSH is de aanbevolen methode voor professionals.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>10. Kan ik Git gebruiken zonder internet?</h4>
+        <p>Absoluut! Git is volledig 'gedistribueerd'. Al je commits, branches en geschiedenis staan op jouw computer. Je hebt alleen internet nodig om te delen met GitHub.</p>
+      </div>
+    
+        </div>
+
+        <div id="git-project-team-v2" class="lesson">
+
+      <h2>Bijdragen aan grote projecten</h2>
+      <p>Stel je voor dat je wilt meehelpen aan een populaire library zoals React of Vue. Dit is de workflow:</p>
+      
+      <ol>
+        <li><strong>Fork:</strong> Klik op de 'Fork' knop op de GitHub pagina van het project.</li>
+        <li><strong>Clone:</strong> Haal JOUW kopie naar je computer: <code>git clone [jouw-url]</code>.</li>
+        <li><strong>Upstream:</strong> Koppel het originele project zodat je updates kunt binnenhalen: <code>git remote add upstream [originele-url]</code>.</li>
+        <li><strong>Branch:</strong> Maak een branch voor je verbetering: <code>git checkout -b fix-styling-bug</code>.</li>
+        <li><strong>Commit & Push:</strong> Sla je werk op en push naar JOUW GitHub account.</li>
+        <li><strong>Pull Request:</strong> Ga naar het originele project en klik op 'New Pull Request'.</li>
+      </ol>
+
+      <div class="tip">
+        <p><strong>Pro-tip:</strong> Houd je Fork up-to-date met <code>git fetch upstream</code> en <code>git merge upstream/main</code>.</p>
+      </div>
+    
+        </div>
+
+        <div id="git-final-summary" class="lesson">
+
+      <h2>De volgende stappen</h2>
+      <p>Je hebt nu alle tools in handen om professioneel met code om te gaan. Herhaling is de sleutel tot succes.</p>
+      
+      <div class="important">
+        <h4>Gouden Regels om te Onthouden:</h4>
+        <ul>
+          <li><strong>Commit vaak:</strong> Liever 10 kleine commits dan 1 grote gok.</li>
+          <li><strong>Commentarieer goed:</strong> Schrijf voor je toekomstige zelf (die over 3 maanden vergeten is wat je deed).</li>
+          <li><strong>Test voor je pusht:</strong> Breek de website van je collega's niet!</li>
+          <li><strong>Geniet:</strong> Git is je beste vriend, niet je vijand.</li>
+        </ul>
+      </div>
+
+      <p>Ga nu naar je terminal en begin je eigen projecten te 'gitten'. Succes!</p>
+    
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>JS Learn</h4>
+          <p>The premium platform for modern web development.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

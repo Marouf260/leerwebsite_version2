@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Performance Tutorial - JS Learn</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+  
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo"><span data-i18n="nav.home">JS Learn</span></a>
+      <button class="mobile-menu-toggle">☰</button>
+      <ul class="nav-menu">
+        <li><a href="index.html"><span data-i18n="nav.home">Home</span></a></li>
+        <li><a href="html-tutorial.html"><span data-i18n="nav.html">HTML</span></a></li>
+        <li><a href="css-tutorial.html"><span data-i18n="nav.css">CSS</span></a></li>
+        <li><a href="js-tutorials.html"><span data-i18n="nav.js">JS</span></a></li>
+        <li><a href="react-tutorials.html"><span data-i18n="nav.react">React</span></a></li>
+        <li><a href="nodejs-tutorials.html"><span data-i18n="nav.node">Node</span></a></li>
+        <li class="dropdown">
+          <a href="#" class="active"><span data-i18n="nav.more">Meer</span> ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="apis-json.html">JSON/APIs</a></li>
+            <li><a href="git-tutorial.html">Git & GitHub</a></li>
+            <li><a href="typescript-tutorial.html">TypeScript</a></li>
+            <li><a href="nextjs-tutorial.html">Next.js</a></li>
+            <li><a href="databases.html">Databases</a></li>
+            <li><a href="web-security.html">Web Security</a></li>
+            <li><a href="deployment.html">Deployment</a></li>
+            <li><a href="performance.html">Performance</a></li>
+            <li><a href="testing.html">Testing</a></li>
+            <li><a href="realtime-apps.html">Real-time</a></li>
+            <li><a href="ai-web-dev.html">AI Web Dev</a></li>
+            <li><a href="advanced-concepts.html">Advanced JS</a></li>
+          </ul>
+        </li>
+        <li><a href="projects.html"><span data-i18n="nav.projects">Projects</span></a></li>
+        <li><a href="challenges.html"><span data-i18n="nav.challenges">Challenges</span></a></li>
+        <li><a href="interview.html"><span data-i18n="nav.interview">Interview</span></a></li>
+      </ul>
+      <button class="theme-toggle" aria-label="Toggle theme">🌗</button>
+    </div>
+  </nav>
+
+
+  <div class="main-layout">
+    <aside class="sidebar">
+      <h3>Performance Tuning</h3>
+      <div class="sidebar-section">
+        <h4>Performance Basis</h4>
+        <ul>
+          <li><a href="#perf-intro">Waarom Snelheid Belangrijk is</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h4>Technieken</h4>
+        <ul>
+          <li><a href="#lazy-loading">Lazy Loading</a></li>
+          <li><a href="#image-optimization">Afbeeldingen Optimaliseren</a></li>
+        </ul>
+      </div>
+
+    </aside>
+
+    <main class="main-content">
+      <div class="container">
+        <h1>Maak je Website Razendsnel</h1>
+        <p>Optimaliseer je code en assets voor de best mogelijke gebruikerservaring. Leer alles over Core Web Vitals en laadtijden.</p>
+
+        <div id="perf-intro" class="lesson">
+
+      <h2>Tijd is geld op het web</h2>
+      <p>Als een website langer dan 3 seconden moet laden, verlaat 40% van de gebruikers de pagina. Performance gaat niet alleen over code, het gaat over de ervaring van de gebruiker.</p>
+      
+      <div class="analogy">
+        <h4>De Formule 1 Analogie</h4>
+        <p>Een trage website is als een raceauto met een aanhangwagen vol bakstenen. Je kunt een supersterke motor hebben (je server), maar als de aerodynamica niet klopt en je te zwaar bent, verlies je de race. Performance optimization is het weghalen van die bakstenen.</p>
+      </div>
+
+      <h3>Drie belangrijke cijfers (Core Web Vitals):</h3>
+      <ul>
+        <li><strong>LCP:</strong> Hoe snel ziet de gebruiker de meeste content?</li>
+        <li><strong>FID:</strong> Hoe snel reageert de site op een klik?</li>
+        <li><strong>CLS:</strong> Verspringen er dingen terwijl de site laadt?</li>
+      </ul>
+    
+        </div>
+
+        <div id="lazy-loading" class="lesson">
+
+      <h2>Laden als het nodig is</h2>
+      <p>Waarom zou je alle 50 afbeeldingen onderaan je pagina laden als de gebruiker nog bovenaan staat te kijken?</p>
+      
+      <p>Met Lazy Loading laden we afbeeldingen of video's pas op het moment dat ze in beeld komen (in de viewport).</p>
+
+      <div class="code-block">
+/* HTML manier */
+&lt;img src="grote-foto.jpg" loading="lazy" alt="Mooi uitzicht"&gt;
+
+/* JavaScript manier (Intersection Observer) */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.src = entry.target.dataset.src;
+    }
+  });
+});
+      </div>
+    
+        </div>
+
+        <div id="image-optimization" class="lesson">
+
+      <h2>Geen megabytes meer</h2>
+      <p>Afbeeldingen zijn vaak de grootste boosdoener bij trage websites.</p>
+      
+      <ul>
+        <li><strong>Formaat:</strong> Gebruik moderne formaten zoals <strong>WebP</strong> of <strong>AVIF</strong> in plaats van PNG of JPG.</li>
+        <li><strong>Afmetingen:</strong> Toon geen foto van 4000 pixels breed in een kadertje van 400 pixels.</li>
+        <li><strong>Compressie:</strong> Gebruik tools om de bestandsgrootte te verkleinen zonder kwaliteitsverlies.</li>
+      </ul>
+    
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>JS Learn</h4>
+          <p>The premium platform for modern web development.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  
+  
+  <!-- i18next Translation -->
+  
+  
+  
+
+  <!-- i18next Translation -->
+  <script src="https://unpkg.com/i18next@21.6.10/dist/umd/i18next.min.js"></script>
+  <script src="js/i18n-init.js"></script>
+  <button id="lang-toggle" class="theme-toggle" style="margin-right: 10px;" onclick="toggleLanguage()">NL</button>
+</body>
+</html>
